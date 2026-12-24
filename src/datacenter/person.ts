@@ -1,6 +1,7 @@
 /** A small full-body character: the portrait bust on a simple body. */
 import { CapsuleGeometry, Group, Mesh, MeshStandardMaterial, SphereGeometry, Vector3, type Material } from 'three';
-import { buildCharacter } from '../three/character';
+import type { Steps } from '../lib/steps';
+import { characterSteps } from '../three/character';
 import { loft, type LoftPoint } from '../three/sculpt';
 
 export type Pose = 'stand' | 'tablet' | 'sit';
@@ -18,8 +19,9 @@ function limb(points: readonly (readonly [number, number, number])[], r0: number
   return m;
 }
 
-export function buildPerson(seed: number, pose: Pose, height = 1.9): Group {
-  const c = buildCharacter(seed, { detail: 0.6 });
+export function* personSteps(seed: number, pose: Pose, height = 1.9): Steps<Group> {
+  const c = yield* characterSteps(seed, { detail: 0.6 });
+  yield;
   const body = new Group();
   body.add(c.group);
   const cloth = c.cloth;

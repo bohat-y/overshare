@@ -124,7 +124,9 @@ function wake(): void {
   raf = requestAnimationFrame(tick);
 }
 
+/** Fits a layer to its section. Sections far away wait their turn, so opening the page stays quick. */
 function resize(l: Layer): void {
+  if (!l.visible) return;
   const w = l.host.clientWidth, h = Math.min(l.host.clientHeight, MAX_HEIGHT);
   if (!w || !h || (w === l.w && h === l.h)) return;
   if (!l.w) { l.x = w * 0.75; l.y = h * 0.3; }
@@ -144,10 +146,12 @@ export function mountBackdrops(scenes: Record<string, Scene>): void {
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const l = layers.find((x) => x.canvas === e.target);
-      if (l) l.visible = e.isIntersecting;
+      if (!l) continue;
+      l.visible = e.isIntersecting;
+      resize(l);
     }
     wake();
-  });
+  }, { rootMargin: '150px 0px' });
   const sized = new ResizeObserver((entries) => {
     for (const e of entries) for (const l of layers) if (l.host === e.target) resize(l);
   });

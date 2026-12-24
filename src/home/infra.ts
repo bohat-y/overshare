@@ -56,9 +56,10 @@ export function setView(next: View): void {
   if (!stage || !changed) return;
   const veil = $('#dcveil');
   veil.classList.add('on');
-  setTimeout(() => {
-    // The first visit builds the room, so let the veil finish fading in before that work starts.
-    stage?.go(view);
+  setTimeout(async () => {
+    // The first visit builds the room behind the veil.
+    await stage?.go(next).catch((err: unknown) => console.error(err));
+    if (view !== next) return; // they moved on, and that change lifts the veil
     arrive();
     requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on')));
   }, reduceMotion ? 0 : 240);
@@ -89,12 +90,17 @@ export function mountInfra(): void {
   const load = async (): Promise<void> => {
     try {
       const { mountStage } = await import('../datacenter/stage');
-      stage = mountStage(host, $('#tip'), view, currentPerson(), () => {
-        note.remove();
-        controls.hidden = false;
-        $('#dcveil').classList.remove('on');
-        arrive();
-      });
+      let shown = view;
+      const who = currentPerson();
+      const ready = await mountStage(host, $('#tip'), shown, who);
+      // the visitor may have done something in the meantime
+      if (currentPerson() !== who) ready.setVisitor(currentPerson());
+      while (view !== shown) await ready.go((shown = view));
+      stage = ready;
+      note.remove();
+      controls.hidden = false;
+      $('#dcveil').classList.remove('on');
+      arrive();
     } catch (err) {
       console.error(err);
       note.textContent = '3D view unavailable in this browser. Picture forty thousand GPUs and a room full of phones.';

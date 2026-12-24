@@ -2,8 +2,9 @@
 import { Group, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PlaneGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { CREW } from '../lib/staff';
+import type { Steps } from '../lib/steps';
 import { canvas, contact, hitBoxes, instanced, Parts, texture, type Zone } from './kit';
-import { buildPeople, onShift } from './people';
+import { onShift, peopleSteps } from './people';
 import { ledField } from './rack';
 import { buildRoom } from './room';
 
@@ -103,10 +104,10 @@ function metrics(): { mesh: Mesh; draw(t: number): void } {
     g.fillStyle = '#ff5a1f';
     g.fillRect(0, 0, 1024, 6);
     g.fillStyle = '#f4f2ef';
-    g.font = '600 34px Geist, system-ui, sans-serif';
+    g.font = '600 34px "Geist Variable", system-ui, sans-serif';
     g.fillText('Aperture 3 training run', 40, 66);
     g.fillStyle = '#8d8d93';
-    g.font = '22px Geist, system-ui, sans-serif';
+    g.font = '22px "Geist Variable", system-ui, sans-serif';
     g.fillText('loss, last 24 h', 40, 100);
     g.strokeStyle = '#232428';
     g.lineWidth = 1;
@@ -128,10 +129,10 @@ function metrics(): { mesh: Mesh; draw(t: number): void } {
     const rows = [['Faces in training set', (2_400_118_204 + Math.floor(t * 38)).toLocaleString('en-US')], ['Faces deleted', '0'], ['Opt-outs honoured', '0'], ['Batch', `88,${String(104 + Math.floor(t / 5)).padStart(3, '0')}`]] as const;
     rows.forEach(([k, v], i) => {
       g.fillStyle = '#8d8d93';
-      g.font = '21px Geist, system-ui, sans-serif';
+      g.font = '21px "Geist Variable", system-ui, sans-serif';
       g.fillText(k, 700, 66 + i * 90);
       g.fillStyle = i === 1 ? '#ff7d4d' : '#f4f2ef';
-      g.font = '600 32px Geist, system-ui, sans-serif';
+      g.font = '600 32px "Geist Variable", system-ui, sans-serif';
       g.fillText(v, 700, 102 + i * 90);
     });
     map.needsUpdate = true;
@@ -140,10 +141,11 @@ function metrics(): { mesh: Mesh; draw(t: number): void } {
   return { mesh, draw };
 }
 
-export function buildTraining(): Zone {
+export function* trainingSteps(): Steps<Zone> {
   const group = new Group();
   const room = buildRoom({ width: 13.6, depth: 10.6, height: 5.1, perforated: [8, 9] });
   group.add(room.group);
+  yield;
 
   const spots = ROWS.flatMap((z) => Array.from({ length: PER_ROW }, (_, i) => ({ x: (i - (PER_ROW - 1) / 2) * W + 0.8, z })));
   const matrices = spots.map((s) => new Matrix4().makeTranslation(s.x, 0, s.z));
@@ -152,6 +154,7 @@ export function buildTraining(): Zone {
   group.add(instanced(new RoundedBoxGeometry(W - 0.13, H - 0.28, 0.022, 2, 0.01), glass, spots.map((s) => new Matrix4().makeTranslation(s.x, H / 2, s.z + D / 2))));
   for (const z of ROWS) group.add(contact(PER_ROW * W, D, 0.8, z, 0.7));
 
+  yield;
   const pipes = loop().mesh();
   pipes.position.x = 0.8;
   group.add(pipes);
@@ -159,6 +162,7 @@ export function buildTraining(): Zone {
     const unit = coolantUnit().mesh();
     unit.position.set(-5.2, 0, z - 0.04);
     group.add(unit, contact(0.9, 1.5, -5.2, z, 0.5));
+    yield;
   }
 
   const screen = metrics();
@@ -166,6 +170,7 @@ export function buildTraining(): Zone {
   const bezel = new Parts().box('metal', [6.8, 2.9, 0.08], [1.3, 3.52, -room.depth / 2 + 0.03], '#1a1b1e', { bevel: 0.03 }).mesh(false);
   group.add(bezel, screen.mesh);
 
+  yield;
   const leds = ledField(spots.flatMap((s) => Array.from({ length: 24 }, (_, i) => ({
     matrix: new Matrix4().makeTranslation(s.x - 0.3 + (i % 2) * 0.6, 0.32 + Math.floor(i / 2) * 0.198 - 0.07, s.z + D / 2 - 0.22),
     color: i % 7 === 3 ? '#ffb020' : '#3dff8e',
@@ -181,7 +186,8 @@ export function buildTraining(): Zone {
   });
   let glow = 0.3;
 
-  const people = buildPeople([
+  yield;
+  const people = yield* peopleSteps([
     { ...onShift(CREW.kim), pose: 'tablet', at: [2.6, 3.95], turn: 1.2, angle: 0.6 },
   ]);
   group.add(people.group);

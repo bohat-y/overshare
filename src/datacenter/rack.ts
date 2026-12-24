@@ -2,6 +2,7 @@
 import { BoxGeometry, BufferGeometry, Color, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial, type IUniform } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, type Rng } from '../lib/math';
+import type { Steps } from '../lib/steps';
 import { instanced, Parts } from './kit';
 
 export const RACK = { width: 0.98, height: 2.46, depth: 1.24 } as const;
@@ -113,12 +114,13 @@ function buildModule(parts: Parts, kind: Kind, units: number, y0: number, r: Rng
   }
 }
 
-export function buildRack(layout: readonly Slot[], seed: number): RackModel {
+export function* rackSteps(layout: readonly Slot[], seed: number): Steps<RackModel> {
   const parts = new Parts(), leds: Led[] = [], fans: Fan[] = [], r = rng(seed);
   let u = 0;
   for (const [kind, units] of layout) {
     buildModule(parts, kind, units, 0.13 + u * U, r, leds, fans);
     u += units;
+    yield;
   }
   // rails with square holes on both sides of the equipment
   for (const s of [-1, 1]) {
@@ -212,23 +214,26 @@ export function ledField(leds: readonly { matrix: Matrix4; color: string }[], ga
 }
 
 /** A set of racks with their lights and fans. `spots` are positions on the floor, facing +z. */
-export function rackField(spots: readonly { x: number; z: number; layout: number }[], time: IUniform<number>): { group: Group; leds: LedField } {
+export function* rackFieldSteps(spots: readonly { x: number; z: number; layout: number }[], time: IUniform<number>): Steps<{ group: Group; leds: LedField }> {
   const group = new Group();
   const at = (s: { x: number; z: number }): Matrix4 => new Matrix4().makeTranslation(s.x, 0, s.z);
   group.add(buildCabinet().instances(spots.map(at), true));
   const leds: { matrix: Matrix4; color: string }[] = [];
   const fans: Matrix4[] = [];
-  LAYOUTS.forEach((layout, k) => {
+  for (const [k, layout] of LAYOUTS.entries()) {
+    yield;
     const mine = spots.filter((s) => s.layout === k);
-    if (!mine.length) return;
-    const model = buildRack(layout, 11 + k * 7);
+    if (!mine.length) continue;
+    const model = yield* rackSteps(layout, 11 + k * 7);
     group.add(model.parts.instances(mine.map(at)));
     for (const s of mine) {
       for (const l of model.leds) leds.push({ matrix: new Matrix4().makeTranslation(s.x + l.x, l.y, s.z + l.z), color: l.color });
       for (const f of model.fans) fans.push(new Matrix4().makeScale(f.r, f.r, f.r * 0.4).setPosition(s.x + f.x, f.y, s.z + f.z));
     }
-  });
+  }
+  yield;
   const field = ledField(leds);
+  yield;
   group.add(field.mesh, instanced(bladeGeometry(), fanMaterial(time), fans));
   return { group, leds: field };
 }

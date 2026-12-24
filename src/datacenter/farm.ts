@@ -7,8 +7,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { faceUrl } from '../lib/faces';
 import { hash } from '../lib/math';
 import { CREW } from '../lib/staff';
+import type { Steps } from '../lib/steps';
 import { canvas, contact, hitBoxes, instanced, Parts, place, texture, type Zone } from './kit';
-import { buildPeople, onShift, type Resident } from './people';
+import { onShift, peopleSteps, type Resident } from './people';
 import { buildRoom } from './room';
 
 const NAMES = ['Ana R.', 'Marcus T.', 'Li W.', 'Oskar B.', 'Fatou D.', 'Hana S.', 'Diego P.', 'Yara K.'] as const;
@@ -36,7 +37,7 @@ function drawScreen(g: G2, tile: number, portrait: CanvasImageSource | null): vo
   g.fillStyle = passed ? '#f7f6f4' : '#121316';
   g.fillRect(0, 0, TW, TH);
   g.fillStyle = passed ? '#9a9a9f' : '#7b7b82';
-  g.font = '600 10px Geist, system-ui, sans-serif';
+  g.font = '600 10px "Geist Variable", system-ui, sans-serif';
   g.fillText('9:41', 12, 19);
   pill(g, TW / 2 - 17, 9, 34, 11, 6, '#000');
   if (passed) {
@@ -50,15 +51,15 @@ function drawScreen(g: G2, tile: number, portrait: CanvasImageSource | null): vo
     g.stroke();
     g.textAlign = 'center';
     g.fillStyle = '#111';
-    g.font = '600 16px Geist, system-ui, sans-serif';
+    g.font = '600 16px "Geist Variable", system-ui, sans-serif';
     g.fillText('Verified', TW / 2, 186);
     g.fillStyle = '#8b8b91';
-    g.font = '11px Geist, system-ui, sans-serif';
+    g.font = '11px "Geist Variable", system-ui, sans-serif';
     g.fillText(`Account ${48210 + tile * 977}`, TW / 2, 204);
     pill(g, 16, 228, 100, 26, 9, '#111');
   } else {
     g.fillStyle = '#f2f2f2';
-    g.font = '600 12px Geist, system-ui, sans-serif';
+    g.font = '600 12px "Geist Variable", system-ui, sans-serif';
     g.textAlign = 'center';
     g.fillText(['Look straight ahead', 'Turn slightly left', 'Blink', 'Hold still'][tile % 4] ?? '', TW / 2, 46);
     g.save();
@@ -139,9 +140,9 @@ function dashboard(node: number): Mesh {
   g.fillStyle = '#ff5a1f';
   g.fillRect(0, 0, 512, 34);
   g.fillStyle = '#fff';
-  g.font = '600 17px "Geist Mono", ui-monospace, monospace';
+  g.font = '600 17px "Geist Mono Variable", ui-monospace, monospace';
   g.fillText(`ACCOUNT FACTORY  node-${node + 1}`, 14, 23);
-  g.font = '15px "Geist Mono", ui-monospace, monospace';
+  g.font = '15px "Geist Mono Variable", ui-monospace, monospace';
   for (let i = 0; i < 11; i++) {
     const retry = (i + node) % 4 === 2;
     g.fillStyle = '#6d7077';
@@ -157,10 +158,10 @@ function dashboard(node: number): Mesh {
     g.fillRect(330 + i * 14, 270 - v, 9, v);
   }
   g.fillStyle = '#f2f2f2';
-  g.font = '600 30px Geist, system-ui, sans-serif';
+  g.font = '600 30px "Geist Variable", system-ui, sans-serif';
   g.fillText(String(380 + node * 17), 330, 88);
   g.fillStyle = '#6d7077';
-  g.font = '14px Geist, system-ui, sans-serif';
+  g.font = '14px "Geist Variable", system-ui, sans-serif';
   g.fillText('accounts opened today', 330, 110);
   return new Mesh(new PlaneGeometry(1.14, 0.668), new MeshBasicMaterial({ map: texture(c) }));
 }
@@ -216,10 +217,11 @@ function shelving(cols: number, rows: number, y0: number, dy: number, dx: number
   return p;
 }
 
-export function buildFarm(): Zone {
+export function* farmSteps(): Steps<Zone> {
   const group = new Group();
   const room = buildRoom({ width: 13, depth: 10, height: 4.6 });
   group.add(room.group);
+  yield;
 
   const ROWS = 5, DY = 0.8, DX = 0.42, Y0 = 0.86;
   const backCols = 28, sideCols = 20;
@@ -233,8 +235,11 @@ export function buildFarm(): Zone {
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < cols; c++) slots.push(base.clone().multiply(place((c - (cols - 1) / 2) * DX, Y0 + r * DY, 0.16, 0, 1, -0.13)));
   };
   wall(backCols, 0.3, -room.depth / 2 + 0.12, 0);
+  yield;
   wall(sideCols, -room.width / 2 + 0.12, 0.35, Math.PI / 2);
+  yield;
   group.add(phoneBody().instances(slots, false));
+  yield;
 
   const screens: InstancedMesh = instanced(screenShape(0.3, 0.63, 0.026), phoneAtlas(), slots.map((m) => m.clone().multiply(new Matrix4().makeTranslation(0, 0, 0.0195))));
   const tiles = new Float32Array(slots.length).map((_, i) => ((i * 7) % 9 === 0 ? FACES + (i % (TILES - FACES)) : (i * 3 + Math.floor(i / 7)) % FACES));
@@ -257,7 +262,9 @@ export function buildFarm(): Zone {
       views.push(s);
     }
   });
+  yield;
   group.add(desk().instances(desks, true), chair().instances(chairs, true));
+  yield;
 
   const seat = (x: number, z: number, angle: number): Pick<Resident, 'pose' | 'at' | 'turn' | 'angle'> => {
     const c = chair().mesh();
@@ -265,7 +272,8 @@ export function buildFarm(): Zone {
     group.add(c);
     return { pose: 'sit', at: [x, z + 0.98], turn: Math.PI, angle };
   };
-  const people = buildPeople([
+  yield;
+  const people = yield* peopleSteps([
     { ...onShift(CREW.jules), ...seat(-2.7 + 2.35, 2.5, 1.1) },
     { ...onShift(CREW.noor), ...seat(-2.7 + 4.7, -0.9, 0.7) },
     { ...onShift(CREW.andrea), pose: 'stand', at: [5.4, 0.9], turn: -0.5, angle: 0.1 },

@@ -2,20 +2,21 @@
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DirectionalLight, DoubleSide, Group, HemisphereLight,
   LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, NeutralToneMapping, NormalBlending, PerspectiveCamera, Plane, PlaneGeometry,
-  PMREMGenerator, Points, PointsMaterial, RingGeometry, Scene, ShaderMaterial, TorusGeometry, Vector3, VSMShadowMap, WebGLRenderer,
+  Points, PointsMaterial, RingGeometry, Scene, ShaderMaterial, TorusGeometry, Vector3, VSMShadowMap, WebGLRenderer,
 } from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { $, $$ } from '../lib/dom';
 import { clamp, damp, rng, smoothstep } from '../lib/math';
 import { finePointer, reduceMotion } from '../lib/motion';
+import { breathe, gently, type Steps } from '../lib/steps';
 import { currentTheme, onTheme, type Theme } from '../lib/theme';
-import { buildCharacter } from '../three/character';
+import { characterSteps } from '../three/character';
 import { traceRadius, type Sdf } from '../three/sculpt';
+import { studioLight, warmUp } from '../three/warm';
 
 const LANDMARKS = 468;
 
 /** Landmarks and mesh lines spread evenly over the face, denser around the eyes and mouth. */
-function faceMesh(head: Sdf): { points: BufferGeometry; lines: BufferGeometry } {
+function* meshSteps(head: Sdf): Steps<{ points: BufferGeometry; lines: BufferGeometry }> {
   const r = rng(468);
   const spots: Vector3[] = [];
   const at = (x: number, y: number): Vector3 | null => {
@@ -26,6 +27,7 @@ function faceMesh(head: Sdf): { points: BufferGeometry; lines: BufferGeometry } 
   let spacing = 0.085, tries = 0;
   while (spots.length < LANDMARKS) {
     if (++tries % 4000 === 0) spacing *= 0.94;
+    if (tries % 64 === 0) yield;
     const p = at((r() * 2 - 1) * 1.25, (r() * 2 - 1) * 1.15 - 0.04);
     if (!p || (p.x / 0.78) ** 2 + ((p.y + 0.12) / 0.86) ** 2 > 1 || p.z < 0.12) continue;
     const ax = Math.abs(p.x);
@@ -40,7 +42,8 @@ function faceMesh(head: Sdf): { points: BufferGeometry; lines: BufferGeometry } 
   const seen = new Set<number>();
   const line: number[] = [];
   const mid = new Vector3();
-  spots.forEach((p, i) => {
+  for (const [i, p] of spots.entries()) {
+    if (i % 8 === 0) yield;
     const near = spots.map((q, j) => ({ j, d: q.distanceToSquared(p) })).sort((a, b) => a.d - b.d).slice(1, 7);
     for (const { j } of near) {
       const key = Math.min(i, j) * 1000 + Math.max(i, j);
@@ -57,7 +60,7 @@ function faceMesh(head: Sdf): { points: BufferGeometry; lines: BufferGeometry } 
         from = to;
       }
     }
-  });
+  }
   const points = new BufferGeometry().setFromPoints(spots);
   const lines = new BufferGeometry();
   lines.setAttribute('position', new BufferAttribute(new Float32Array(line), 3));
@@ -74,7 +77,7 @@ function dotTexture(): CanvasTexture {
   return new CanvasTexture(c);
 }
 
-export function mountAperture(): void {
+export async function mountAperture(): Promise<void> {
   const host = $('#head3d');
   const section = $('#aperture');
   const stage = host.closest<HTMLElement>('.apv') ?? host;
@@ -89,12 +92,11 @@ export function mountAperture(): void {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = VSMShadowMap;
   renderer.localClippingEnabled = true;
-  host.append(renderer.domElement);
+  renderer.debug.checkShaderErrors = import.meta.env.DEV; // the check waits for the graphics card
+  await breathe();
 
   const scene = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
-  pmrem.dispose();
+  scene.environment = await studioLight(renderer, 0.05);
   const camera = new PerspectiveCamera(25, 1, 0.1, 50);
   camera.position.set(0, 0.05, 8.3);
   camera.lookAt(0, -0.32, 0);
@@ -103,7 +105,7 @@ export function mountAperture(): void {
   const key = new DirectionalLight(0xfff4ea, 2.4);
   key.position.set(-4.4, 3.6, 3.4);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.setScalar(finePointer ? 2048 : 1024);
   key.shadow.radius = 6;
   key.shadow.blurSamples = 16;
   key.shadow.bias = -0.0005;
@@ -114,13 +116,13 @@ export function mountAperture(): void {
   scene.add(sky, key, rim);
 
   const bust = new Group();
-  const { group, head } = buildCharacter(3061, { clay: true, detail: 2 });
+  const { group, head } = await gently(characterSteps(3061, { clay: true, detail: finePointer ? 2 : 1.5 }));
   bust.add(group);
   scene.add(bust);
 
   /* what the scan leaves behind: mesh lines and landmarks, revealed above the laser */
   const above = new Plane(new Vector3(0, 1, 0), 0);
-  const { points, lines } = faceMesh(head);
+  const { points, lines } = await gently(meshSteps(head));
   const lineMat = new LineBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.5, clippingPlanes: [above] });
   const dotMat = new PointsMaterial({ color: 0xff5a1f, map: dotTexture(), size: 0.034, transparent: true, alphaTest: 0.3, clippingPlanes: [above] });
   bust.add(new LineSegments(lines, lineMat), new Points(points, dotMat));
@@ -216,13 +218,16 @@ export function mountAperture(): void {
     if (!reduceMotion || Math.abs(target - shown) > 0.001) wake();
   }
 
+  onTheme(applyTheme);
+  applyTheme(currentTheme());
+  resize();
+  await warmUp(renderer, scene, camera);
+  renderer.render(scene, camera); // the first frame does some last set-up, so draw it before anyone is looking
+  host.append(renderer.domElement);
   new ResizeObserver(resize).observe(host);
   new IntersectionObserver(([e]) => {
     visible = e?.isIntersecting ?? false;
     wake();
   }).observe(host);
   addEventListener('scroll', wake, { passive: true });
-  onTheme(applyTheme);
-  applyTheme(currentTheme());
-  resize();
 }

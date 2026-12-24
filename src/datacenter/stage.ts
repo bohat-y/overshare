@@ -1,10 +1,9 @@
 /** Runs the 3D view: one room at a time, orbit camera, hover, click, keyboard, quality control. */
 import {
   BoxGeometry, Color, DirectionalLight, EdgesGeometry, HalfFloatType, HemisphereLight, LineBasicMaterial, LineSegments, Mesh,
-  MeshBasicMaterial, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PMREMGenerator, Raycaster, Scene, Vector2, Vector3,
+  MeshBasicMaterial, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3,
   WebGLRenderer, WebGLRenderTarget, type IUniform,
 } from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -14,20 +13,23 @@ import { face } from '../lib/faces';
 import type { Identity } from '../lib/identity';
 import { clamp, damp } from '../lib/math';
 import { finePointer, reduceMotion } from '../lib/motion';
+import { breathe, gently, type Steps } from '../lib/steps';
 import { currentTheme, onTheme, type Theme } from '../lib/theme';
-import { buildFarm } from './farm';
-import { buildHall } from './hall';
+import { studioLight, warmUp } from '../three/warm';
+import { farmSteps } from './farm';
+import { hallSteps } from './hall';
 import { instanceBox, type Info, type Pickable, type Zone } from './kit';
-import { buildTraining } from './training';
+import { trainingSteps } from './training';
 
 export type View = 'inference' | 'training' | 'farm';
 export interface Stage {
-  go(view: View): void;
+  /** Settles once the room is on screen. A room is built the first time it is opened. */
+  go(view: View): Promise<void>;
   zoom(step: 1 | -1): void;
   reset(): void;
   /** Puts someone else in the visitor's place. */
   setVisitor(who: Identity): void;
-  /** Walks up to the visitor and opens their card. */
+  /** In the inference room: walks up to the visitor and opens their card. */
   find(): void;
 }
 
@@ -44,7 +46,7 @@ function labelHtml({ title, detail, note, hot, portrait, rows }: Info): string {
   return `<div class="who"><div class="ph">${picture}</div><div><b>${esc(title)}</b><span>${esc(detail)}</span></div></div><dl>${lines}</dl>${last}`;
 }
 
-export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, visitor: Identity, onReady: () => void): Stage {
+export async function mountStage(host: HTMLElement, tip: HTMLElement, first: View, visitor: Identity): Promise<Stage> {
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   let ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2); // at least 1.5, so thin cables stay clean on low-density screens
   renderer.setPixelRatio(ratio);
@@ -52,21 +54,20 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, vis
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false; // nothing that casts a shadow moves
-  host.append(renderer.domElement);
+  renderer.debug.checkShaderErrors = import.meta.env.DEV; // the check waits for the graphics card
+  await breathe();
 
   const scene = new Scene();
   const background = new Color();
   scene.background = background;
-  const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
+  scene.environment = await studioLight(renderer, 0.04);
   const camera = new PerspectiveCamera(30, 1, 0.5, 90);
 
   const sky = new HemisphereLight(0xffffff, 0xd6d4d2, 1);
   const sun = new DirectionalLight(0xfffaf4, 2);
   sun.position.set(9, 15, 9);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.mapSize.setScalar(finePointer ? 4096 : 2048);
   sun.shadow.radius = 3;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
@@ -83,9 +84,11 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, vis
 
   /* ---------- rooms, built the first time they are opened ---------- */
   const time: IUniform<number> = { value: 0 };
-  const builders: Record<View, () => Zone> = { inference: () => buildHall(time, visitor), training: buildTraining, farm: buildFarm };
+  const builders: Record<View, () => Steps<Zone>> = { inference: () => hallSteps(time, visitor), training: trainingSteps, farm: farmSteps };
   const zones = new Map<View, Zone>();
+  const building = new Map<View, Promise<Zone>>();
   let zone!: Zone;
+  let wanted: View = first;
   let theme: Theme = currentTheme();
 
   const target = new Vector3(), goalTarget = new Vector3();
@@ -102,14 +105,28 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, vis
     zoomLevel = 1;
   };
 
-  function open(view: View): void {
-    if (zone) zone.group.visible = false;
+  async function build(view: View): Promise<Zone> {
+    const who = visitor;
+    const next = await gently(builders[view]());
+    next.setTheme(theme);
+    await warmUp(renderer, next.group, camera, scene, effects ? composer.readBuffer : null);
+    if (who !== visitor) next.visitor?.set(visitor); // someone else came in meanwhile
+    zones.set(view, next);
+    next.group.visible = false;
+    scene.add(next.group);
+    return next;
+  }
+
+  async function open(view: View): Promise<void> {
+    wanted = view;
     let next = zones.get(view);
     if (!next) {
-      next = builders[view]();
-      zones.set(view, next);
-      scene.add(next.group);
+      let job = building.get(view);
+      if (!job) building.set(view, (job = build(view).finally(() => building.delete(view))));
+      next = await job;
+      if (wanted !== view) return; // another room was picked while this one was being built
     }
+    if (zone) zone.group.visible = false;
     zone = next;
     zone.group.visible = true;
     zone.setTheme(theme);
@@ -342,25 +359,27 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, vis
     last = settled = performance.now();
     raf = requestAnimationFrame(frame);
   };
-  applyTheme(theme);
-  open(first);
   onTheme((t) => { applyTheme(t); renderer.shadowMap.needsUpdate = true; });
+  applyTheme(currentTheme());
+  resize();
+  await open(first);
+  for (const o of [outline, wash]) void warmUp(renderer, o, camera, scene, effects ? composer.readBuffer : null);
+  host.append(renderer.domElement);
   new ResizeObserver(resize).observe(host);
   resize();
   new IntersectionObserver(([e]) => { visible = e?.isIntersecting ?? false; wake(); }, { rootMargin: '80px' }).observe(host);
-  requestAnimationFrame(() => { wake(); onReady(); });
+  wake(); // the first frame does some last set-up, so draw it before anyone is looking
 
   const setVisitor = (who: Identity): void => {
     visitor = who;
     const place = zones.get('inference')?.visitor;
-    if (!place) return; // that room is not built yet and will start with them
+    if (!place) return; // that room is not ready yet and will start with them
     place.set(who);
     renderer.shadowMap.needsUpdate = true;
     const shown = selected ?? hovered;
     if (shown?.pick === place.pick && shown.index === place.index) tip.innerHTML = labelHtml(place.pick.info(place.index));
   };
   const find = (): void => {
-    if (zone !== zones.get('inference')) open('inference');
     if (zone.visitor) select(picked(zone.visitor.pick, zone.visitor.index));
   };
 

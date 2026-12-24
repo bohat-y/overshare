@@ -3,10 +3,14 @@
  * direction, then wrapped with a grid. That gives smooth organic forms from a few numbers.
  */
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
+import { atOnce, type Steps } from '../lib/steps';
 
 export type Sdf = (x: number, y: number, z: number) => number;
 export type Rgb = readonly [number, number, number];
 export type Paint = (x: number, y: number, z: number, out: [number, number, number]) => void;
+
+/** Math.hypot is many times slower, and this runs millions of times per face. */
+const length = (x: number, y: number, z: number): number => Math.sqrt(x * x + y * y + z * z);
 
 export function ellipsoid(
   x: number, y: number, z: number,
@@ -14,8 +18,8 @@ export function ellipsoid(
   rx: number, ry: number, rz: number,
 ): number {
   const px = x - cx, py = y - cy, pz = z - cz;
-  const k0 = Math.hypot(px / rx, py / ry, pz / rz);
-  const k1 = Math.hypot(px / (rx * rx), py / (ry * ry), pz / (rz * rz));
+  const k0 = length(px / rx, py / ry, pz / rz);
+  const k1 = length(px / (rx * rx), py / (ry * ry), pz / (rz * rz));
   return k1 < 1e-6 ? -Math.min(rx, ry, rz) : (k0 * (k0 - 1)) / k1;
 }
 
@@ -29,7 +33,7 @@ export function capsule(
   const px = x - ax, py = y - ay, pz = z - az;
   const dx = bx - ax, dy = by - ay, dz = bz - az;
   const h = Math.max(0, Math.min(1, (px * dx + py * dy + pz * dz) / (dx * dx + dy * dy + dz * dz)));
-  return Math.hypot(px - dx * h, py - dy * h, pz - dz * h) - (ra + (rb - ra) * h);
+  return length(px - dx * h, py - dy * h, pz - dz * h) - (ra + (rb - ra) * h);
 }
 
 /** Blended union. */
@@ -67,10 +71,10 @@ export interface RadialOptions {
 }
 
 /** Wraps a grid around the origin, asking for the radius in every direction. */
-export function radialGeometry(
+export function* radialSteps(
   radius: (dx: number, dy: number, dz: number) => number,
   { cols, rows, focus = 1, from = 0, to = 1, field, paint }: RadialOptions,
-): BufferGeometry {
+): Steps<BufferGeometry> {
   const stride = cols + 1;
   const count = stride * (rows + 1);
   const pos = new Float32Array(count * 3);
@@ -79,6 +83,7 @@ export function radialGeometry(
   const col = paint ? new Float32Array(count * 3) : null;
 
   for (let j = 0; j <= rows; j++) {
+    yield;
     const theta = Math.PI * (from + (to - from) * (j / rows));
     const st = Math.sin(theta), ct = Math.cos(theta);
     for (let i = 0; i <= cols; i++) {
@@ -105,6 +110,7 @@ export function radialGeometry(
   const c = new Vector3();
   const rgb: [number, number, number] = [1, 1, 1];
   for (let j = 0; j <= rows; j++) {
+    yield;
     for (let i = 0; i <= cols; i++) {
       const o = (j * stride + i) * 3;
       const x = pos[o]!, y = pos[o + 1]!, z = pos[o + 2]!;
@@ -148,6 +154,8 @@ export function radialGeometry(
   g.setIndex(index);
   return g;
 }
+
+export const radialGeometry = (...args: Parameters<typeof radialSteps>): BufferGeometry => atOnce(radialSteps(...args));
 
 export interface LoftPoint {
   p: Vector3;

@@ -3,9 +3,10 @@ import { Group, Matrix4, Mesh, MeshBasicMaterial, RingGeometry, type IUniform } 
 import type { Identity } from '../lib/identity';
 import { rng } from '../lib/math';
 import { CREW } from '../lib/staff';
+import type { Steps } from '../lib/steps';
 import { contact, hitBoxes, Parts, place, type Zone } from './kit';
-import { buildPeople, onShift, type Resident } from './people';
-import { RACK, rackField } from './rack';
+import { onShift, peopleSteps, type Resident } from './people';
+import { RACK, rackFieldSteps } from './rack';
 import { buildRoom } from './room';
 
 const ROWS = [-3.55, -0.35, 2.85] as const;
@@ -69,20 +70,24 @@ const asVisitor = (who: Identity): Pick<Resident, 'who' | 'role' | 'note'> => ({
   who, role: `${who.document} · ${who.country}`, note: 'Verified. Stored here forever.',
 });
 
-export function buildHall(time: IUniform<number>, visitor: Identity): Zone {
+export function* hallSteps(time: IUniform<number>, visitor: Identity): Steps<Zone> {
   const group = new Group();
   const room = buildRoom({ width: 14.2, depth: 11.4, height: 4.2, perforated: [6, 10, 11] });
   group.add(room.group);
+  yield;
 
   const spots = ROWS.flatMap((z, row) =>
     Array.from({ length: PER_ROW }, (_, i) => ({ x: (i - (PER_ROW - 1) / 2) * RACK.width + 0.55, z, layout: (row + i * 2) % 3 })));
-  const racks = rackField(spots, time);
+  const racks = yield* rackFieldSteps(spots, time);
   group.add(racks.group);
   for (const z of ROWS) group.add(contact(PER_ROW * RACK.width, RACK.depth, 0.55, z, 0.7));
 
   const r = rng(5);
   const trays = new Group();
-  for (const z of ROWS) trays.add(overhead(z, r).mesh());
+  for (const z of ROWS) {
+    trays.add(overhead(z, r).mesh());
+    yield;
+  }
   trays.position.x = 0.55;
   group.add(trays);
 
@@ -93,7 +98,8 @@ export function buildHall(time: IUniform<number>, visitor: Identity): Zone {
   const cart = crashCart().mesh();
   cart.position.set(5.75, 0, 4.65);
   cart.rotation.y = 0.5;
-  const people = buildPeople([
+  yield;
+  const people = yield* peopleSteps([
     { ...asVisitor(visitor), pose: 'stand', at: [0.4, 4.7], turn: 0.4, angle: 0.4 },
     { ...onShift(CREW.robin), pose: 'tablet', at: [4.35, 4.75], turn: 1.3, angle: 0.7 },
     { ...onShift(CREW.sasha), pose: 'stand', at: [-4.6, 4.5], turn: 0.9, angle: 0.6 },

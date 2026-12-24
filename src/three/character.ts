@@ -4,8 +4,9 @@ import {
   MeshStandardMaterial, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { clamp, mix, pick, rng, smoothstep } from '../lib/math';
+import { atOnce, type Steps } from '../lib/steps';
 import {
-  capsule, ellipsoid, loft, radialGeometry, smax, smin, traceRadius, type LoftPoint, type Paint, type Sdf,
+  capsule, ellipsoid, loft, radialSteps, smax, smin, traceRadius, type LoftPoint, type Paint, type Sdf,
 } from './sculpt';
 
 /* skin, lip */
@@ -78,10 +79,11 @@ function headField(s: Shape): Sdf {
 }
 
 /** The head is symmetric, so half a table answers every lookup made by hair and beards. */
-function cachedRadius(head: Sdf): (dx: number, dy: number, dz: number) => number {
+function* cachedRadius(head: Sdf): Steps<(dx: number, dy: number, dz: number) => number> {
   const A = 96, B = 96;
   const table = new Float32Array((A + 1) * (B + 1));
   for (let j = 0; j <= B; j++) {
+    yield;
     const theta = (Math.PI * j) / B, st = Math.sin(theta), ct = Math.cos(theta);
     for (let i = 0; i <= A; i++) {
       const phi = (Math.PI * i) / A;
@@ -109,7 +111,7 @@ const strand = (a: number, drift: number): number =>
 const wobble = (x: number, y: number, z: number): number =>
   Math.sin(x * 5.1 + Math.sin(z * 4.3) * 1.3) * Math.sin(y * 4.7 + Math.sin(x * 3.9) * 1.1) * Math.cos(z * 5.3 + y * 1.7);
 
-export function buildCharacter(seed: number, { clay = false, detail = 1 }: CharacterOptions = {}): Character {
+export function* characterSteps(seed: number, { clay = false, detail = 1 }: CharacterOptions = {}): Steps<Character> {
   const r = rng(Math.imul(seed + 1, 0x9e3779b1));
   const one = (lo: number, hi: number): number => mix(lo, hi, r());
   const [skinHex, lipHex] = clay ? (['#d9cec3', '#cdbfb2'] as const) : pick(r, SKIN);
@@ -136,7 +138,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
 
   const group = new Group();
   const head = headField(shape);
-  const headRadius = cachedRadius(head);
+  const headRadius = yield* cachedRadius(head);
   const surface = new Vector3();
   /** Point on the front of the face at (x, y). */
   const faceZ = (x: number, y: number): number => {
@@ -219,7 +221,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
       out[i] = mix(mix(skin[i]!, lip[i]!, red), natural[i]!, grown) * shade;
     }
   };
-  const headGeometry = radialGeometry((dx, dy, dz) => traceRadius(head, dx, dy, dz, 1.35), {
+  const headGeometry = yield* radialSteps((dx, dy, dz) => traceRadius(head, dx, dy, dz, 1.35), {
     cols: Math.round(104 * detail), rows: Math.round(84 * detail), focus: 0.5, field: head, paint: paintSkin,
   });
   add(headGeometry, skinMat);
@@ -231,7 +233,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
     d = smax(d, -ellipsoid(x, y, z, 0.075, 0.025, 0.02, 0.05, 0.12, 0.075), 0.05);
     return d;
   };
-  const earGeo = radialGeometry((x, y, z) => traceRadius(ear, x, y, z, 0.32), { cols: 40, rows: 28, field: ear });
+  const earGeo = yield* radialSteps((x, y, z) => traceRadius(ear, x, y, z, 0.32), { cols: 40, rows: 28, field: ear });
   for (const side of [-1, 1]) {
     const e = add(earGeo, plainSkin, side * 0.83 * shape.width, -0.04, -0.06);
     e.scale.setScalar(shape.ear);
@@ -398,7 +400,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
     }
 
     const strands = groove, bulk = thick, edge = line2, outer = reach;
-    const hairGeo = radialGeometry(
+    const hairGeo = yield* radialSteps(
       (dx, dy, dz) => {
         const rh = headRadius(dx, dy, dz);
         surface.set(dx * rh, dy * rh, dz * rh);
@@ -414,7 +416,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
     add(hairGeo, hairMat);
 
     if (style === 'bun') {
-      const bun = radialGeometry((x, y, z) => 0.3 + Math.sin(Math.atan2(x, z) * 3 + y * 9) * 0.016, { cols: 48, rows: 32, paint: paintHair((x, y, z) => Math.sin(Math.atan2(x, z) * 3 + y * 30)) });
+      const bun = yield* radialSteps((x, y, z) => 0.3 + Math.sin(Math.atan2(x, z) * 3 + y * 9) * 0.016, { cols: 48, rows: 32, paint: paintHair((x, y, z) => Math.sin(Math.atan2(x, z) * 3 + y * 30)) });
       const high = r() < 0.6;
       add(bun, hairMat, 0, high ? 1.16 : 0.62, high ? -0.34 : -1.08);
     }
@@ -438,7 +440,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
   /* ---------- facial hair ---------- */
   if (beard === 'full' || beard === 'goatee') {
     const strands = (x: number, y: number, z: number): number => Math.sin(Math.atan2(x, z) * 34 + Math.sin(y * 9));
-    const geo = radialGeometry(
+    const geo = yield* radialSteps(
       (dx, dy, dz) => {
         const rh = headRadius(dx, dy, dz);
         const x = dx * rh, y = dy * rh, z = dz * rh, ax = Math.abs(x);
@@ -501,7 +503,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
     return d;
   };
   const folds = (x: number, y: number): number => Math.sin(x * 6 + y * 9) * Math.exp(-((Math.abs(x) - 0.85) ** 2) * 12) * 0.012;
-  add(radialGeometry((x, y, z) => traceRadius(torso, x, y, z, 2.2) + folds(x, y), { cols: 96, rows: 56, focus: 0.7 }), clothMat, 0, -1.92, -0.1);
+  add(yield* radialSteps((x, y, z) => traceRadius(torso, x, y, z, 2.2) + folds(x, y), { cols: 96, rows: 56, focus: 0.7 }), clothMat, 0, -1.92, -0.1);
   // chest that shows inside the collar
   if (top !== 'turtle') {
     const chest = add(new SphereGeometry(0.5, 32, 16), plainSkin, 0, -1.72, -0.06);
@@ -542,6 +544,8 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
 
   return { group, headGeometry, head, shape, backdrop: clay ? '#f6f3ef' : pick(r, BACKDROPS), yaw: one(-0.42, 0.42), skin: skinHex, cloth: clothMat };
 }
+
+export const buildCharacter = (seed: number, options?: CharacterOptions): Character => atOnce(characterSteps(seed, options));
 
 export function disposeTree(root: { traverse(cb: (o: unknown) => void): void }): void {
   root.traverse((o) => {
