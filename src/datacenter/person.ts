@@ -1,5 +1,5 @@
 /** A small full-body character: the portrait bust on a simple body. */
-import { CapsuleGeometry, Group, Mesh, MeshStandardMaterial, Vector3, type Material } from 'three';
+import { CapsuleGeometry, Group, Mesh, MeshStandardMaterial, SphereGeometry, Vector3, type Material } from 'three';
 import { buildCharacter } from '../three/character';
 import { loft, type LoftPoint } from '../three/sculpt';
 
@@ -22,7 +22,7 @@ export function buildPerson(seed: number, pose: Pose, height = 1.9): Group {
   const c = buildCharacter(seed, { detail: 0.6 });
   const body = new Group();
   body.add(c.group);
-  const cloth = new MeshStandardMaterial({ color: c.cloth, roughness: 0.92 });
+  const cloth = c.cloth;
   const trousers = new MeshStandardMaterial({ color: '#2b2f38', roughness: 0.9 });
   const skin = new MeshStandardMaterial({ color: c.skin, roughness: 0.6 });
   const shoes = new MeshStandardMaterial({ color: '#f2eee8', roughness: 0.7 });
@@ -35,6 +35,9 @@ export function buildPerson(seed: number, pose: Pose, height = 1.9): Group {
 
   const trunk = put(new Mesh(new CapsuleGeometry(0.98, 1.9, 8, 28), cloth), 0, -3.5, -0.08);
   trunk.scale.set(1, 1, 0.62);
+  // the seat of the trousers wraps the bottom of the trunk, so the waist is one clean line
+  const seat = put(new Mesh(new SphereGeometry(1, 28, 12, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), trousers), 0, -4.5, -0.08);
+  seat.scale.set(1.02, 1, 0.645);
   const sitting = pose === 'sit', hip = -4.9, foot = sitting ? -7.4 : -8.6;
   for (const s of [-1, 1]) {
     const x = s * 0.46;

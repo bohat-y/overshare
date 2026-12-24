@@ -43,7 +43,8 @@ export interface Character {
   backdrop: string;
   yaw: number;
   skin: string;
-  cloth: string;
+  /** Shared with the body, so clothes match below the bust. */
+  cloth: Material;
 }
 
 export interface CharacterOptions {
@@ -539,7 +540,7 @@ export function buildCharacter(seed: number, { clay = false, detail = 1 }: Chara
     add(loft(flap(-1), 12), shirt);
   }
 
-  return { group, headGeometry, head, shape, backdrop: clay ? '#f6f3ef' : pick(r, BACKDROPS), yaw: one(-0.42, 0.42), skin: skinHex, cloth: clothHex };
+  return { group, headGeometry, head, shape, backdrop: clay ? '#f6f3ef' : pick(r, BACKDROPS), yaw: one(-0.42, 0.42), skin: skinHex, cloth: clothMat };
 }
 
 export function disposeTree(root: { traverse(cb: (o: unknown) => void): void }): void {

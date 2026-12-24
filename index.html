@@ -145,6 +145,7 @@
                 <div><span>Retention</span><span>Indefinite</span></div>
                 <div><span>Used to train Aperture</span><span>Yes</span></div>
                 <div><span>Shared with partners</span><span>312</span></div>
+                <div><span>Stored in</span><span><a href="#infrastructure" id="seeMe">Our server room</a></span></div>
                 <div><span>Current listing price</span><span><a href="market.html">$14.00</a></span></div>
               </div>
               <div class="rbtns"><button class="btn ghost" type="button" id="restart">Start over</button><a class="btn pri" href="market.html">View listing</a></div>
@@ -309,9 +310,9 @@
         <div class="dcveil on" id="dcveil"></div>
         <div class="dcfb" id="dcfb">Loading the datacenter&hellip;</div>
         <div class="hud" id="hud"></div>
-        <div class="tip" id="tip"></div>
-        <span class="hint" id="dchint">Drag to look around, click a machine to inspect it<span class="vh">. With the keyboard, arrow keys rotate, plus and minus zoom, Escape resets.</span></span>
-        <div class="dcctl" id="dcctl" hidden><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="out" aria-label="Zoom out">&minus;</button><button type="button" data-act="reset">Reset view</button></div>
+        <div class="tip" id="tip" role="status"></div>
+        <span class="hint" id="dchint">Drag to look around, hover or click a machine or a person<span class="vh">. With the keyboard, arrow keys rotate, plus and minus zoom, Escape resets.</span></span>
+        <div class="dcctl" id="dcctl" hidden><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="out" aria-label="Zoom out">&minus;</button><button type="button" data-act="reset">Reset view</button><button type="button" data-act="find" id="dcfind">Find Alex</button></div>
       </div>
       <div class="cap2"><h3 id="capT">Inference cluster</h3><p id="capP">41,208 GPUs across nine regions. Every check runs on hardware we own, so your customers' data never touches anyone else's cloud.</p></div>
     </div>

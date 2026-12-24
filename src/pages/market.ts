@@ -1,6 +1,6 @@
 /** The joke breach page: a deliberately crude dark-web market. Everything on it is generated. */
 import '../styles/market.css';
-import { personSeed, personSurname } from '../home/person';
+import { personSeed, personSurname, personTail } from '../home/person';
 import { $, $$, closest, esc, store } from '../lib/dom';
 import { faceUrl } from '../lib/faces';
 import { fmt } from '../lib/format';
@@ -56,7 +56,7 @@ function fillSamples(): void {
   if (me) {
     rows.push({
       seed: personSeed(me), name: `${redact(me)} ${redact(personSurname(me))}`, country: 'EL', birth: '19**-**-**',
-      doc: `PASS ****${String(hash(me)).slice(-4)}`, price: 14, picture: store.get('session', 'ovr-px'), fresh: true,
+      doc: `PASS ****${personTail(me)}`, price: 14, picture: store.get('session', 'ovr-px'), fresh: true,
     });
   }
   const base = Math.floor(Math.random() * 1e6);

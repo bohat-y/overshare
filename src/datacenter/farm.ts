@@ -7,7 +7,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { faceUrl } from '../lib/faces';
 import { hash } from '../lib/math';
 import { canvas, contact, hitBoxes, instanced, Parts, place, texture, type Zone } from './kit';
-import { buildPerson } from './person';
+import { buildPeople, staff, type Resident } from './people';
 import { buildRoom } from './room';
 
 const NAMES = ['Ana R.', 'Marcus T.', 'Li W.', 'Oskar B.', 'Fatou D.', 'Hana S.', 'Diego P.', 'Yara K.'] as const;
@@ -258,20 +258,18 @@ export function buildFarm(): Zone {
   });
   group.add(desk().instances(desks, true), chair().instances(chairs, true));
 
-  const seat = (seed: number, x: number, z: number): void => {
+  const seat = (x: number, z: number, angle: number): Pick<Resident, 'pose' | 'at' | 'turn' | 'angle'> => {
     const c = chair().mesh();
     c.position.set(x, 0, z + 0.95);
-    const p = buildPerson(seed, 'sit', 1.62);
-    p.position.set(x, 0.02, z + 0.98);
-    p.rotation.y = Math.PI;
-    group.add(c, p, contact(0.6, 0.6, x, z + 0.95, 0.4));
+    group.add(c);
+    return { pose: 'sit', at: [x, z + 0.98], turn: Math.PI, angle };
   };
-  seat(110, -2.7 + 2.35, 2.5);
-  seat(125, -2.7 + 4.7, -0.9);
-  const boss = buildPerson(107, 'stand');
-  boss.position.set(5.4, 0, 0.9);
-  boss.rotation.y = -1.1;
-  group.add(boss, contact(0.5, 0.4, 5.4, 0.9, 0.5));
+  const people = buildPeople([
+    { who: staff(110, 'Jules Silva'), role: 'Account operator', note: 'Has been 212 people since breakfast.', ...seat(-2.7 + 2.35, 2.5, 1.1) },
+    { who: staff(125, 'Noor Okafor'), role: 'Account operator', note: 'Has been 187 people since breakfast.', ...seat(-2.7 + 4.7, -0.9, 0.7) },
+    { who: staff(107, 'Andrea Moran'), role: 'Head of growth operations', note: 'Holds 340 valid passports.', pose: 'stand', at: [5.4, 0.9], turn: -0.5, angle: 0.1 },
+  ]);
+  group.add(people.group);
 
   // rug, to break up the floor
   const rug = new Mesh(new RoundedBoxGeometry(10.4, 0.02, 6.4, 2, 0.01), new MeshStandardMaterial({ color: '#d9cfc5', roughness: 1 }));
@@ -286,8 +284,10 @@ export function buildFarm(): Zone {
   return {
     group,
     picks: [
+      people.pick,
       {
         mesh: phones, distance: 3.6,
+        angle: (i) => (slots[i]!.elements[12]! < -5.8 ? 0.9 : 0.34), // the side wall is seen from the right
         info: (i) => ({ title: `Device #${4000 + i}`, detail: `Synthetic applicant "${NAMES[i % NAMES.length]}"`, note: `KYC passed at ${CLIENTS[i % CLIENTS.length]}`, hot: true }),
       },
       { mesh: monitors, distance: 5, info: (i) => ({ title: `Operator node ${i + 1}`, detail: 'Account factory', note: `${380 + i * 17} accounts opened today` }) },

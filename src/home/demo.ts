@@ -3,7 +3,7 @@ import { $, $$, store } from '../lib/dom';
 import { face } from '../lib/faces';
 import { rng } from '../lib/math';
 import { wait } from '../lib/motion';
-import { personSeed, personSurname } from './person';
+import { personSeed, personSurname, verified } from './person';
 
 type Step = 0 | 1 | 2 | 3;
 const STEPS: readonly Step[] = [0, 1, 2, 3];
@@ -137,6 +137,7 @@ async function flow(): Promise<void> {
 
   /* result */
   show(3, true);
+  verified({ name: state.name, document: state.doc, country: state.ctry }, photo);
   $('#resFace').innerHTML = photo ? `<img class="cap" alt="Your selfie" src="${photo}">` : face(seed);
   $('#resName').textContent = `${state.name} ${surname}`;
   $('#resDoc').textContent = `${state.doc} · ${state.ctry}`;

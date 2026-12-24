@@ -2,7 +2,7 @@
 import { Group, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PlaneGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { canvas, contact, hitBoxes, instanced, Parts, texture, type Zone } from './kit';
-import { buildPerson } from './person';
+import { buildPeople, staff } from './people';
 import { ledField } from './rack';
 import { buildRoom } from './room';
 
@@ -180,17 +180,17 @@ export function buildTraining(): Zone {
   });
   let glow = 0.3;
 
-  const tech = buildPerson(103, 'tablet');
-  tech.position.set(2.6, 0, 3.95);
-  tech.rotation.y = 2.5;
-  group.add(tech, contact(0.5, 0.4, 2.6, 3.95, 0.5));
+  const people = buildPeople([
+    { who: staff(103, 'Kim Tanaka'), role: 'Model trainer', note: 'Own face in the training set since 2021.', pose: 'tablet', at: [2.6, 3.95], turn: 1.2, angle: 0.6 },
+  ]);
+  group.add(people.group);
 
   const boxes = hitBoxes([W, H, D], spots.map((s) => new Matrix4().makeTranslation(s.x, H / 2, s.z)));
   group.add(boxes);
   let blink = 0, paint = 0;
   return {
     group,
-    picks: [{
+    picks: [people.pick, {
       mesh: boxes,
       distance: 5.6,
       info: (i) => ({ title: `TRN-CAB-${String(i + 1).padStart(3, '0')}`, detail: 'Training Aperture 3', note: "Today's batch: 1.2M customer selfies", hot: true }),

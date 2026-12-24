@@ -1,13 +1,13 @@
 /** Product tabs and the document extraction preview. */
 import { $, $$, closest } from '../lib/dom';
 import { face } from '../lib/faces';
-import { hash } from '../lib/math';
 import { reduceMotion } from '../lib/motion';
 import { tabs } from '../lib/tabs';
+import { SAMPLE } from './person';
 
 const FIELDS: readonly (readonly [label: string, value: string])[] = [
-  ['Document type', 'Passport'], ['Surname', 'KOWALSKI'], ['Given names', 'ALEX'], ['Date of birth', '14 MAR 1991'],
-  ['Document no.', 'X4471023'], ['Expiry', '02 JUN 2031'], ['Stored until', 'Never deleted'],
+  ['Document type', 'Passport'], ['Surname', 'KOWALSKI'], ['Given names', 'ALEX'], ['Date of birth', SAMPLE.born],
+  ['Document no.', SAMPLE.number], ['Expiry', '02 JUN 2031'], ['Stored until', 'Never deleted'],
 ];
 const PRINTED = FIELDS.length - 1; // the last field isn't on the passport, so it frames the whole card
 
@@ -15,7 +15,7 @@ export function mountProduct(): void {
   tabs($('#ptabs'), (tab) => {
     for (const p of $$('.pp')) p.classList.toggle('on', p.dataset.pp === tab.dataset.p);
   });
-  const alex = hash('ext-alex');
+  const alex = SAMPLE.seed;
   $('#extFace').innerHTML = face(alex);
   $('#mA').innerHTML = face(alex, 'large');
   $('#mB').innerHTML = face(alex, 'large');

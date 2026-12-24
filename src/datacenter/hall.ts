@@ -1,8 +1,9 @@
 /** Inference: three rows of racks with fibre overhead and cooling along the wall. */
-import { Group, Matrix4, type IUniform } from 'three';
+import { Group, Matrix4, Mesh, MeshBasicMaterial, RingGeometry, type IUniform } from 'three';
+import type { Identity } from '../lib/identity';
 import { rng } from '../lib/math';
 import { contact, hitBoxes, Parts, place, type Zone } from './kit';
-import { buildPerson } from './person';
+import { buildPeople, staff, type Resident } from './people';
 import { RACK, rackField } from './rack';
 import { buildRoom } from './room';
 
@@ -63,7 +64,11 @@ function crashCart(): Parts {
   return p;
 }
 
-export function buildHall(time: IUniform<number>): Zone {
+const asVisitor = (who: Identity): Pick<Resident, 'who' | 'role' | 'note'> => ({
+  who, role: `${who.document} · ${who.country}`, note: 'Verified. Stored here forever.',
+});
+
+export function buildHall(time: IUniform<number>, visitor: Identity): Zone {
   const group = new Group();
   const room = buildRoom({ width: 14.2, depth: 11.4, height: 4.2, perforated: [6, 10, 11] });
   group.add(room.group);
@@ -87,13 +92,16 @@ export function buildHall(time: IUniform<number>): Zone {
   const cart = crashCart().mesh();
   cart.position.set(5.75, 0, 4.65);
   cart.rotation.y = 0.5;
-  const tech = buildPerson(118, 'tablet');
-  tech.position.set(4.35, 0, 4.75);
-  tech.rotation.y = 2.75;
-  const tech2 = buildPerson(104, 'stand');
-  tech2.position.set(-3.4, 0, 1.35);
-  tech2.rotation.y = 0.9;
-  group.add(cart, tech, tech2, contact(0.8, 0.5, 5.75, 4.65, 0.4), contact(0.5, 0.4, 4.35, 4.75, 0.5), contact(0.5, 0.4, -3.4, 1.35, 0.5));
+  const people = buildPeople([
+    { ...asVisitor(visitor), pose: 'stand', at: [0.4, 4.7], turn: 0.4, angle: 0.4 },
+    { who: staff(118, 'Robin Haddad'), role: 'Rack technician', note: 'Carries your passport scans on a tablet.', pose: 'tablet', at: [4.35, 4.75], turn: 1.3, angle: 0.7 },
+    { who: staff(104, 'Sasha Dubois'), role: 'Night shift', note: 'Has seen your selfie. Liked it.', pose: 'stand', at: [-4.6, 4.5], turn: 0.9, angle: 0.6 },
+  ]);
+  const spot = new Mesh(new RingGeometry(0.44, 0.5, 64), new MeshBasicMaterial({ color: '#ff5a1f', transparent: true, toneMapped: false, depthWrite: false }));
+  spot.rotation.x = -Math.PI / 2;
+  spot.position.set(0.4, 0.02, 4.7);
+  spot.renderOrder = 2;
+  group.add(cart, people.group, spot, contact(0.8, 0.5, 5.75, 4.65, 0.4));
 
   const boxes = hitBoxes([RACK.width, RACK.height, RACK.depth], spots.map((s) => new Matrix4().makeTranslation(s.x, RACK.height / 2, s.z)));
   group.add(boxes);
@@ -101,7 +109,7 @@ export function buildHall(time: IUniform<number>): Zone {
   let blink = 0;
   return {
     group,
-    picks: [{
+    picks: [people.pick, {
       mesh: boxes,
       distance: 5.4,
       info(i) {
@@ -113,7 +121,9 @@ export function buildHall(time: IUniform<number>): Zone {
       },
     }],
     view: { target: [0.1, 0.2, 0.35], radius: 26.2, theta: 0.6, phi: 1.1 },
-    update(_now, dt) {
+    visitor: { pick: people.pick, index: 0, set: (who) => people.replace(0, asVisitor(who)) },
+    update(now, dt) {
+      spot.scale.setScalar(1 + 0.12 * Math.sin(now / 520));
       blink += dt;
       if (blink < 0.08) return;
       blink = 0;

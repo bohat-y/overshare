@@ -2,6 +2,7 @@
 import type { Stage, View } from '../datacenter/stage';
 import { $, $$, closest } from '../lib/dom';
 import { reduceMotion } from '../lib/motion';
+import { currentVisitor, onVisitor } from './person';
 
 interface Caption { title: string; text: string; stats: readonly (readonly [label: string, value: string, hot?: boolean])[] }
 
@@ -26,9 +27,25 @@ export const isView = (v: unknown): v is View => typeof v === 'string' && v in C
 
 let view: View = 'inference';
 let stage: Stage | null = null;
+let seeking = false; // someone asked to see themselves, and the 3D view may not be there yet
 export const currentView = (): View => view;
 
+function arrive(): void {
+  if (!seeking || !stage || view !== 'inference') return;
+  seeking = false;
+  stage.find();
+}
+
+/** Takes the visitor to their own figure in the server room. */
+export function findVisitor(): void {
+  const here = view === 'inference';
+  if (!here) setView('inference');
+  seeking = true;
+  if (here) arrive();
+}
+
 export function setView(next: View): void {
+  seeking = false;
   const changed = next !== view;
   view = next;
   const c = CAPTIONS[next];
@@ -42,6 +59,7 @@ export function setView(next: View): void {
   setTimeout(() => {
     // The first visit builds the room, so let the veil finish fading in before that work starts.
     stage?.go(view);
+    arrive();
     requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on')));
   }, reduceMotion ? 0 : 240);
 }
@@ -58,15 +76,24 @@ export function mountInfra(): void {
     if (act === 'in') stage?.zoom(1);
     else if (act === 'out') stage?.zoom(-1);
     else if (act === 'reset') stage?.reset();
+    else if (act === 'find') findVisitor();
+  });
+  $('#seeMe').addEventListener('click', findVisitor);
+  const nameButton = (name: string): void => { $('#dcfind').textContent = `Find ${name.split(' ')[0]}`; };
+  nameButton(currentVisitor().name);
+  onVisitor((who) => {
+    nameButton(who.name);
+    stage?.setVisitor(who);
   });
 
   const load = async (): Promise<void> => {
     try {
       const { mountStage } = await import('../datacenter/stage');
-      stage = mountStage(host, $('#tip'), view, () => {
+      stage = mountStage(host, $('#tip'), view, currentVisitor(), () => {
         note.remove();
         controls.hidden = false;
         $('#dcveil').classList.remove('on');
+        arrive();
       });
     } catch (err) {
       console.error(err);

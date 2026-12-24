@@ -10,12 +10,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { esc } from '../lib/dom';
+import { face } from '../lib/faces';
+import type { Identity } from '../lib/identity';
 import { clamp, damp } from '../lib/math';
 import { finePointer, reduceMotion } from '../lib/motion';
 import { currentTheme, onTheme, type Theme } from '../lib/theme';
 import { buildFarm } from './farm';
 import { buildHall } from './hall';
-import { instanceBox, type Pickable, type Zone } from './kit';
+import { instanceBox, type Info, type Pickable, type Zone } from './kit';
 import { buildTraining } from './training';
 
 export type View = 'inference' | 'training' | 'farm';
@@ -23,13 +25,26 @@ export interface Stage {
   go(view: View): void;
   zoom(step: 1 | -1): void;
   reset(): void;
+  /** Puts someone else in the visitor's place. */
+  setVisitor(who: Identity): void;
+  /** Walks up to the visitor and opens their card. */
+  find(): void;
 }
 
-interface Picked { pick: Pickable; index: number; top: Vector3 }
+interface Picked { pick: Pickable; index: number; top: Vector3; size: Vector3 }
 
 const SWING = 0.62;
+const NARROW = 560; // px; below this a person and their card share the width
 
-export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, onReady: () => void): Stage {
+function labelHtml({ title, detail, note, hot, portrait, rows }: Info): string {
+  const last = hot ? `<em>${esc(note)}</em>` : esc(note);
+  if (!portrait || !rows) return `<b>${esc(title)}</b><span>${esc(detail)}</span><br>${last}`;
+  const picture = portrait.photo ? `<img alt="" src="${esc(portrait.photo)}">` : face(portrait.seed);
+  const lines = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  return `<div class="who"><div class="ph">${picture}</div><div><b>${esc(title)}</b><span>${esc(detail)}</span></div></div><dl>${lines}</dl>${last}`;
+}
+
+export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, visitor: Identity, onReady: () => void): Stage {
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   let ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2); // at least 1.5, so thin cables stay clean on low-density screens
   renderer.setPixelRatio(ratio);
@@ -68,7 +83,7 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, onR
 
   /* ---------- rooms, built the first time they are opened ---------- */
   const time: IUniform<number> = { value: 0 };
-  const builders: Record<View, () => Zone> = { inference: () => buildHall(time), training: buildTraining, farm: buildFarm };
+  const builders: Record<View, () => Zone> = { inference: () => buildHall(time, visitor), training: buildTraining, farm: buildFarm };
   const zones = new Map<View, Zone>();
   let zone!: Zone;
   let theme: Theme = currentTheme();
@@ -127,7 +142,8 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, onR
       o.scale.copy(size).multiplyScalar(1.015).addScalar(0.015);
     }
     const info = p.pick.info(p.index);
-    tip.innerHTML = `<b>${esc(info.title)}</b><span>${esc(info.detail)}</span><br>${info.hot ? `<em>${esc(info.note)}</em>` : esc(info.note)}`;
+    tip.classList.toggle('idcard', info.portrait !== undefined);
+    tip.innerHTML = labelHtml(info);
   }
 
   function select(p: Picked | null): void {
@@ -141,8 +157,17 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, onR
     goalRadius = p.pick.distance;
     zoomLevel = 1;
     turn = tilt = 0;
-    goalTheta = p.pick === zone.picks[0] && zone === zones.get('farm') && position.x < -5.8 ? 0.9 : 0.34;
+    goalTheta = p.pick.angle?.(p.index) ?? 0.34;
     goalPhi = 1.28;
+    if (p.pick.beside && host.clientWidth <= NARROW) {
+      goalTarget.x += Math.cos(goalTheta) * 0.75;
+      goalTarget.z -= Math.sin(goalTheta) * 0.75;
+    }
+  }
+
+  function picked(pick: Pickable, index: number): Picked {
+    const { position, size } = instanceBox(pick.mesh, index);
+    return { pick, index, size, top: position.setY(position.y + size.y / 2 + 0.04) };
   }
 
   const ray = new Raycaster(), mouse = new Vector2();
@@ -153,8 +178,7 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, onR
     const hit = ray.intersectObjects(zone.picks.map((p) => p.mesh), false)[0];
     const pick = hit && zone.picks.find((p) => p.mesh === hit.object);
     if (!hit || !pick || hit.instanceId === undefined) return null;
-    const box = instanceBox(pick.mesh, hit.instanceId);
-    return { pick, index: hit.instanceId, top: box.position.setY(box.position.y + box.size.y / 2 + 0.04) };
+    return picked(pick, hit.instanceId);
   }
   const same = (a: Picked | null, b: Picked | null): boolean => a?.pick === b?.pick && a?.index === b?.index;
 
@@ -246,8 +270,18 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, onR
     if (!p) return;
     screen.copy(p.top).project(camera);
     const w = host.clientWidth, h = host.clientHeight;
-    const x = clamp((screen.x * 0.5 + 0.5) * w - tip.offsetWidth / 2, 10, w - tip.offsetWidth - 10);
-    const y = clamp((-screen.y * 0.5 + 0.5) * h - tip.offsetHeight - 10, 10, h - tip.offsetHeight - 10);
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    const px = (screen.x * 0.5 + 0.5) * w, py = (-screen.y * 0.5 + 0.5) * h;
+    let x = px - tw / 2, y = py - th - 10;
+    if (p.pick.beside) {
+      // next to a person, so the card never covers their face
+      const scale = h / (2 * camera.position.distanceTo(p.top) * Math.tan((camera.fov * Math.PI) / 360));
+      const gap = (p.size.x / 2) * scale + (w > NARROW ? 18 : 6);
+      x = px + gap + tw + 10 < w || px < w / 2 ? px + gap : px - gap - tw;
+      y = py;
+    }
+    x = clamp(x, 10, w - tw - 10);
+    y = clamp(y, 10, h - th - 10);
     tip.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
   }
 
@@ -316,5 +350,19 @@ export function mountStage(host: HTMLElement, tip: HTMLElement, first: View, onR
   new IntersectionObserver(([e]) => { visible = e?.isIntersecting ?? false; wake(); }, { rootMargin: '80px' }).observe(host);
   requestAnimationFrame(() => { wake(); onReady(); });
 
-  return { go: open, zoom, reset };
+  const setVisitor = (who: Identity): void => {
+    visitor = who;
+    const place = zones.get('inference')?.visitor;
+    if (!place) return; // that room is not built yet and will start with them
+    place.set(who);
+    renderer.shadowMap.needsUpdate = true;
+    const shown = selected ?? hovered;
+    if (shown?.pick === place.pick && shown.index === place.index) tip.innerHTML = labelHtml(place.pick.info(place.index));
+  };
+  const find = (): void => {
+    if (zone !== zones.get('inference')) open('inference');
+    if (zone.visitor) select(picked(zone.visitor.pick, zone.visitor.index));
+  };
+
+  return { go: open, zoom, reset, setVisitor, find };
 }

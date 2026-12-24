@@ -6,12 +6,21 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Identity } from '../lib/identity';
 import type { Theme } from '../lib/theme';
 
 export type Surface = 'metal' | 'paint' | 'rubber' | 'glow';
 type V3 = readonly [number, number, number];
 
-export interface Info { title: string; detail: string; note: string; hot?: boolean }
+export interface Info {
+  title: string;
+  detail: string;
+  note: string;
+  hot?: boolean;
+  /** People get an ID card: a portrait and a few labelled lines. */
+  portrait?: { seed: number; photo?: string };
+  rows?: readonly (readonly [label: string, value: string])[];
+}
 
 /** Something that can be hovered, clicked and described. */
 export interface Pickable {
@@ -19,6 +28,10 @@ export interface Pickable {
   info: (instance: number) => Info;
   /** Camera distance when it is focused. */
   distance: number;
+  /** Camera direction when it is focused. */
+  angle?: (instance: number) => number;
+  /** Put the label next to it instead of on top. */
+  beside?: boolean;
 }
 
 export interface Zone {
@@ -27,6 +40,8 @@ export interface Zone {
   view: { target: V3; radius: number; theta: number; phi: number };
   update(now: number, dt: number): void;
   setTheme(theme: Theme): void;
+  /** Where the visitor stands, in the one room that has them. */
+  visitor?: { pick: Pickable; index: number; set(who: Identity): void };
 }
 
 const MATERIALS: Record<Surface, () => Material> = {
