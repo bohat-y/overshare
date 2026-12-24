@@ -15,19 +15,21 @@ export const SAMPLE: Identity = {
 };
 
 /* ---------- the visitor, once we know their name ---------- */
-export interface Visitor { name: string; document: string; country: string; town?: string }
+export interface Visitor { name: string; surname?: string; document: string; country: string; town?: string }
 /** `tiny` is the 18 px version the market shows. */
 export interface Photo { full: string; tiny: string }
 
 const KEY = 'ovr-person', PICTURE = 'ovr-px';
-const toIdentity = ({ name, document, country, town }: Visitor): Identity =>
-  identity(personSeed(name), `${name} ${personSurname(name)}`, { document, country, tail: String(hash(name)).slice(-4), ...(town ? { town } : {}) });
+const toIdentity = ({ name, surname, document, country, town }: Visitor): Identity =>
+  identity(personSeed(name), `${name} ${surname ?? personSurname(name)}`, { document, country, tail: String(hash(name)).slice(-4), ...(town ? { town } : {}) });
 
 function remembered(): Visitor | null {
   try {
     const v = JSON.parse(store.get('local', KEY) ?? 'null') as Partial<Visitor> | null;
     const ok = typeof v?.name === 'string' && typeof v.document === 'string' && typeof v.country === 'string' && v.country in COUNTRIES;
-    return ok ? { name: v.name!, document: v.document!, country: v.country!, ...(typeof v.town === 'string' ? { town: v.town } : {}) } : null;
+    if (!ok) return null;
+    const extra = { ...(typeof v.town === 'string' ? { town: v.town } : {}), ...(typeof v.surname === 'string' ? { surname: v.surname } : {}) };
+    return { name: v.name!, document: v.document!, country: v.country!, ...extra };
   } catch {
     return null;
   }
@@ -51,8 +53,11 @@ export function setVisitor(next: Visitor, photo: Photo | null): void {
   for (const fn of listeners) fn(person);
 }
 
-/** Someone typed a name into the lookup. If they already did the demo, their document and photo stay. */
-export function recognise(name: string, town: string | undefined): Identity {
-  if (visitor?.name.toLowerCase() !== name.toLowerCase()) setVisitor({ name, document: 'Passport', country: 'Nauru', ...(town ? { town } : {}) }, null);
+/** Someone looked themselves up. If they already did the demo under that name, their document and photo stay. */
+export function recognise(name: string, surname: string | undefined, town: string | undefined): Identity {
+  const same = (a: string | undefined, b: string | undefined): boolean => a?.toLowerCase() === b?.toLowerCase();
+  if (!visitor || !same(visitor.name, name) || (surname && !same(visitor.surname ?? personSurname(name), surname))) {
+    setVisitor({ name, document: 'Passport', country: 'Nauru', ...(surname ? { surname } : {}), ...(town ? { town } : {}) }, null);
+  }
   return person;
 }

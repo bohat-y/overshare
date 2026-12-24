@@ -403,11 +403,11 @@
         <div class="sec-h c">
           <span class="kick">Find yourself</span>
           <h2>Have you been overshared?</h2>
-          <p class="lede">Twelve breaches, one search box. Tell us your first name and we'll tell you where it went.</p>
+          <p class="lede">Twelve breaches, one search box. Enter your name or email and we'll tell you where it went.</p>
         </div>
         <form class="lkform" id="lookF" novalidate>
-          <label class="vh" for="lookN">First name</label>
-          <input type="text" id="lookN" data-first maxlength="24" autocomplete="off" placeholder="First name" aria-describedby="lookE">
+          <label class="vh" for="lookN">Name or email</label>
+          <input type="text" id="lookN" data-first maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name or email" aria-describedby="lookE">
           <button class="btn pri" type="submit" id="lookGo">Find yourself</button>
         </form>
         <p class="err" id="lookE" role="alert"></p>
