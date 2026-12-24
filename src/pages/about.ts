@@ -1,4 +1,6 @@
 import '../styles/site.css';
+import { mountBackdrops } from '../backdrop/engine';
+import { SCENES } from '../backdrop/scenes';
 import { $, $$, closest, esc } from '../lib/dom';
 import { face } from '../lib/faces';
 import { clamp, hash } from '../lib/math';
@@ -16,6 +18,7 @@ const VACANT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="
 
 initTheme();
 mountNav();
+mountBackdrops(SCENES);
 
 /* wall of verified people: three rows drifting in opposite directions */
 $('#wall').innerHTML = [0, 1, 2].map((row) => {

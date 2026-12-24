@@ -1,4 +1,6 @@
 import '../styles/site.css';
+import { mountBackdrops } from '../backdrop/engine';
+import { SCENES } from '../backdrop/scenes';
 import { currentLang, isLang, mountCode, setLang } from '../home/code-samples';
 import { demoState, mountDemo, restoreDemo } from '../home/demo';
 import { currentView, isView, mountInfra, setView } from '../home/infra';
@@ -14,6 +16,7 @@ import { initTheme } from '../lib/theme';
 
 initTheme();
 mountNav();
+mountBackdrops(SCENES);
 mountDemo();
 mountProduct();
 mountCode();
