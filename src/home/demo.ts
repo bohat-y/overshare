@@ -3,8 +3,9 @@ import { $, $$ } from '../lib/dom';
 import { face } from '../lib/faces';
 import { COUNTRIES } from '../lib/identity';
 import { rng } from '../lib/math';
-import { wait } from '../lib/motion';
+import { reduceMotion, wait } from '../lib/motion';
 import { locate } from '../lib/place';
+import { hideToast, showToast } from '../lib/toast';
 import { personSeed, personSurname, setVisitor, type Photo } from './person';
 
 type Step = 0 | 1 | 2 | 3;
@@ -33,6 +34,12 @@ function show(step: Step, focus = false): void {
     else li.removeAttribute('aria-current');
   });
   if (focus) $(`#d${step} h4`).focus({ preventScroll: true });
+}
+
+/** On phones the start button sits below the fold of the next steps, so bring the card back into view. */
+function showCard(): void {
+  const card = $('.app');
+  if (card.getBoundingClientRect().top < 60) card.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
 }
 
 function stopCamera(): void {
@@ -75,6 +82,7 @@ async function flow(): Promise<void> {
 
   /* document */
   show(1, true);
+  showCard();
   say('Scanning your document.');
   const cap = $('#cap');
   cap.classList.remove('locked');
@@ -135,6 +143,11 @@ async function flow(): Promise<void> {
   prompt.textContent = 'Done';
   await wait(500);
   if (stale()) return;
+  showToast({
+    title: 'Thanks for helping improve our AI!',
+    text: photo ? 'Selfie 2,400,118,205 just joined the training set.' : 'Your sample face just joined the training set.',
+    picture: photo ? `<img class="cap" alt="" src="${photo.full}">` : face(seed),
+  });
 
   /* result */
   const town = (await place)?.town;
@@ -157,6 +170,7 @@ async function flow(): Promise<void> {
 
 function backToStart(focus = true): void {
   run++;
+  hideToast();
   pending?.then((s) => s.getTracks().forEach((t) => t.stop())).catch(() => undefined);
   pending = null;
   stopCamera();

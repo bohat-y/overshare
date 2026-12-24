@@ -13,10 +13,12 @@ import { withHostState } from '../lib/host-state';
 import { mountNav } from '../lib/nav';
 import { mountScroll } from '../lib/scroll';
 import { initTheme } from '../lib/theme';
+import { mountToast } from '../lib/toast';
 
 initTheme();
 mountNav();
 mountBackdrops(SCENES);
+mountToast();
 mountDemo();
 mountProduct();
 mountCode();

@@ -3245,6 +3245,96 @@ ov-face img {
   }
 }
 
+/* ---------- notification ---------- */
+.toast {
+  position: fixed;
+  z-index: 70;
+  right: max(24px, env(safe-area-inset-right, 0px));
+  bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(400px, calc(100vw - 32px));
+  padding: 14px 10px 14px 16px;
+  border: 1px solid var(--line2);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--sh3);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15),
+    opacity 0.25s,
+    visibility 0s 0.5s;
+}
+.toast.on {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+.toast .tface {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--soft);
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--red);
+}
+.toast .tface img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.toast p {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.toast b,
+.toast p span {
+  display: block;
+}
+.toast b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.toast p span {
+  margin-top: 2px;
+  color: var(--mut);
+}
+.toast button {
+  flex: none;
+  align-self: start;
+  width: 44px;
+  height: 44px;
+  margin: -8px -4px -8px 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mut);
+  cursor: pointer;
+}
+.toast button:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.toast button svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 560px) {
+  .toast {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* ---------- breach lookup ---------- */
 .lk {
   max-width: 720px;
@@ -3599,5 +3689,20 @@ summary:hover {
   }
   .lkbtns .btn {
     flex: 1 1 100%;
+  }
+}
+
+/* ---------- fingers need more room than a mouse ---------- */
+@media (pointer: coarse) {
+  .ticks button,
+  .ctabs .cp {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 430px) {
+  .status {
+    padding-inline: 10px;
+    font-size: 12.5px;
   }
 }

@@ -68,6 +68,12 @@ body {
   width: 90px;
   min-height: 32px;
 }
+/* iPhones zoom the page when a field has smaller text */
+@media (pointer: coarse) {
+  .gate input {
+    font-size: 16px;
+  }
+}
 .gate button,
 .order button,
 .mk button {
