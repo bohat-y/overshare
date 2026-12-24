@@ -2,7 +2,7 @@
 import type { Stage, View } from '../datacenter/stage';
 import { $, $$, closest } from '../lib/dom';
 import { reduceMotion } from '../lib/motion';
-import { currentVisitor, onVisitor } from './person';
+import { currentPerson, currentVisitor, onPerson } from './person';
 
 interface Caption { title: string; text: string; stats: readonly (readonly [label: string, value: string, hot?: boolean])[] }
 
@@ -78,18 +78,18 @@ export function mountInfra(): void {
     else if (act === 'reset') stage?.reset();
     else if (act === 'find') findVisitor();
   });
-  $('#seeMe').addEventListener('click', findVisitor);
-  const nameButton = (name: string): void => { $('#dcfind').textContent = `Find ${name.split(' ')[0]}`; };
-  nameButton(currentVisitor().name);
-  onVisitor((who) => {
-    nameButton(who.name);
+  document.addEventListener('click', (e) => { if (closest(e, '[data-find-me]')) findVisitor(); });
+  const nameButton = (): void => { $('#dcfind').textContent = currentVisitor() ? 'Find yourself' : 'Find Alex'; };
+  nameButton();
+  onPerson((who) => {
+    nameButton();
     stage?.setVisitor(who);
   });
 
   const load = async (): Promise<void> => {
     try {
       const { mountStage } = await import('../datacenter/stage');
-      stage = mountStage(host, $('#tip'), view, currentVisitor(), () => {
+      stage = mountStage(host, $('#tip'), view, currentPerson(), () => {
         note.remove();
         controls.hidden = false;
         $('#dcveil').classList.remove('on');

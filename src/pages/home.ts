@@ -2,6 +2,7 @@ import '../styles/site.css';
 import { currentLang, isLang, mountCode, setLang } from '../home/code-samples';
 import { demoState, mountDemo, restoreDemo } from '../home/demo';
 import { currentView, isView, mountInfra, setView } from '../home/infra';
+import { mountLookup } from '../home/lookup';
 import { mountPricing, pricingState, restorePricing } from '../home/pricing';
 import { mountProduct } from '../home/product';
 import { mountTrust } from '../home/trust';
@@ -19,6 +20,7 @@ mountCode();
 mountPricing();
 mountTrust();
 mountInfra();
+mountLookup();
 
 const save = () => ({ ...demoState(), ...pricingState(), view: currentView() as string, lang: currentLang() as string });
 withHostState(save, (saved) => {

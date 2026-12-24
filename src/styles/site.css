@@ -3222,6 +3222,144 @@ ov-face img {
   object-position: 50% 40%;
 }
 
+/* ---------- breach lookup ---------- */
+.lk {
+  max-width: 720px;
+  margin-inline: auto;
+}
+.lkform {
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  margin: 28px auto 0;
+}
+.lkform input {
+  flex: 1;
+  min-height: 52px;
+}
+.lkform .btn {
+  min-height: 52px;
+  margin: 0;
+}
+.lk > .err {
+  margin: 10px 0 0;
+  text-align: center;
+}
+.lkres {
+  margin-top: 14px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--sh2);
+}
+.lkscan p {
+  margin: 0 0 12px;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.lkbar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.lkbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: width 0.13s linear;
+}
+.lkhead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lkhead h3 {
+  margin: 0;
+  font-size: clamp(21px, 2.6vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.lkhead h3:focus {
+  outline: none;
+}
+.lkface {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.lkface > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.lkfacts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+  margin: 24px 0 18px;
+}
+.lkfacts div {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--redsoft);
+}
+.lkfacts span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--mut);
+}
+.lkfacts b {
+  display: block;
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.lkfacts i {
+  font-style: normal;
+  color: var(--redd);
+  font-variant-numeric: tabular-nums;
+}
+.lkrows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14.5px;
+}
+.lkrows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  padding: 11px 2px;
+  border-top: 1px solid var(--line);
+}
+.lkrows b {
+  font-weight: 500;
+}
+.lkrows span {
+  color: var(--mut);
+}
+.lkbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.lkfoot {
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  color: var(--mut);
+}
+
 /* ---------- 3D view controls ---------- */
 .dcveil {
   position: absolute;
@@ -3425,5 +3563,19 @@ summary:hover {
   }
   .dcw:has(.tip.idcard.on) .hud {
     opacity: 0;
+  }
+}
+@media (max-width: 600px) {
+  .lkform {
+    flex-direction: column;
+  }
+  .lkform input {
+    flex: none;
+  }
+  .lkfacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lkbtns .btn {
+    flex: 1 1 100%;
   }
 }

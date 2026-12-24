@@ -2,8 +2,9 @@
 import { Group, Matrix4, Mesh, MeshBasicMaterial, RingGeometry, type IUniform } from 'three';
 import type { Identity } from '../lib/identity';
 import { rng } from '../lib/math';
+import { CREW } from '../lib/staff';
 import { contact, hitBoxes, Parts, place, type Zone } from './kit';
-import { buildPeople, staff, type Resident } from './people';
+import { buildPeople, onShift, type Resident } from './people';
 import { RACK, rackField } from './rack';
 import { buildRoom } from './room';
 
@@ -94,8 +95,8 @@ export function buildHall(time: IUniform<number>, visitor: Identity): Zone {
   cart.rotation.y = 0.5;
   const people = buildPeople([
     { ...asVisitor(visitor), pose: 'stand', at: [0.4, 4.7], turn: 0.4, angle: 0.4 },
-    { who: staff(118, 'Robin Haddad'), role: 'Rack technician', note: 'Carries your passport scans on a tablet.', pose: 'tablet', at: [4.35, 4.75], turn: 1.3, angle: 0.7 },
-    { who: staff(104, 'Sasha Dubois'), role: 'Night shift', note: 'Has seen your selfie. Liked it.', pose: 'stand', at: [-4.6, 4.5], turn: 0.9, angle: 0.6 },
+    { ...onShift(CREW.robin), pose: 'tablet', at: [4.35, 4.75], turn: 1.3, angle: 0.7 },
+    { ...onShift(CREW.sasha), pose: 'stand', at: [-4.6, 4.5], turn: 0.9, angle: 0.6 },
   ]);
   const spot = new Mesh(new RingGeometry(0.44, 0.5, 64), new MeshBasicMaterial({ color: '#ff5a1f', transparent: true, toneMapped: false, depthWrite: false }));
   spot.rotation.x = -Math.PI / 2;

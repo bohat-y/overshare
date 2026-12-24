@@ -6,8 +6,9 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { faceUrl } from '../lib/faces';
 import { hash } from '../lib/math';
+import { CREW } from '../lib/staff';
 import { canvas, contact, hitBoxes, instanced, Parts, place, texture, type Zone } from './kit';
-import { buildPeople, staff, type Resident } from './people';
+import { buildPeople, onShift, type Resident } from './people';
 import { buildRoom } from './room';
 
 const NAMES = ['Ana R.', 'Marcus T.', 'Li W.', 'Oskar B.', 'Fatou D.', 'Hana S.', 'Diego P.', 'Yara K.'] as const;
@@ -265,9 +266,9 @@ export function buildFarm(): Zone {
     return { pose: 'sit', at: [x, z + 0.98], turn: Math.PI, angle };
   };
   const people = buildPeople([
-    { who: staff(110, 'Jules Silva'), role: 'Account operator', note: 'Has been 212 people since breakfast.', ...seat(-2.7 + 2.35, 2.5, 1.1) },
-    { who: staff(125, 'Noor Okafor'), role: 'Account operator', note: 'Has been 187 people since breakfast.', ...seat(-2.7 + 4.7, -0.9, 0.7) },
-    { who: staff(107, 'Andrea Moran'), role: 'Head of growth operations', note: 'Holds 340 valid passports.', pose: 'stand', at: [5.4, 0.9], turn: -0.5, angle: 0.1 },
+    { ...onShift(CREW.jules), ...seat(-2.7 + 2.35, 2.5, 1.1) },
+    { ...onShift(CREW.noor), ...seat(-2.7 + 4.7, -0.9, 0.7) },
+    { ...onShift(CREW.andrea), pose: 'stand', at: [5.4, 0.9], turn: -0.5, angle: 0.1 },
   ]);
   group.add(people.group);
 

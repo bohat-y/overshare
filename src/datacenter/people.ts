@@ -1,6 +1,7 @@
 /** People in the rooms. Each one can be hovered or clicked to read their ID card. */
 import { Euler, Group, Matrix4, Quaternion, Vector3 } from 'three';
-import { identity, type Identity } from '../lib/identity';
+import type { Identity } from '../lib/identity';
+import type { Crew } from '../lib/staff';
 import { disposeTree } from '../three/character';
 import { contact, hitBoxes, type Pickable } from './kit';
 import { buildPerson, type Pose } from './person';
@@ -17,7 +18,7 @@ export interface Resident {
   angle: number;
 }
 
-export const staff = (seed: number, name: string): Identity => identity(seed, name, { document: 'Staff badge' });
+export const onShift = ({ who, role, note }: Crew): Pick<Resident, 'who' | 'role' | 'note'> => ({ who, role, note });
 
 const HEIGHT: Record<Pose, number> = { stand: 1.9, tablet: 1.9, sit: 1.62 };
 

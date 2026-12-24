@@ -1,16 +1,18 @@
 /** The joke breach page: a deliberately crude dark-web market. Everything on it is generated. */
 import '../styles/market.css';
-import { personSeed, personSurname, personTail } from '../home/person';
+import { currentPerson, currentVisitor, visitorPicture } from '../home/person';
 import { $, $$, closest, esc, store } from '../lib/dom';
 import { faceUrl } from '../lib/faces';
 import { fmt } from '../lib/format';
+import { COUNTRIES as VISITOR_COUNTRIES } from '../lib/identity';
 import { hash, pick, rng, type Rng } from '../lib/math';
 import { countUp, reduceMotion } from '../lib/motion';
+import { STAFF } from '../lib/staff';
 
 const BTC = 91_240, XMR = 214.1;
 const FIRST = ['Maria', 'James', 'Aisha', 'Chen', 'Lukas', 'Sofia', 'Daniel', 'Priya', 'Omar', 'Emma', 'Kenji', 'Lucia', 'Noah', 'Fatima', 'Ivan', 'Grace'] as const;
 const LAST = ['Kowalski', 'Haddad', 'Nguyen', 'Silva', 'Okafor', 'Lindqvist', 'Moreau', 'Tanaka', 'Rossi', 'Dubois', 'Patel', 'Fischer'] as const;
-const COUNTRIES = ['DE', 'US', 'GB', 'FR', 'BR', 'IN', 'PL', 'ES', 'NG', 'JP', 'SE', 'IT'] as const;
+const COUNTRIES = ['DE', 'US', 'GB', 'FR', 'BR', 'IN', 'PL', 'ES', 'NG', 'JP', 'SE', 'IT', 'NR', 'TV', 'LI'] as const;
 const BUY = '<button type="button" class="buy">buy</button>';
 
 const redact = (s: string): string => s.slice(0, 2) + '*'.repeat(Math.max(3, s.length - 2));
@@ -26,6 +28,7 @@ const LISTINGS: readonly (readonly [item: string, qty: string, btc: number | nul
   ['Liveness videos (blink + head turn), mp4, bulk 1k', '412 lots', 0.031],
   ['Verified fintech accounts, KYC passed (aged 30d)', '31,200', 25 / BTC],
   ['"Aperture 3" face model weights (leaked)', '2', 0.3],
+  ['Overshare staff directory (badge photo, home address, password)', '1', 0],
   ['Overshare admin panel access', '0', null],
 ];
 $('#lst').innerHTML = LISTINGS.map(([item, qty, btc], i) => {
@@ -48,15 +51,15 @@ async function setFace(img: HTMLImageElement, seed: number, pixels?: number): Pr
   img.src = c.toDataURL();
 }
 
-/* ---------- sample records; whoever ran the demo shows up first ---------- */
+/* ---------- sample records; a visitor who gave us a name shows up first ---------- */
 interface Row { seed: number; name: string; country: string; birth: string; doc: string; price: number; picture?: string | null; fresh?: boolean }
 function fillSamples(): void {
   const rows: Row[] = [];
-  const me = store.get('local', 'ovr-name');
-  if (me) {
+  if (currentVisitor()) {
+    const me = currentPerson(), cut = me.name.lastIndexOf(' ');
     rows.push({
-      seed: personSeed(me), name: `${redact(me)} ${redact(personSurname(me))}`, country: 'EL', birth: '19**-**-**',
-      doc: `PASS ****${personTail(me)}`, price: 14, picture: store.get('session', 'ovr-px'), fresh: true,
+      seed: me.seed, name: `${redact(me.name.slice(0, cut))} ${redact(me.name.slice(cut + 1))}`, country: VISITOR_COUNTRIES[me.country]?.[0] ?? 'NR', birth: '19**-**-**',
+      doc: `${me.document === 'Passport' ? 'PASS' : me.document.startsWith('Driver') ? 'DL' : 'ID'} ****${me.number.slice(-4)}`, price: 14, picture: visitorPicture(), fresh: true,
     });
   }
   const base = Math.floor(Math.random() * 1e6);
@@ -73,6 +76,10 @@ function fillSamples(): void {
     else void setFace(img, p.seed, 18);
   });
 }
+
+/* ---------- our own people, in full ---------- */
+$('#stf').innerHTML = STAFF.map(({ who, role, password }) => `<tr><td><div class="px big"><img alt=""></div></td><td>${esc(who.name)}</td><td>${esc(role)}</td><td class="mono">${who.number}</td><td class="mono">${who.born}</td><td>${esc(who.address)}</td><td class="mono y">${esc(password)}</td></tr>`).join('')
+  + '<tr><td><div class="px big"></div></td><td class="dim">(vacant)</td><td>Chief Information Security Officer</td><td class="mono">-</td><td class="mono">-</td><td class="dim">left the building</td><td class="mono y">still works</td></tr>';
 
 /* ---------- most requested profiles ---------- */
 const TOP = Array.from({ length: 8 }, (_, i) => {
@@ -173,6 +180,7 @@ function trickle(): void {
   });
   for (const el of $$('[data-n]')) countUp(el, 2200);
   $$<HTMLImageElement>('#top img').forEach((img, i) => { const p = TOP[i]; if (p) void setFace(img, p.seed); });
+  $$<HTMLImageElement>('#stf img').forEach((img, i) => { const p = STAFF[i]; if (p) void setFace(img, p.who.seed); });
 
   let records = 1_204_337;
   const live = $$('[data-n]').filter((el) => el.dataset.final === '1,204,337');

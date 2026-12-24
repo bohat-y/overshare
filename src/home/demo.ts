@@ -1,9 +1,11 @@
 /** The verification demo in the hero: details, document, selfie, result. */
-import { $, $$, store } from '../lib/dom';
+import { $, $$ } from '../lib/dom';
 import { face } from '../lib/faces';
+import { COUNTRIES } from '../lib/identity';
 import { rng } from '../lib/math';
 import { wait } from '../lib/motion';
-import { personSeed, personSurname, verified } from './person';
+import { locate } from '../lib/place';
+import { personSeed, personSurname, setVisitor, type Photo } from './person';
 
 type Step = 0 | 1 | 2 | 3;
 const STEPS: readonly Step[] = [0, 1, 2, 3];
@@ -14,11 +16,11 @@ const PROMPTS = [
 
 export interface DemoState { name: string; doc: string; ctry: string; step: number }
 
-const state: { step: Step; name: string; doc: string; ctry: string } = { step: 0, name: '', doc: 'Passport', ctry: 'Republic of Elsewhere' };
+const state: { step: Step; name: string; doc: string; ctry: string } = { step: 0, name: '', doc: 'Passport', ctry: 'Nauru' };
 let run = 0;
 let stream: MediaStream | null = null;
 let pending: Promise<MediaStream> | null = null;
-let photo: string | null = null;
+let photo: Photo | null = null;
 
 const say = (text: string): void => { $('#dsay').textContent = text; };
 
@@ -43,7 +45,7 @@ function stopCamera(): void {
 }
 
 /** Grabs a square frame, and keeps an 18 px version for the market page. Nothing leaves the device. */
-function snap(): string | null {
+function snap(): Photo | null {
   const v = $<HTMLVideoElement>('#selfVid');
   if (!v.videoWidth) return null;
   const side = Math.min(v.videoWidth, v.videoHeight);
@@ -57,9 +59,8 @@ function snap(): string | null {
     x.translate(18, 0);
     x.scale(-1, 1);
     x.drawImage(c, 0, 0, 18, 18);
-    store.set('session', 'ovr-px', tiny.toDataURL());
   }
-  return c.toDataURL('image/jpeg', 0.85);
+  return { full: c.toDataURL('image/jpeg', 0.85), tiny: tiny.toDataURL() };
 }
 
 function setChecks(id: string, done: number): void {
@@ -70,6 +71,7 @@ async function flow(): Promise<void> {
   const mine = ++run;
   const stale = (): boolean => mine !== run;
   const seed = personSeed(state.name), surname = personSurname(state.name);
+  const place = locate(); // ready long before the result needs it
 
   /* document */
   show(1, true);
@@ -80,7 +82,7 @@ async function flow(): Promise<void> {
   $('#docCountry').textContent = state.ctry.toUpperCase();
   $('#docFace').innerHTML = face(seed);
   const line = `${surname}<<${state.name}`.toUpperCase().replace(/[^A-Z<]/g, '');
-  $('#docMrz').textContent = `P<ELS${line}`.padEnd(44, '<').slice(0, 44);
+  $('#docMrz').textContent = `P<${(COUNTRIES[state.ctry]?.[1] ?? 'NRU').padEnd(3, '<')}${line}`.padEnd(44, '<').slice(0, 44);
   for (let i = 0; i < 3; i++) {
     setChecks('#docChecks', i);
     await wait(900);
@@ -94,7 +96,6 @@ async function flow(): Promise<void> {
   /* selfie */
   show(2, true);
   photo = null;
-  store.set('session', 'ovr-px', ''); // the market must not pair a new name with an earlier photo
   const video = $<HTMLVideoElement>('#selfVid'), prompt = $('#prompt'), ring = $('#ringP'), stand = $('#selfFace');
   stand.innerHTML = face(seed, 'large');
   stand.style.transform = 'none';
@@ -136,9 +137,11 @@ async function flow(): Promise<void> {
   if (stale()) return;
 
   /* result */
+  const town = (await place)?.town;
+  if (stale()) return;
   show(3, true);
-  verified({ name: state.name, document: state.doc, country: state.ctry }, photo);
-  $('#resFace').innerHTML = photo ? `<img class="cap" alt="Your selfie" src="${photo}">` : face(seed);
+  setVisitor({ name: state.name, document: state.doc, country: state.ctry, ...(town ? { town } : {}) }, photo);
+  $('#resFace').innerHTML = photo ? `<img class="cap" alt="Your selfie" src="${photo.full}">` : face(seed);
   $('#resName').textContent = `${state.name} ${surname}`;
   $('#resDoc').textContent = `${state.doc} · ${state.ctry}`;
   $('#resMatch').textContent = `${(98.4 + rng(seed)() * 1.4).toFixed(1)}%`;
@@ -192,7 +195,6 @@ export function mountDemo(): void {
     }
     state.name = value;
     state.ctry = country.value;
-    store.set('local', 'ovr-name', value);
     void flow();
   });
   $('#restart').addEventListener('click', () => backToStart());
@@ -222,7 +224,7 @@ export const demoState = (): DemoState => ({ name: state.name, doc: state.doc, c
 export function restoreDemo(saved: Partial<DemoState>): void {
   state.name = saved.name ?? '';
   $<HTMLInputElement>('#dname').value = state.name;
-  if (saved.ctry) $<HTMLSelectElement>('#dctry').value = state.ctry = saved.ctry;
+  if (saved.ctry && saved.ctry in COUNTRIES) $<HTMLSelectElement>('#dctry').value = state.ctry = saved.ctry;
   pressDoc(saved.doc ?? 'Passport');
   if ((saved.step ?? 0) > 0 && state.name) void flow();
   else show(0);

@@ -32,7 +32,7 @@
 <div class="site">
 <div class="status">
   <span class="st1"><span class="led"></span>All verification systems operational</span>
-  <span><span class="led amb"></span>Investigating unusual data export activity &middot; <a href="market.html">Details</a></span>
+  <span><span class="led amb"></span>Investigating unusual data export activity &middot; <a href="#lookup">Are you in it?</a></span>
 </div>
 
 <nav aria-label="Main">
@@ -93,7 +93,7 @@
                   <button type="button" data-d="National ID" aria-pressed="false"><svg aria-hidden="true"><use href="#idc"/></svg>National ID</button>
                 </div>
               </div>
-              <label class="f" for="dctry">Issuing country<select id="dctry"><option>Republic of Elsewhere</option><option>United Kingdom</option><option>Germany</option><option>United States</option><option>Brazil</option></select></label>
+              <label class="f" for="dctry">Issuing country<select id="dctry"><option>Nauru</option><option>Tuvalu</option><option>Liechtenstein</option><option>United Kingdom</option><option>Germany</option><option>United States</option><option>Brazil</option></select></label>
               <label class="camopt" for="dcam"><input type="checkbox" id="dcam" checked><span><b>Use my camera for the selfie</b><small>Video stays on this device. Off: we use a sample face.</small></span></label>
               <p class="err" id="derr" role="alert"></p>
               <button class="btn pri" type="submit">Start verification</button>
@@ -104,7 +104,7 @@
               <h4 tabindex="-1">Scan your document</h4>
               <p class="s">Place it inside the frame. We'll capture it automatically.</p>
               <div class="cap" id="cap">
-                <div class="idc"><div class="tp"><span id="docTitle">PASSPORT</span><span id="docCountry">REPUBLIC OF ELSEWHERE</span></div><div class="ph" id="docFace"></div><div class="ln"><b></b><b></b><b></b><b></b><b></b></div><div class="mz" id="docMrz"></div></div>
+                <div class="idc"><div class="tp"><span id="docTitle">PASSPORT</span><span id="docCountry">NAURU</span></div><div class="ph" id="docFace"></div><div class="ln"><b></b><b></b><b></b><b></b><b></b></div><div class="mz" id="docMrz"></div></div>
                 <div class="frame"><i></i><i></i><i></i><i></i></div>
                 <div class="sweep"></div>
               </div>
@@ -145,7 +145,7 @@
                 <div><span>Retention</span><span>Indefinite</span></div>
                 <div><span>Used to train Aperture</span><span>Yes</span></div>
                 <div><span>Shared with partners</span><span>312</span></div>
-                <div><span>Stored in</span><span><a href="#infrastructure" id="seeMe">Our server room</a></span></div>
+                <div><span>Stored in</span><span><a href="#infrastructure" data-find-me>Our server room</a></span></div>
                 <div><span>Current listing price</span><span><a href="market.html">$14.00</a></span></div>
               </div>
               <div class="rbtns"><button class="btn ghost" type="button" id="restart">Start over</button><a class="btn pri" href="market.html">View listing</a></div>
@@ -397,6 +397,25 @@
     </div>
   </section>
 
+  <section class="band" id="lookup">
+    <div class="wrap">
+      <div class="lk">
+        <div class="sec-h c">
+          <span class="kick">Find yourself</span>
+          <h2>Have you been overshared?</h2>
+          <p class="lede">Twelve breaches, one search box. Tell us your first name and we'll tell you where it went.</p>
+        </div>
+        <form class="lkform" id="lookF" novalidate>
+          <label class="vh" for="lookN">First name</label>
+          <input type="text" id="lookN" data-first maxlength="24" autocomplete="off" placeholder="First name" aria-describedby="lookE">
+          <button class="btn pri" type="submit" id="lookGo">Find yourself</button>
+        </form>
+        <p class="err" id="lookE" role="alert"></p>
+        <div class="lkres" id="lookR" hidden></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="benchmark" style="background:var(--soft)">
     <div class="wrap">
       <div class="sec-h">
@@ -449,7 +468,7 @@
     <div><h5>Product</h5><ul><li><a href="#product">Documents</a></li><li><a href="#product">Biometrics</a></li><li><a href="#product">Screening</a></li><li><a href="#product">Fraud signals</a></li></ul></div>
     <div><h5>Developers</h5><ul><li><a href="#developers">API reference</a></li><li><a href="#developers">SDKs</a></li><li><a href="#top">Status</a></li></ul></div>
     <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#trust">Trust center</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-    <div><h5>Resources</h5><ul><li><a href="market.html">Where your data goes</a></li><li><a href="#trust">Security</a></li><li><a href="#top">Privacy</a></li></ul></div>
+    <div><h5>Resources</h5><ul><li><a href="#lookup">Find yourself</a></li><li><a href="market.html">Where your data goes</a></li><li><a href="#trust">Security</a></li><li><a href="#top">Privacy</a></li></ul></div>
     <div class="legal">
       <span><strong>Overshare is fictional.</strong> Don't trust us.</span>
       <span>&copy; 2027 Overshare Inc.</span>

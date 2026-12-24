@@ -1,8 +1,9 @@
 /** Training: liquid-cooled cabinets, coolant loop, and a wall of live metrics. */
 import { Group, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PlaneGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CREW } from '../lib/staff';
 import { canvas, contact, hitBoxes, instanced, Parts, texture, type Zone } from './kit';
-import { buildPeople, staff } from './people';
+import { buildPeople, onShift } from './people';
 import { ledField } from './rack';
 import { buildRoom } from './room';
 
@@ -181,7 +182,7 @@ export function buildTraining(): Zone {
   let glow = 0.3;
 
   const people = buildPeople([
-    { who: staff(103, 'Kim Tanaka'), role: 'Model trainer', note: 'Own face in the training set since 2021.', pose: 'tablet', at: [2.6, 3.95], turn: 1.2, angle: 0.6 },
+    { ...onShift(CREW.kim), pose: 'tablet', at: [2.6, 3.95], turn: 1.2, angle: 0.6 },
   ]);
   group.add(people.group);
 

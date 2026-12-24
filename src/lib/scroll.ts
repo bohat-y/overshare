@@ -180,8 +180,10 @@ export function mountScroll(): void {
     if (eased) eased(top);
     else scrollTo({ top, behavior: reduceMotion ? 'instant' : 'smooth' });
     // Move the reading position too, so the next Tab continues from there.
-    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+    // A section with one obvious field starts there, unless that would pop up a touch keyboard.
+    const field = finePointer ? target.querySelector<HTMLElement>('[data-first]') : null;
+    if (!field && !target.hasAttribute('tabindex')) target.tabIndex = -1;
+    (field ?? target).focus({ preventScroll: true });
   });
   mountScrollLinked();
   mountReveals();
