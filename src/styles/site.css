@@ -2457,15 +2457,12 @@ nav.open .mbtn span:last-child {
   width: max-content;
   animation: marq 38s linear infinite;
 }
-.ltrack .dup {
-  width: 0;
-}
 .lrow:hover .ltrack {
   animation-play-state: paused;
 }
 @keyframes marq {
   to {
-    transform: translateX(calc(-50% - clamp(20px, 3vw, 40px)));
+    transform: translateX(calc(-1 * var(--set, 0px)));
   }
 }
 .say {
@@ -2667,9 +2664,6 @@ nav.open .mbtn span:last-child {
     justify-content: center;
     width: auto;
   }
-  .ltrack [aria-hidden] {
-    display: none;
-  }
 }
 
 .camopt {
@@ -2822,7 +2816,7 @@ nav .links a[aria-current] {
 }
 @keyframes wall {
   to {
-    transform: translateX(calc(-50% - 6px));
+    transform: translateX(calc(-1 * var(--set, 0px)));
   }
 }
 .wf {
@@ -3621,9 +3615,6 @@ ov-face img {
 }
 #ringP {
   transition: stroke-dasharray 0.8s cubic-bezier(0.3, 0.6, 0.3, 1);
-}
-.wtrack-copy {
-  display: contents;
 }
 .job:hover .jt {
   color: var(--redd);

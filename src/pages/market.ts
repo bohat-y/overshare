@@ -1,5 +1,4 @@
 /** The joke breach page: a deliberately crude dark-web market. Everything on it is generated. */
-import '../styles/market.css';
 import { currentPerson, currentVisitor, visitorPicture } from '../home/person';
 import { $, $$, closest, esc, store } from '../lib/dom';
 import { faceUrl } from '../lib/faces';

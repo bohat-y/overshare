@@ -1,4 +1,3 @@
-import '../styles/site.css';
 import { mountBackdrops } from '../backdrop/engine';
 import { SCENES } from '../backdrop/scenes';
 import { currentLang, isLang, mountCode, setLang } from '../home/code-samples';
@@ -10,6 +9,7 @@ import { mountProduct } from '../home/product';
 import { mountTrust } from '../home/trust';
 import { $ } from '../lib/dom';
 import { withHostState } from '../lib/host-state';
+import { mountMarquee } from '../lib/marquee';
 import { mountNav } from '../lib/nav';
 import { mountScroll } from '../lib/scroll';
 import { initTheme } from '../lib/theme';
@@ -17,6 +17,7 @@ import { mountToast } from '../lib/toast';
 
 initTheme();
 mountNav();
+mountMarquee($('.ltrack'));
 mountBackdrops(SCENES);
 mountToast();
 mountDemo();

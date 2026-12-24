@@ -1,9 +1,9 @@
-import '../styles/site.css';
 import { mountBackdrops } from '../backdrop/engine';
 import { SCENES } from '../backdrop/scenes';
 import { $, $$, closest, esc } from '../lib/dom';
 import { face } from '../lib/faces';
 import { clamp, hash } from '../lib/math';
+import { mountMarquee } from '../lib/marquee';
 import { mountNav } from '../lib/nav';
 import { mountScroll } from '../lib/scroll';
 import { LEADERS } from '../lib/staff';
@@ -23,8 +23,9 @@ mountBackdrops(SCENES);
 /* wall of verified people: three rows drifting in opposite directions */
 $('#wall').innerHTML = [0, 1, 2].map((row) => {
   const cells = Array.from({ length: 14 }, (_, i) => `<div class="wf">${face(hash(`wall-${row}-${i}`))}</div>`).join('');
-  return `<div class="wrow${row % 2 ? ' rev' : ''}"><div class="wtrack">${cells}<div class="wtrack-copy" aria-hidden="true">${cells}</div></div></div>`;
+  return `<div class="wrow${row % 2 ? ' rev' : ''}"><div class="wtrack">${cells}</div></div>`;
 }).join('');
+for (const track of $$('.wtrack')) mountMarquee(track);
 
 const card = (portrait: string, name: string, role: string, bio: string, open = ''): string =>
   `<div class="tm${open}"><div class="tmf">${portrait}</div><div class="tmb"><h3>${esc(name)}</h3><span>${esc(role)}</span><p>${esc(bio)}</p></div></div>`;
