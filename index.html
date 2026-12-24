@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overshare identity verification</title>
+<meta name="claude:search" content="A parody landing page for Overshare, a fictional identity verification startup that keeps every face forever. White and black design with an orange accent: a working document and selfie demo that can use your camera, stylised 3D faces, smooth scrolling, a scroll-scrubbed manifesto, a pinned 3D face scan driven by scroll, count-up stats, a 3D datacenter of detailed server racks and a bot farm, a pricing calculator, a benchmark against real reported breaches, and a link to its crude dark-web breach market.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{const t=localStorage.getItem("ovr-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ff5a1f"/><path d="M6 16c2.8-5 6.2-7.4 10-7.4S23.2 11 26 16c-2.8 5-6.2 7.4-10 7.4S8.8 21 6 16z" fill="#fff"/><circle cx="16" cy="16" r="4.2" fill="#111"/><circle cx="17.6" cy="14.4" r="1.2" fill="#fff"/></symbol>
+    <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ck" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="shield" viewBox="0 0 16 16"><path d="M8 1.5l5 2v4c0 3.2-2.2 5.8-5 7-2.8-1.2-5-3.8-5-7v-4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.6 8l1.7 1.7L10.5 6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pass" viewBox="0 0 26 26"><rect x="5" y="2.5" width="16" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13" cy="11" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 18h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="card" viewBox="0 0 26 26"><rect x="2.5" y="6" width="21" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="13" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 11h6M14 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="idc" viewBox="0 0 26 26"><rect x="2.5" y="6" width="21" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 10h21" stroke="currentColor" stroke-width="1.5"/><path d="M6 15h7M6 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="bolt" viewBox="0 0 16 16"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="face" viewBox="0 0 16 16"><path d="M2 5V3.5A1.5 1.5 0 0 1 3.5 2H5M11 2h1.5A1.5 1.5 0 0 1 14 3.5V5M14 11v1.5a1.5 1.5 0 0 1-1.5 1.5H11M5 14H3.5A1.5 1.5 0 0 1 2 12.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="7" r=".9" fill="currentColor"/><circle cx="10" cy="7" r=".9" fill="currentColor"/><path d="M6 10.2c1.2 1 2.8 1 4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="site">
+<div class="status">
+  <span class="st1"><span class="led"></span>All verification systems operational</span>
+  <span><span class="led amb"></span>Investigating unusual data export activity &middot; <a href="market.html">Details</a></span>
+</div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Overshare</a>
+    <div class="links">
+      <a href="#product">Product</a>
+      <a href="#infrastructure">Infrastructure</a>
+      <a href="#developers">Developers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#trust">Trust</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="navr">
+      <a class="si" href="#demo">Sign in</a>
+      <a class="btn pri" href="#demo">Get started</a>
+      <button class="tbtn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="moon" d="M16.2 12.3A6.9 6.9 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><g class="sun" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v1.8M10 16.4v1.8M1.8 10h1.8M16.4 10h1.8M4.2 4.2l1.3 1.3M14.5 14.5l1.3 1.3M15.8 4.2l-1.3 1.3M5.5 14.5l-1.3 1.3"/></g></svg></button>
+      <button class="mbtn" type="button" id="mbtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="band hero">
+    <span class="orb" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="hcopy">
+        <a class="pillink" href="#infrastructure"><b>New</b>Aperture 3 is here <svg class="ic" style="width:14px;height:14px"><use href="#arrow"/></svg></a>
+        <h1>Know who's really on the other side.</h1>
+        <p class="lede">Overshare verifies documents, faces and risk signals in a single API. Onboard real people in seconds, stop fraud before it starts, and stay compliant in every market you operate in.</p>
+        <div class="ctas">
+          <a class="btn pri" href="#demo">Try the live demo</a>
+          <a class="btn ghost" href="#developers">Read the docs</a>
+        </div>
+        <div class="certs">
+          <span><svg aria-hidden="true"><use href="#shield"/></svg>SOC 2 Type II</span>
+          <span><svg aria-hidden="true"><use href="#shield"/></svg>ISO 27001</span>
+          <span><svg aria-hidden="true"><use href="#shield"/></svg>GDPR ready</span>
+        </div>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="app">
+          <div class="apph"><i></i><i></i><i></i><span class="url"><svg aria-hidden="true"><use href="#lock"/></svg>verify.overshare.com</span></div>
+          <div class="appb">
+            <ol class="prog" id="prog"><li>Details</li><li>Document</li><li>Selfie</li><li>Result</li></ol>
+            <p class="vh" id="dsay" aria-live="polite"></p>
+
+            <form class="ds" id="d0" novalidate>
+              <h4 tabindex="-1">Verify your identity</h4>
+              <p class="s">A 30-second check. Takes a document and a quick selfie.</p>
+              <label class="f" for="dname">First name<input type="text" id="dname" maxlength="24" autocomplete="off" placeholder="Alex" aria-describedby="derr"></label>
+              <div class="f" style="display:grid;gap:7px;font-size:14px;font-weight:500"><span>Document type</span>
+                <div class="docs" id="docs" role="group" aria-label="Document type">
+                  <button type="button" data-d="Passport" aria-pressed="true"><svg aria-hidden="true"><use href="#pass"/></svg>Passport</button>
+                  <button type="button" data-d="Driver's licence" aria-pressed="false"><svg aria-hidden="true"><use href="#card"/></svg>Driver's licence</button>
+                  <button type="button" data-d="National ID" aria-pressed="false"><svg aria-hidden="true"><use href="#idc"/></svg>National ID</button>
+                </div>
+              </div>
+              <label class="f" for="dctry">Issuing country<select id="dctry"><option>Republic of Elsewhere</option><option>United Kingdom</option><option>Germany</option><option>United States</option><option>Brazil</option></select></label>
+              <label class="camopt" for="dcam"><input type="checkbox" id="dcam" checked><span><b>Use my camera for the selfie</b><small>Video stays on this device. Off: we use a sample face.</small></span></label>
+              <p class="err" id="derr" role="alert"></p>
+              <button class="btn pri" type="submit">Start verification</button>
+              <p class="small">By continuing you accept the Overshare Terms and Privacy Notice.</p>
+            </form>
+
+            <div class="ds" id="d1">
+              <h4 tabindex="-1">Scan your document</h4>
+              <p class="s">Place it inside the frame. We'll capture it automatically.</p>
+              <div class="cap" id="cap">
+                <div class="idc"><div class="tp"><span id="docTitle">PASSPORT</span><span id="docCountry">REPUBLIC OF ELSEWHERE</span></div><div class="ph" id="docFace"></div><div class="ln"><b></b><b></b><b></b><b></b><b></b></div><div class="mz" id="docMrz"></div></div>
+                <div class="frame"><i></i><i></i><i></i><i></i></div>
+                <div class="sweep"></div>
+              </div>
+              <div class="statl" id="docChecks">
+                <div><span class="ck"><svg aria-hidden="true"><use href="#ck"/></svg></span>Detecting document edges</div>
+                <div><span class="ck"><svg aria-hidden="true"><use href="#ck"/></svg></span>Reading machine-readable zone</div>
+                <div><span class="ck"><svg aria-hidden="true"><use href="#ck"/></svg></span>Checking security features</div>
+              </div>
+              <button class="cancel" type="button" data-cancel>Cancel and start over</button>
+            </div>
+
+            <div class="ds" id="d2">
+              <h4 tabindex="-1">Take a selfie</h4>
+              <p class="s">Follow the prompts so we can confirm it's really you.</p>
+              <div class="self">
+                <div class="ov"><div class="fc" id="selfFace"></div><video id="selfVid" playsinline muted hidden></video></div><span class="live" id="camLive" hidden><i></i>Camera live</span>
+                <div class="ring"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="48" ry="48" fill="none" stroke="#4ade80" stroke-width="3" pathLength="100" stroke-dasharray="0 100" id="ringP" vector-effect="non-scaling-stroke"/></svg></div>
+                <span class="prompt" id="prompt">Look straight ahead</span>
+              </div>
+              <div class="statl" id="selfChecks">
+                <div><span class="ck"><svg aria-hidden="true"><use href="#ck"/></svg></span>Liveness</div>
+                <div><span class="ck"><svg aria-hidden="true"><use href="#ck"/></svg></span>Face match against document</div>
+              </div>
+              <button class="cancel" type="button" data-cancel>Cancel and start over</button>
+            </div>
+
+            <div class="ds" id="d3">
+              <div class="res"><div class="av" id="resFace"></div><div><h4 tabindex="-1" id="resName" style="font-size:20px"></h4><span class="mut" style="font-size:13.5px" id="resDoc"></span></div><span class="bdg"><svg style="width:12px;height:12px"><use href="#ck"/></svg>Verified</span></div>
+              <div class="kv">
+                <div><small>Document</small>Authentic</div>
+                <div><small>Face match</small><span id="resMatch">99.1%</span></div>
+                <div><small>Liveness</small>Passed</div>
+                <div><small>Risk score</small>0.02 &middot; Low</div>
+              </div>
+              <div class="handling" id="handling">
+                <h5>Data handling</h5>
+                <div><span>Encryption in transit</span><span>TLS 1.3</span></div>
+                <div><span>Retention</span><span>Indefinite</span></div>
+                <div><span>Used to train Aperture</span><span>Yes</span></div>
+                <div><span>Shared with partners</span><span>312</span></div>
+                <div><span>Current listing price</span><span><a href="market.html">$14.00</a></span></div>
+              </div>
+              <div class="rbtns"><button class="btn ghost" type="button" id="restart">Start over</button><a class="btn pri" href="market.html">View listing</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos band">
+    <p>Powering onboarding at 4,000+ companies</p>
+    <div class="lrow"><div class="ltrack">
+      <span><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="11" cy="11" r="3.5" fill="currentColor"/></svg>Kestrelpay</span>
+      <span><svg viewBox="0 0 22 22"><path d="M3 18L11 4l8 14z" fill="currentColor"/></svg>Northvale</span>
+      <span style="font-weight:500;letter-spacing:-.01em">lumora</span>
+      <span><svg viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="12" y="12" width="7" height="7" rx="2" fill="currentColor"/></svg>Tandemly</span>
+      <span style="font-family:Georgia,serif;font-weight:400;letter-spacing:0">Brightwire</span>
+      <span><svg viewBox="0 0 22 22"><path d="M4 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 15h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Quillit</span>
+    <span aria-hidden="true" class="dup"></span>
+      <span aria-hidden="true"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="11" cy="11" r="3.5" fill="currentColor"/></svg>Kestrelpay</span>
+      <span aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M3 18L11 4l8 14z" fill="currentColor"/></svg>Northvale</span>
+      <span aria-hidden="true" style="font-weight:500;letter-spacing:-.01em">lumora</span>
+      <span aria-hidden="true"><svg viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="12" y="12" width="7" height="7" rx="2" fill="currentColor"/></svg>Tandemly</span>
+      <span aria-hidden="true" style="font-family:Georgia,serif;font-weight:400;letter-spacing:0">Brightwire</span>
+      <span aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M4 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 15h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Quillit</span>
+    </div></div>
+  </section>
+
+  <section class="band stats" style="padding-block:56px">
+    <div class="wrap">
+      <div class="stat"><b data-count>2.4B</b><span>verifications processed</span></div>
+      <div class="stat"><b data-count>14,000+</b><span>document types in 190+ countries</span></div>
+      <div class="stat"><b data-count>1.8s</b><span>median time to decision</span></div>
+      <div class="stat"><b data-count>0</b><span>records deleted since launch</span></div>
+    </div>
+  </section>
+
+  <section class="band say" id="say">
+    <div class="wrap">
+      <span class="kick">Why Overshare</span>
+      <p class="sayp" id="sayP">Every face that passes through Overshare makes our models sharper. Every document teaches our fraud engine something new. Every customer makes the network stronger for the next one. That's why we built a platform that learns from everything it sees, <em>and why we have never deleted a single thing it has seen.</em></p>
+    </div>
+  </section>
+
+  <section class="ap" id="aperture">
+   <div class="apin">
+    <div class="wrap apg">
+      <div class="sec-h" style="margin:0">
+        <span class="kick">Aperture 3</span>
+        <h2>A face model trained on 2.4 billion faces.</h2>
+        <p class="lede">Aperture maps 468 landmarks and a full depth surface from a single selfie, so it can tell a living person from a photo, a screen or a silicone mask. Keep scrolling to run a scan.</p>
+        <div class="apstats">
+          <div><b data-count>468</b><span>facial landmarks</span></div>
+          <div><b data-count>0.998</b><span>liveness AUC</span></div>
+          <div><b data-count>38ms</b><span>on-device inference</span></div>
+        </div>
+        <p class="apfine">Training data: every face that has ever been verified with Overshare.</p>
+      </div>
+      <div class="apv"><span class="apbr b1"></span><span class="apbr b2"></span><span class="apbr b3"></span><span class="apbr b4"></span><div class="apscan"><i id="apBar"></i></div>
+        <div id="head3d"></div>
+        <div class="apl l1"><i></i>Landmarks <b id="apLm">0</b>/468</div>
+        <div class="apl l2"><i></i>Depth map <b>locked</b></div>
+        <div class="apl l3"><i></i>Liveness <b id="apLv">0.000</b></div>
+        <div class="apl l4"><i></i>Copy stored <b>forever</b></div>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="band" id="product" style="padding-top:clamp(32px,4vw,56px)">
+    <div class="wrap">
+      <div class="phead"><div class="sec-h" style="margin:0">
+        <span class="kick">Platform</span>
+        <h2>One integration for every identity check.</h2>
+        <p class="lede">Start with document and selfie verification, then add screening and fraud signals as you grow. Same API, same dashboard, same data.</p>
+      </div>
+      <div class="ptabs" role="tablist" id="ptabs" aria-label="Checks">
+        <button type="button" role="tab" id="pt0" aria-controls="pp0" aria-selected="true" data-p="0">Documents</button>
+        <button type="button" role="tab" id="pt1" aria-controls="pp1" aria-selected="false" data-p="1">Biometrics</button>
+        <button type="button" role="tab" id="pt2" aria-controls="pp2" aria-selected="false" data-p="2">Screening</button>
+        <button type="button" role="tab" id="pt3" aria-controls="pp3" aria-selected="false" data-p="3">Fraud signals</button>
+      </div>
+      </div>
+
+      <div class="pp on" role="tabpanel" id="pp0" aria-labelledby="pt0" data-pp="0">
+        <div class="t">
+          <h3>Read any ID in the world, in under a second.</h3>
+          <p class="mut">Our extraction models handle 14,000 document types, worn laminate, glare and bad angles. Every field is checked against the document's own security features and the issuing country's format.</p>
+          <ul class="bl">
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>MRZ, barcode and NFC chip reading</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Tamper, screen-replay and template detection</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>A permanent high-resolution copy of every document</li>
+          </ul>
+        </div>
+        <div class="stage"><div class="win"><div class="wh">Extraction result<span class="x">req_8f2a91</span></div>
+          <div class="ext"><div class="doc" id="extDoc" aria-hidden="true"><div class="ph" id="extFace"></div><div class="fl" id="extLines"></div><span class="hl" id="extHl"></span></div>
+          <div class="flds" id="flds"></div></div></div></div>
+      </div>
+
+      <div class="pp" role="tabpanel" id="pp1" aria-labelledby="pt1" data-pp="1">
+        <div class="t">
+          <h3>Liveness that can't be fooled by a photo of a photo.</h3>
+          <p class="mut">Passive and active liveness, deepfake detection and a face match against the document portrait, scored in a single pass.</p>
+          <ul class="bl">
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>iBeta Level 2 liveness</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Injection and deepfake detection</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>1:1 and 1:N face search</li>
+          </ul>
+        </div>
+        <div class="stage"><div class="win"><div class="wh">Face match<span class="x">Aperture 3</span></div>
+          <div class="match"><div class="p g" id="mA"></div><div class="gauge"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="35" cy="35" r="29" fill="none" stroke="var(--red)" stroke-width="6" stroke-dasharray="180 200" stroke-linecap="round" transform="rotate(-90 35 35)"/></svg><b>99.1%</b>similarity</div><div class="p" id="mB"></div></div>
+          <div class="rows"><div><span class="tag ok">Pass</span>Passive liveness<span>0.998</span></div><div><span class="tag ok">Pass</span>Deepfake check<span>No artefacts</span></div><div><span class="tag n">Stored</span>Selfie added to training set<span>batch 88,104</span></div></div></div></div>
+      </div>
+
+      <div class="pp" role="tabpanel" id="pp2" aria-labelledby="pt2" data-pp="2">
+        <div class="t">
+          <h3>Sanctions, PEP and adverse media, refreshed every 15 minutes.</h3>
+          <p class="mut">Screen every applicant against 1,800 global watchlists with fuzzy matching across scripts and transliterations. Ongoing monitoring flags changes the moment they happen.</p>
+          <ul class="bl">
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>OFAC, UN, EU, HMT and 1,800 more lists</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Ongoing monitoring with webhooks</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Audit trail for every decision</li>
+          </ul>
+        </div>
+        <div class="stage"><div class="win"><div class="wh">Screening report<span class="x">Alex M.</span></div>
+          <div class="rows"><div style="border-top:0"><span class="tag ok">Clear</span>Sanctions<span>1,812 lists</span></div><div><span class="tag ok">Clear</span>Politically exposed<span>0 matches</span></div><div><span class="tag w">2 hits</span>Adverse media<span>Both are our breaches</span></div><div><span class="tag ok">Clear</span>Watchlists<span>Interpol, FBI</span></div><div><span class="tag n">Active</span>Ongoing monitoring<span>Daily</span></div></div></div></div>
+      </div>
+
+      <div class="pp" role="tabpanel" id="pp3" aria-labelledby="pt3" data-pp="3">
+        <div class="t">
+          <h3>Catch bots and fraud rings before they reach KYC.</h3>
+          <p class="mut">Device fingerprinting, IP intelligence and behavioural signals score every session, so fraud rings are stopped before they cost you a manual review.</p>
+          <ul class="bl">
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>200+ device and network signals</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Cross-customer fraud graph</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Real-time rules engine</li>
+          </ul>
+        </div>
+        <div class="stage"><div class="win"><div class="wh">Session signals<span class="x">sess_4471c</span></div>
+          <div class="rows"><div style="border-top:0"><span class="tag ok">Low</span>Device integrity<span>Pixel 8, not rooted</span></div><div><span class="tag ok">Low</span>IP reputation<span>Residential, Lisbon</span></div><div><span class="tag ok">Low</span>Typing cadence<span>Human-like</span></div><div><span class="tag r">Match</span>Known device<span>Overshare farm, rack 14</span></div><div><span class="tag ok">Approve</span>Recommendation<span>Approve</span></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band infra" id="infrastructure">
+    <div class="wrap">
+      <div class="top">
+        <div class="sec-h" style="margin:0">
+          <span class="kick">Infrastructure</span>
+          <h2>We own every machine your checks run on.</h2>
+          <p class="lede">No third-party clouds. Nine regions of our own hardware, from inference to training to what we call growth operations. Drag to look around.</p>
+        </div>
+        <div class="seg" id="seg" role="group" aria-label="Choose a room">
+          <button type="button" data-v="inference" aria-pressed="true">Inference</button>
+          <button type="button" data-v="training" aria-pressed="false">Training</button>
+          <button type="button" data-v="farm" aria-pressed="false">Growth operations</button>
+        </div>
+      </div>
+      <div class="dcw">
+        <div id="dc" tabindex="0" role="application" aria-label="3D model of the selected room" aria-describedby="dchint"></div>
+        <div class="dcveil on" id="dcveil"></div>
+        <div class="dcfb" id="dcfb">Loading the datacenter&hellip;</div>
+        <div class="hud" id="hud"></div>
+        <div class="tip" id="tip"></div>
+        <span class="hint" id="dchint">Drag to look around, click a machine to inspect it<span class="vh">. With the keyboard, arrow keys rotate, plus and minus zoom, Escape resets.</span></span>
+        <div class="dcctl" id="dcctl" hidden><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="out" aria-label="Zoom out">&minus;</button><button type="button" data-act="reset">Reset view</button></div>
+      </div>
+      <div class="cap2"><h3 id="capT">Inference cluster</h3><p id="capP">41,208 GPUs across nine regions. Every check runs on hardware we own, so your customers' data never touches anyone else's cloud.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="developers">
+    <div class="wrap dev">
+      <div class="sec-h" style="margin:0">
+        <span class="kick">Developers</span>
+        <h2>Live in an afternoon.</h2>
+        <p class="lede">Drop in our web, iOS or Android SDK, or call the API directly. Webhooks tell you the moment a decision is made. Sandbox keys are free.</p>
+        <ul class="bl">
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>SDKs for web, iOS, Android, React Native and Flutter</li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>Typed clients for Node, Python, Go and Ruby</li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>Idempotent requests and signed webhooks</li>
+        </ul>
+      </div>
+      <div class="code">
+        <div class="ctabs"><div role="tablist" id="ctabs" aria-label="Language">
+          <button type="button" role="tab" aria-controls="codeBox" aria-selected="true" data-l="node">Node</button>
+          <button type="button" role="tab" aria-controls="codeBox" aria-selected="false" data-l="py">Python</button>
+          <button type="button" role="tab" aria-controls="codeBox" aria-selected="false" data-l="curl">cURL</button>
+          </div><button class="cp" type="button" id="copy" aria-live="polite">Copy</button>
+        </div>
+        <pre id="codeBox" role="tabpanel" tabindex="0" aria-label="Sample code"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pricing" style="background:var(--soft)">
+    <div class="wrap">
+      <div class="sec-h c">
+        <span class="kick">Pricing</span>
+        <h2>Simple, volume-based pricing.</h2>
+        <p class="lede">Volume pricing with no platform fee. Every plan includes the Overshare Network, which is why the price keeps going down.</p>
+      </div>
+      <div class="calc">
+        <div class="l">
+          <div>
+            <div class="vol"><span class="mut">Verifications per month</span><b id="volOut">25,000</b></div>
+            <input type="range" id="vol" min="0" max="100" step="any" value="40" aria-label="Verifications per month">
+            <div class="ticks" id="ticks" role="group" aria-label="Common volumes"><button type="button" data-at="0">1k</button><button type="button" data-at="33.3334">10k</button><button type="button" data-at="66.6667">100k</button><button type="button" data-at="100">1M</button></div>
+          </div>
+          <label class="opt" for="oAml"><input type="checkbox" id="oAml" checked><span><b>Sanctions and PEP screening</b><small>+$0.15 per check</small></span></label>
+          <label class="opt" for="oFraud"><input type="checkbox" id="oFraud"><span><b>Fraud signals</b><small>+$0.10 per check</small></span></label>
+          <label class="opt lock" for="oNet"><input type="checkbox" id="oNet" checked disabled><span><b>Overshare Network</b><small>Your users' data helps train our models and is shared with partners. Required on all plans.</small></span></label>
+        </div>
+        <div class="r">
+          <span class="mut">Estimated monthly cost</span>
+          <div class="tot" aria-live="polite"><b id="tot">$0</b><span class="mut">/mo</span></div>
+          <div class="br" id="brk"></div>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Unlimited dashboard seats</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>99.99% uptime SLA</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Indefinite data retention</li>
+          </ul>
+          <a class="btn pri" href="#demo">Start free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="trust">
+    <div class="wrap trust">
+      <div>
+        <div class="sec-h" style="margin:0">
+          <span class="kick">Trust</span>
+          <h2>Security is the product.</h2>
+          <p class="lede">Independent audits every year, encryption everywhere, and a security team that's on call around the clock.</p>
+        </div>
+        <div class="certrow" id="badges"></div>
+      </div>
+      <div class="stage tc"><div class="win"><div class="wh">Trust center<span class="x">Updated today</span></div>
+        <div class="rows">
+          <div><span class="tag ok">Active</span>AES-256 encryption at rest<span>Global</span></div>
+          <div><span class="tag ok">Passed</span>Penetration test<span>Quarterly</span></div>
+          <div><span class="tag ok">Active</span>24/7 security operations<span>In-house</span></div>
+          <div><span class="tag ok">Active</span>Bug bounty<span>Up to $500</span></div>
+          <div><span class="tag n">Policy</span>Data retention<span>Indefinite</span></div>
+          <div><span class="tag r">Open</span>Most recent incident<span><a href="market.html" style="color:var(--redd)">4 days ago</a></span></div>
+        </div></div></div>
+    </div>
+  </section>
+
+  <section class="band" id="benchmark" style="background:var(--soft)">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="kick">Industry benchmark</span>
+        <h2>Breached 200% more often than the industry.</h2>
+        <p class="lede">Identity data leaks all the time, but most companies only manage it by accident. Here's how Overshare stacks up against real, publicly reported incidents involving ID photos, selfies and biometrics.</p>
+      </div>
+      <div class="bstats">
+        <div><b data-count>3&times;</b><span>breaches per year, against an industry average of one</span></div>
+        <div><b data-count>83.6M</b><span>records exposed a year, more than every incident below combined</span></div>
+        <div><b data-count>4 days</b><span>since our last incident, and counting down</span></div>
+      </div>
+      <div class="cmp" id="cmp"></div>
+      <p class="cnote">Real incidents as publicly reported, with each company's or researchers' own figures (log scale, units differ). They're here as a reminder that this really happens.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:clamp(64px,8vw,120px)">
+    <div class="wrap faq">
+      <div class="sec-h" style="margin:0;align-content:start">
+        <span class="kick">FAQ</span>
+        <h2>Questions, answered.</h2>
+        <p class="mut">Something else? Our team replies within one business day.</p>
+      </div>
+      <div>
+        <details open><summary>How long does a verification take?</summary><p>The median is 1.8 seconds from capture to decision. About 94% of checks complete without manual review; the rest are reviewed by our team within ten minutes.</p></details>
+        <details><summary>Which documents and countries do you support?</summary><p>More than 14,000 document types across 190+ countries, including passports, driver's licences, national ID cards and residence permits, with NFC chip reading where available.</p></details>
+        <details><summary>How long do you keep verification data?</summary><p>We retain verification data for as long as it's useful to the Overshare Network. So far, that has been forever.</p></details>
+        <details><summary>Can end users ask for their data to be deleted?</summary><p>Yes. Deletion requests are handled by our dedicated deletion team, which we're currently hiring for.</p></details>
+        <details><summary>Do you train AI on our customers' data?</summary><p>Every verification helps improve Aperture, our face model. It's included on every plan and can't be switched off, which is what makes it so accurate.</p></details>
+        <details><summary>Is Overshare a real company?</summary><p>No. Overshare is fictional. Don't trust us.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="wrap">
+      <div><h2>Start verifying in minutes.</h2><p>Free sandbox. No credit card. Go live the same day.</p></div>
+      <div class="ctas"><a class="btn w" href="#demo">Try the demo</a><a class="btn o" href="#pricing">See pricing</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:64px 32px">
+  <div class="wrap">
+    <div class="about">
+      <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Overshare</a>
+      <p style="font-size:14px;max-width:24em">Identity verification for companies that want to know their customers.</p>
+    </div>
+    <div><h5>Product</h5><ul><li><a href="#product">Documents</a></li><li><a href="#product">Biometrics</a></li><li><a href="#product">Screening</a></li><li><a href="#product">Fraud signals</a></li></ul></div>
+    <div><h5>Developers</h5><ul><li><a href="#developers">API reference</a></li><li><a href="#developers">SDKs</a></li><li><a href="#top">Status</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#trust">Trust center</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div><h5>Resources</h5><ul><li><a href="market.html">Where your data goes</a></li><li><a href="#trust">Security</a></li><li><a href="#top">Privacy</a></li></ul></div>
+    <div class="legal">
+      <span><strong>Overshare is fictional.</strong> Don't trust us.</span>
+      <span>&copy; 2027 Overshare Inc.</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script type="module" src="/src/pages/home.ts"></script>
+</body>
+</html>

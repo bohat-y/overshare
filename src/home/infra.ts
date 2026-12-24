@@ -1,0 +1,84 @@
+/** Infrastructure section: captions, headline numbers and the 3D view. */
+import type { Stage, View } from '../datacenter/stage';
+import { $, $$, closest } from '../lib/dom';
+import { reduceMotion } from '../lib/motion';
+
+interface Caption { title: string; text: string; stats: readonly (readonly [label: string, value: string, hot?: boolean])[] }
+
+const CAPTIONS: Record<View, Caption> = {
+  inference: {
+    title: 'Inference cluster',
+    text: "41,208 GPUs across nine regions. Every check runs on hardware we own, so your customers' data never touches anyone else's cloud.",
+    stats: [['GPUs online', '41,208'], ['p50 latency', '1.8s'], ['Uptime', '99.99%']],
+  },
+  training: {
+    title: 'Training cluster',
+    text: "This is where Aperture learns. It has seen every face that has ever passed through Overshare, including your customers'. We call it network intelligence.",
+    stats: [['Faces in training set', '2.4B'], ['Faces deleted', '0', true], ['Model', 'Aperture 3']],
+  },
+  farm: {
+    title: 'Growth operations',
+    text: '12,000 phones and workstations opening accounts at fintechs around the world. Every one of them passes identity verification. Usually ours.',
+    stats: [['Devices', '12,000'], ['Synthetic identities', '3.1M', true], ['KYC pass rate', '98.7%']],
+  },
+};
+export const isView = (v: unknown): v is View => typeof v === 'string' && v in CAPTIONS;
+
+let view: View = 'inference';
+let stage: Stage | null = null;
+export const currentView = (): View => view;
+
+export function setView(next: View): void {
+  const changed = next !== view;
+  view = next;
+  const c = CAPTIONS[next];
+  $('#capT').textContent = c.title;
+  $('#capP').textContent = c.text;
+  $('#hud').innerHTML = c.stats.map(([label, value, hot]) => `<div class="${hot ? 'hot' : ''}"><b>${value}</b>${label}</div>`).join('');
+  for (const b of $$('#seg button')) b.setAttribute('aria-pressed', String(b.dataset.v === next));
+  if (!stage || !changed) return;
+  const veil = $('#dcveil');
+  veil.classList.add('on');
+  setTimeout(() => {
+    // The first visit builds the room, so let the veil finish fading in before that work starts.
+    stage?.go(view);
+    requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on')));
+  }, reduceMotion ? 0 : 240);
+}
+
+export function mountInfra(): void {
+  $('#seg').addEventListener('click', (e) => {
+    const v = closest(e, 'button')?.dataset.v;
+    if (isView(v)) setView(v);
+  });
+  const host = $('#dc'), note = $('#dcfb');
+  const controls = $('#dcctl');
+  controls.addEventListener('click', (e) => {
+    const act = closest(e, 'button')?.dataset.act;
+    if (act === 'in') stage?.zoom(1);
+    else if (act === 'out') stage?.zoom(-1);
+    else if (act === 'reset') stage?.reset();
+  });
+
+  const load = async (): Promise<void> => {
+    try {
+      const { mountStage } = await import('../datacenter/stage');
+      stage = mountStage(host, $('#tip'), view, () => {
+        note.remove();
+        controls.hidden = false;
+        $('#dcveil').classList.remove('on');
+      });
+    } catch (err) {
+      console.error(err);
+      note.textContent = '3D view unavailable in this browser. Picture forty thousand GPUs and a room full of phones.';
+      $('#dcveil').classList.remove('on');
+    }
+  };
+  // three.js and the models are only fetched when the section is getting close
+  const near = new IntersectionObserver(([e]) => {
+    if (!e?.isIntersecting) return;
+    near.disconnect();
+    void load();
+  }, { rootMargin: '900px' });
+  near.observe(host);
+}
