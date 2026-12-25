@@ -1,10 +1,13 @@
-/** Everything on the dump page that involves money or access: the wallet, orders, the admin panel and the final prize. */
+/** Everything on the dump page that involves money or access: the wallet, orders, downloads, the admin panel and the final prize. */
 import { currentPerson, currentVisitor, visitorPicture } from '../home/person';
 import { onCookieEdit } from '../lib/cookies';
 import { $, $$, closest, esc } from '../lib/dom';
 import { faceUrl } from '../lib/faces';
 import { reduceMotion } from '../lib/motion';
-import { balance, discover, found, isAdmin, logOut, move, openSession, restoreWallet, SECRETS, signIn, userName, type Secret } from './secrets';
+import type { FileKind } from './files';
+import { accuse, balance, discover, found, insider, isAdmin, keep, logOut, restoreWallet, SECRETS, spend, userName, type Secret } from './secrets';
+import type { Person } from './strangers';
+import { openToken } from './token';
 
 export interface Goods {
   item: string;
@@ -12,6 +15,12 @@ export interface Goods {
   price: number;
   /** What the buyer finds in the box. */
   gets: string;
+  file: FileKind;
+  /** Whose record it is, for files about one person. */
+  person?: Person;
+  /** Listings are remembered under this name once paid for. */
+  key?: string;
+  bought?: boolean;
   /** Marks the purchase that counts as a secret. */
   secret?: Secret;
 }
@@ -32,7 +41,7 @@ function run(bar: HTMLElement, ms: number, done: () => void): void {
   }, reduceMotion ? 20 : ms / 9);
 }
 
-/* ---------- account bar, admin panel and the staff list follow the cookies ---------- */
+/* ---------- account bar, admin panel and the staff list follow the token ---------- */
 function refresh(): void {
   $('#who').textContent = userName();
   $('#bal').textContent = xmr(balance());
@@ -40,6 +49,7 @@ function refresh(): void {
   const admin = isAdmin();
   $('#adm').hidden = !admin;
   $('#admN').textContent = admin ? '(1)' : '(0)';
+  if (found().has('insider')) $('#owner').textContent = `${insider()?.who.name ?? 'someone'}. promoted.`;
   if (admin && !$('#mkMain').hidden) celebrate('admin');
   showProgress();
 }
@@ -74,8 +84,8 @@ function celebrate(secret: Secret): void {
   showProgress();
   if (found().size < SECRETS.length) return;
   $('#oT').textContent = 'You are hired';
-  $('#oBody').innerHTML = `<p class="g">you found our wallet, our admin panel and our biggest breach.</p>
-    <p>that is three more problems than our last four security chiefs found. the job is yours, starting yesterday.</p>
+  $('#oBody').innerHTML = `<p class="g">you found our wallet, our admin panel, our biggest breach and the person who sold it.</p>
+    <p>that is four more problems than our last four security chiefs found. the job is yours, starting yesterday.</p>
     <p>welcome, <b>Chief Information Security Officer</b>. your details have been added to the staff dump.</p>
     <p><button type="button" data-staff>see my record</button></p>`;
   wallet.close();
@@ -101,10 +111,31 @@ $('#wForm').addEventListener('submit', (e) => {
   celebrate('wallet');
 });
 
+/* ---------- downloads ---------- */
+/** Makes the file and hands it over. The button shows how it went. */
+export async function download(kind: FileKind, person: Person | undefined, button: HTMLButtonElement): Promise<boolean> {
+  button.disabled = true;
+  button.textContent = 'packing...';
+  let ok = false;
+  try {
+    const { pack, save } = await import('./files');
+    save(await pack(kind, person));
+    ok = true;
+  } catch (e) {
+    console.error(e);
+  }
+  button.textContent = ok ? 'download' : 'failed, retry';
+  button.disabled = false;
+  return ok;
+}
+
 /* ---------- orders ---------- */
 let current: { goods: Goods; button: HTMLButtonElement } | null = null;
+/** The last secret waits for the order window to close, so it does not cover the download. */
+let waiting: Secret | null = null;
 
 export function openOrder(goods: Goods, button: HTMLButtonElement): void {
+  if (goods.bought) { void download(goods.file, goods.person, button); return; }
   current = { goods, button };
   const have = balance();
   $('#oT').textContent = `Order #${Math.floor(1e5 + Math.random() * 9e5)}`;
@@ -112,7 +143,7 @@ export function openOrder(goods: Goods, button: HTMLButtonElement): void {
   $('#oBody').innerHTML = have <= 0
     ? '<p class="r">ERROR: escrow service unavailable.</p><p>direct payment only. your <button type="button" class="lnk" data-wallet>wallet</button> is empty.</p>'
     : have < goods.price
-      ? `${lines}<p class="r">insufficient funds: ${xmr(goods.price - have)} XMR short.</p><p class="dim">your balance is kept in your own browser. we trust you.</p>`
+      ? `${lines}<p class="r">insufficient funds: ${xmr(goods.price - have)} XMR short.</p>`
       : `${lines}<p><button type="button" data-pay>pay ${xmr(goods.price)} XMR</button></p><div class="qbar" hidden><i></i></div>`;
   order.showModal();
 }
@@ -127,60 +158,63 @@ function pay(): void {
   run($('i', bar), 1800, () => {
     // closing the window cancels the order
     if (!order.open || current?.goods !== goods) return;
-    move(-goods.price);
-    button.textContent = 'bought';
-    button.disabled = true;
-    $('#oBody').innerHTML = `<p class="g">paid. 10/10 confirmations.</p><p>${esc(goods.gets)}</p><p class="dim">wallet: ${xmr(balance())} XMR. no refunds, no deletions.</p>`;
+    spend(goods.price);
+    goods.bought = true;
+    if (goods.key) keep(goods.key);
+    button.textContent = 'download';
+    $('#oBody').innerHTML = `<p class="g">paid. 10/10 confirmations.</p><p>${esc(goods.gets)}</p><p><button type="button" data-get>download</button></p><p class="dim">wallet: ${xmr(balance())} XMR. no refunds, no deletions.</p>`;
     refresh();
-    if (goods.secret) setTimeout(() => celebrate(goods.secret!), found().size === SECRETS.length - 1 ? 2600 : 0);
+    if (goods.secret && found().size === SECRETS.length - 1) waiting = goods.secret;
+    else if (goods.secret) celebrate(goods.secret);
   });
 }
-order.addEventListener('close', () => { current = null; });
+order.addEventListener('close', () => {
+  current = null;
+  const secret = waiting;
+  waiting = null;
+  if (secret) celebrate(secret);
+});
 
 /* ---------- admin panel ---------- */
-export function openAdmin(): void {
-  if (isAdmin()) { showPanel(); return; }
-  $('#oT').textContent = 'Admin login';
-  $('#oBody').innerHTML = `<form id="aForm"><p><label for="aPass">staff password</label> <input type="text" id="aPass" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="aMsg"> <button type="submit">log in</button></p>
-    <p class="r" id="aMsg" role="status"></p><p class="dim">pretend login: never type a real password here. your cookie says you are a guest.</p></form>`;
-  $('#aForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!signIn($<HTMLInputElement>('#aPass').value)) {
-      $('#aMsg').textContent = 'wrong password. most of ours are public by now, so keep trying.';
-      return;
-    }
-    order.close();
-    refresh();
-    if (!order.open) showPanel();
-  });
-  order.showModal();
+/** Returns false for guests. */
+export function openAdmin(): boolean {
+  if (!isAdmin()) return false;
+  $('#adm').scrollIntoView({ block: 'center', behavior: reduceMotion ? 'instant' : 'smooth' });
+  return true;
 }
-const showPanel = (): void => $('#adm').scrollIntoView({ block: 'center', behavior: reduceMotion ? 'instant' : 'smooth' });
 
-const TASKS: Record<string, () => string> = {
-  delete: () => '<span class="r">error: DELETE is not implemented. see ticket OVS-1 (opened 2021, assignee: vacant). queue is now 48,212, including yours.</span>',
-  export: () => '<span class="g">export finished. it was already on this page.</span>',
-  mint: () => {
-    move(2000);
-    refresh();
-    return '<span class="g">2,000 XMR added to your wallet. accounting has booked it as revenue.</span>';
-  },
+const TASKS: Record<string, string> = {
+  delete: '<span class="r">error: DELETE is not implemented. see ticket OVS-1 (opened 2021, assignee: vacant). queue is now 48,212, including yours.</span>',
+  export: '<span class="g">export finished. it was already on this page.</span>',
 };
 $('#adm').addEventListener('click', (e) => {
   const task = closest<HTMLButtonElement>(e, 'button[data-task]');
   if (!task) return;
-  const bar = $('#admBar'), message = $('#admMsg'), buttons = $$<HTMLButtonElement>('button', $('#adm'));
+  const bar = $('#admBar'), message = $('#admMsg'), buttons = $$<HTMLButtonElement>('button[data-task]');
   for (const b of buttons) b.disabled = true;
   message.textContent = '';
   bar.hidden = false;
   run($('i', bar), 2200, () => {
-    message.innerHTML = TASKS[task.dataset.task ?? '']?.() ?? '';
+    message.innerHTML = TASKS[task.dataset.task ?? ''] ?? '';
     for (const b of buttons) b.disabled = false;
   });
 });
 
+$('#hrForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const { right, answer } = accuse($<HTMLInputElement>('#hrName').value);
+  const message = $('#hrMsg');
+  message.className = right ? 'g' : 'r';
+  message.textContent = answer;
+  if (!right) return;
+  celebrate('insider');
+  refresh();
+});
+
 document.addEventListener('click', (e) => {
-  if (closest(e, '[data-wallet]')) { e.preventDefault(); order.close(); openWallet(); }
+  const get = closest<HTMLButtonElement>(e, '[data-get]');
+  if (get && current) void download(current.goods.file, current.goods.person, get);
+  else if (closest(e, '[data-wallet]')) { e.preventDefault(); order.close(); openWallet(); }
   else if (closest(e, '[data-pay]')) pay();
   else if (closest(e, '[data-staff]')) { order.close(); $('#ciso').scrollIntoView({ block: 'center', behavior: reduceMotion ? 'instant' : 'smooth' }); }
   else if (closest(e, '[data-logout]')) logOut(); // the link then leads back to the landing page
@@ -190,7 +224,7 @@ $('#wClose').addEventListener('click', () => wallet.close());
 for (const d of [order, wallet]) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
 
 export function mountDesk(): void {
-  openSession();
+  openToken();
   refresh();
   onCookieEdit(refresh);
 }

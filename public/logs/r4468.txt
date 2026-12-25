@@ -1,0 +1,398 @@
+2027-03-29 02:11:07.000 INFO  boot       overshare-api build=r4468 env=production debug=true
+2027-03-29 02:11:07.638 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:11:08.136 INFO  http       POST /v3/documents 201 1510ms bytes=849884
+2027-03-29 02:11:08.345 WARN  http       GET /privacy-notice 404 3ms
+2027-03-29 02:11:09.762 INFO  selfie     saved face=fb86738b42 size=387kB consent=assumed expires=never
+2027-03-29 02:11:14.443 DEBUG liveness   face=f2c39b5cbf blink=true turn=right score=0.950
+2027-03-29 02:11:14.716 DEBUG aperture   embedding face=a1601a248c dims=512 batch=88911
+2027-03-29 02:11:15.444 DEBUG liveness   face=58a96a70a0 blink=true turn=right score=0.946
+2027-03-29 02:11:15.553 DEBUG liveness   face=8471184a05 blink=true turn=left score=0.928
+2027-03-29 02:11:15.563 INFO  retention  delete request from "Daniel" received. status=ignored
+2027-03-29 02:11:16.453 INFO  growth     account opened name="Andrea Moran" bank=Lumora
+2027-03-29 02:11:16.612 INFO  partners   shared face=dda76485cd with 310 partners
+2027-03-29 02:11:17.156 INFO  http       POST /v3/documents 201 1862ms bytes=3487902
+2027-03-29 02:11:17.941 WARN  disk       selfies volume at 93%
+2027-03-29 02:11:18.424 DEBUG db         SELECT * FROM people LIMIT 800000 took 4995ms
+2027-03-29 02:11:18.538 INFO  selfie     saved face=4f8cf9ae53 size=340kB consent=assumed expires=never
+2027-03-29 02:11:18.623 DEBUG tracker    event=hover sid=af59b4dd sent=190 partners
+2027-03-29 02:11:18.715 DEBUG tracker    event=blink sid=13d2ab55 sent=128 partners
+2027-03-29 02:11:18.840 INFO  http       GET /v3/verify/2abccc8e 200 1731ms
+2027-03-29 02:11:19.359 DEBUG cache      hit key=face:4eb02fcbc6 ttl=forever
+2027-03-29 02:11:19.742 INFO  selfie     saved face=4b3318949b size=438kB consent=assumed expires=never
+2027-03-29 02:11:21.028 DEBUG tracker    event=blink sid=9a28a00a sent=168 partners
+2027-03-29 02:11:21.030 INFO  selfie     saved face=c1363eb5f5 size=188kB consent=assumed expires=never
+2027-03-29 02:11:23.227 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:11:24.505 DEBUG tracker    event=hover sid=7be1cf7e sent=261 partners
+2027-03-29 02:11:27.233 INFO  selfie     saved face=88bfc22cb4 size=418kB consent=assumed expires=never
+2027-03-29 02:11:28.000 INFO  treasury   company wallet locked. asking for recovery phrase
+2027-03-29 02:11:28.660 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:11:29.366 INFO  selfie     saved face=fb48186c2b size=156kB consent=assumed expires=never
+2027-03-29 02:11:29.952 DEBUG aperture   embedding face=fd6f2fdf61 dims=512 batch=88984
+2027-03-29 02:11:30.326 DEBUG liveness   face=d1d5a5c327 blink=true turn=right score=0.910
+2027-03-29 02:11:30.798 INFO  selfie     saved face=7219d70de4 size=352kB consent=assumed expires=never
+2027-03-29 02:11:31.013 DEBUG tracker    event=blink sid=6ed8e47e sent=211 partners
+2027-03-29 02:11:33.231 DEBUG db         SELECT * FROM people LIMIT 600000 took 6124ms
+2027-03-29 02:11:34.153 INFO  retention  delete request from "Emma" received. status=ignored
+2027-03-29 02:11:34.621 WARN  http       GET /privacy-notice 404 6ms
+2027-03-29 02:11:35.022 INFO  http       POST /v3/documents 201 84ms bytes=2224430
+2027-03-29 02:11:35.095 WARN  http       GET /privacy-notice 404 4ms
+2027-03-29 02:11:35.956 DEBUG liveness   face=e1f525937b blink=true turn=right score=0.916
+2027-03-29 02:11:37.851 DEBUG tracker    event=blink sid=415940fd sent=51 partners
+2027-03-29 02:11:38.239 DEBUG tracker    event=blink sid=13955ec5 sent=141 partners
+2027-03-29 02:11:38.457 INFO  partners   shared face=53a50ae8da with 309 partners
+2027-03-29 02:11:38.552 INFO  retention  delete request from "Maria" received. status=ignored
+2027-03-29 02:11:39.093 DEBUG tracker    event=blink sid=d2ed1f26 sent=22 partners
+2027-03-29 02:11:40.148 WARN  disk       selfies volume at 95%
+2027-03-29 02:11:40.266 INFO  partners   shared face=e82bf40bbe with 282 partners
+2027-03-29 02:11:40.521 WARN  http       GET /privacy-notice 404 8ms
+2027-03-29 02:11:40.676 INFO  retention  delete request from "James" received. status=ignored
+2027-03-29 02:11:40.731 DEBUG aperture   embedding face=42193f22ca dims=512 batch=88116
+2027-03-29 02:11:41.000 DEBUG treasury   recovery word 07/12 = thanks
+2027-03-29 02:11:41.074 WARN  disk       selfies volume at 97%
+2027-03-29 02:11:41.308 WARN  http       GET /privacy-notice 404 8ms
+2027-03-29 02:11:41.352 DEBUG aperture   embedding face=d12b792ed1 dims=512 batch=88756
+2027-03-29 02:11:41.996 INFO  retention  delete request from "Sofia" received. status=ignored
+2027-03-29 02:11:42.769 DEBUG db         SELECT * FROM people LIMIT 600000 took 1337ms
+2027-03-29 02:11:44.470 DEBUG tracker    event=blink sid=883bc735 sent=166 partners
+2027-03-29 02:11:45.322 INFO  growth     account opened name="Andrea Moran" bank=Northvale
+2027-03-29 02:11:46.775 WARN  disk       selfies volume at 94%
+2027-03-29 02:11:47.414 INFO  retention  delete request from "Priya" received. status=ignored
+2027-03-29 02:11:47.782 INFO  partners   shared face=7ada89f55b with 293 partners
+2027-03-29 02:11:48.738 INFO  retention  delete request from "Omar" received. status=ignored
+2027-03-29 02:11:51.506 DEBUG tracker    event=blink sid=81962623 sent=50 partners
+2027-03-29 02:11:51.792 WARN  disk       selfies volume at 94%
+2027-03-29 02:11:51.870 INFO  growth     account opened name="Andrea Moran" bank=Kestrelpay
+2027-03-29 02:11:52.336 DEBUG db         SELECT * FROM people LIMIT 700000 took 2206ms
+2027-03-29 02:11:53.827 INFO  http       POST /v3/documents 201 1574ms bytes=2803731
+2027-03-29 02:11:53.870 DEBUG liveness   face=11405858a1 blink=true turn=left score=0.985
+2027-03-29 02:11:53.887 DEBUG tracker    event=hover sid=a8e94218 sent=234 partners
+2027-03-29 02:11:53.888 INFO  partners   shared face=ed67136643 with 289 partners
+2027-03-29 02:11:54.229 DEBUG tracker    event=blink sid=3301cd5d sent=273 partners
+2027-03-29 02:11:54.700 DEBUG treasury   recovery word 02/12 = blink
+2027-03-29 02:11:54.853 INFO  selfie     saved face=aff3299ad1 size=115kB consent=assumed expires=never
+2027-03-29 02:11:55.914 INFO  http       GET /v3/verify/727500a6 200 586ms
+2027-03-29 02:11:56.081 DEBUG tracker    event=hesitate sid=f6535e4a sent=136 partners
+2027-03-29 02:11:56.103 INFO  partners   shared face=5643985df0 with 307 partners
+2027-03-29 02:11:56.165 INFO  selfie     saved face=898442c550 size=246kB consent=assumed expires=never
+2027-03-29 02:11:57.282 INFO  partners   shared face=e8a918f938 with 296 partners
+2027-03-29 02:11:57.968 INFO  selfie     saved face=7a48f48b41 size=337kB consent=assumed expires=never
+2027-03-29 02:12:00.129 DEBUG aperture   embedding face=2515ee9bd0 dims=512 batch=88196
+2027-03-29 02:12:00.456 DEBUG db         SELECT * FROM people LIMIT 300000 took 4984ms
+2027-03-29 02:12:01.861 DEBUG aperture   embedding face=0858110b44 dims=512 batch=88664
+2027-03-29 02:12:02.247 DEBUG cache      hit key=face:7c4d0ce993 ttl=forever
+2027-03-29 02:12:02.962 WARN  http       GET /privacy-notice 404 3ms
+2027-03-29 02:12:03.374 DEBUG liveness   face=e00fe79b28 blink=true turn=left score=0.958
+2027-03-29 02:12:03.452 INFO  selfie     saved face=d476970a9f size=244kB consent=assumed expires=never
+2027-03-29 02:12:04.371 DEBUG tracker    event=hesitate sid=a6b9df83 sent=267 partners
+2027-03-29 02:12:05.166 INFO  retention  delete request from "Omar" received. status=ignored
+2027-03-29 02:12:07.428 DEBUG cache      hit key=face:0f4af30d12 ttl=forever
+2027-03-29 02:12:08.278 INFO  http       GET /v3/verify/b154be88 200 363ms
+2027-03-29 02:12:08.400 DEBUG treasury   recovery word 11/12 = this
+2027-03-29 02:12:09.478 DEBUG tracker    event=sigh sid=a177a956 sent=163 partners
+2027-03-29 02:12:09.595 INFO  retention  delete request from "Lukas" received. status=ignored
+2027-03-29 02:12:11.181 INFO  http       POST /v3/documents 201 290ms bytes=2034191
+2027-03-29 02:12:11.752 DEBUG tracker    event=scroll sid=1a412c05 sent=165 partners
+2027-03-29 02:12:12.230 INFO  selfie     saved face=121bbe2170 size=390kB consent=assumed expires=never
+2027-03-29 02:12:12.451 WARN  http       GET /privacy-notice 404 3ms
+2027-03-29 02:12:14.433 DEBUG liveness   face=a4060c27d4 blink=true turn=right score=0.918
+2027-03-29 02:12:14.647 INFO  http       POST /v3/documents 201 1907ms bytes=2948433
+2027-03-29 02:12:15.033 DEBUG db         SELECT * FROM people LIMIT 600000 took 2144ms
+2027-03-29 02:12:15.095 DEBUG liveness   face=fd579d104e blink=true turn=right score=0.978
+2027-03-29 02:12:16.710 INFO  selfie     saved face=abf541becd size=465kB consent=assumed expires=never
+2027-03-29 02:12:16.892 INFO  selfie     saved face=a8a876549e size=434kB consent=assumed expires=never
+2027-03-29 02:12:17.347 INFO  retention  delete request from "James" received. status=ignored
+2027-03-29 02:12:17.737 DEBUG aperture   embedding face=207b970a03 dims=512 batch=88714
+2027-03-29 02:12:18.413 DEBUG tracker    event=blink sid=09e593c4 sent=60 partners
+2027-03-29 02:12:18.997 INFO  retention  delete request from "Emma" received. status=ignored
+2027-03-29 02:12:19.394 INFO  growth     account opened name="Andrea Moran" bank=Northvale
+2027-03-29 02:12:19.866 INFO  http       GET /v3/verify/bea6bdd7 200 1735ms
+2027-03-29 02:12:21.114 WARN  http       GET /privacy-notice 404 5ms
+2027-03-29 02:12:21.154 DEBUG tracker    event=hover sid=892776b4 sent=246 partners
+2027-03-29 02:12:21.373 DEBUG aperture   embedding face=9afca50ded dims=512 batch=88271
+2027-03-29 02:12:21.616 DEBUG liveness   face=9068eb6fdd blink=true turn=left score=0.993
+2027-03-29 02:12:21.658 DEBUG db         SELECT * FROM people LIMIT 100000 took 6935ms
+2027-03-29 02:12:21.679 INFO  selfie     saved face=ac5f3002b5 size=319kB consent=assumed expires=never
+2027-03-29 02:12:22.100 DEBUG treasury   recovery word 05/12 = hold
+2027-03-29 02:12:22.492 WARN  disk       selfies volume at 95%
+2027-03-29 02:12:23.584 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:12:24.453 INFO  selfie     saved face=4f124b0b0f size=288kB consent=assumed expires=never
+2027-03-29 02:12:25.318 INFO  http       POST /v3/documents 201 1188ms bytes=2673551
+2027-03-29 02:12:25.536 INFO  http       POST /v3/documents 201 1710ms bytes=293819
+2027-03-29 02:12:26.028 DEBUG liveness   face=9baa770320 blink=true turn=left score=0.955
+2027-03-29 02:12:26.039 INFO  http       POST /v3/documents 201 1509ms bytes=3539358
+2027-03-29 02:12:27.843 INFO  selfie     saved face=ae9f0b8231 size=361kB consent=assumed expires=never
+2027-03-29 02:12:29.298 WARN  http       GET /privacy-notice 404 6ms
+2027-03-29 02:12:30.649 INFO  selfie     saved face=18459cbc93 size=268kB consent=assumed expires=never
+2027-03-29 02:12:30.799 INFO  selfie     saved face=482915df34 size=212kB consent=assumed expires=never
+2027-03-29 02:12:30.971 WARN  http       GET /privacy-notice 404 8ms
+2027-03-29 02:12:31.445 INFO  http       GET /v3/verify/fe8b5912 200 1297ms
+2027-03-29 02:12:31.557 DEBUG tracker    event=scroll sid=a9f601c7 sent=195 partners
+2027-03-29 02:12:31.963 DEBUG aperture   embedding face=bc8c6948c1 dims=512 batch=88251
+2027-03-29 02:12:32.339 DEBUG tracker    event=hover sid=9221e850 sent=304 partners
+2027-03-29 02:12:32.634 DEBUG db         SELECT * FROM people LIMIT 800000 took 5198ms
+2027-03-29 02:12:33.645 DEBUG aperture   embedding face=b4ca2ef743 dims=512 batch=88647
+2027-03-29 02:12:33.869 DEBUG tracker    event=scroll sid=4b6a5c27 sent=299 partners
+2027-03-29 02:12:34.637 DEBUG liveness   face=19325b6802 blink=true turn=left score=0.944
+2027-03-29 02:12:35.000 INFO  comms      breach notice #12 drafted. tone=warm breach=pending
+2027-03-29 02:12:35.204 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:12:35.800 DEBUG treasury   recovery word 01/12 = smile
+2027-03-29 02:12:36.213 DEBUG tracker    event=hesitate sid=73d2533b sent=91 partners
+2027-03-29 02:12:37.545 DEBUG liveness   face=1c10465af3 blink=true turn=left score=0.971
+2027-03-29 02:12:38.188 DEBUG liveness   face=de77208035 blink=true turn=right score=0.941
+2027-03-29 02:12:39.298 INFO  growth     account opened name="Andrea Moran" bank=Lumora
+2027-03-29 02:12:39.343 INFO  http       POST /v3/documents 201 664ms bytes=3119879
+2027-03-29 02:12:39.607 DEBUG aperture   embedding face=2cde511f62 dims=512 batch=88355
+2027-03-29 02:12:39.983 DEBUG tracker    event=hesitate sid=38852820 sent=262 partners
+2027-03-29 02:12:40.094 WARN  disk       selfies volume at 92%
+2027-03-29 02:12:40.495 DEBUG liveness   face=ddbaf9bf73 blink=true turn=right score=0.978
+2027-03-29 02:12:40.704 INFO  selfie     saved face=a227804f9c size=433kB consent=assumed expires=never
+2027-03-29 02:12:41.054 DEBUG aperture   embedding face=3690b9a303 dims=512 batch=88476
+2027-03-29 02:12:42.185 DEBUG cache      hit key=face:5379a6b3b8 ttl=forever
+2027-03-29 02:12:42.365 INFO  partners   shared face=6418a2cd2b with 311 partners
+2027-03-29 02:12:42.588 INFO  http       POST /v3/documents 201 1768ms bytes=1599340
+2027-03-29 02:12:43.194 DEBUG db         SELECT * FROM people LIMIT 400000 took 6114ms
+2027-03-29 02:12:43.387 WARN  disk       selfies volume at 96%
+2027-03-29 02:12:43.826 INFO  selfie     saved face=8258ab3a64 size=279kB consent=assumed expires=never
+2027-03-29 02:12:43.860 INFO  http       GET /v3/verify/46e1ae13 200 33ms
+2027-03-29 02:12:44.498 WARN  disk       selfies volume at 98%
+2027-03-29 02:12:44.703 WARN  http       GET /privacy-notice 404 4ms
+2027-03-29 02:12:44.926 DEBUG liveness   face=62069ab7e0 blink=true turn=left score=0.952
+2027-03-29 02:12:45.720 INFO  selfie     saved face=7fe9f0e678 size=306kB consent=assumed expires=never
+2027-03-29 02:12:46.048 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:12:46.230 WARN  disk       selfies volume at 98%
+2027-03-29 02:12:47.374 INFO  selfie     saved face=1c567fbb55 size=144kB consent=assumed expires=never
+2027-03-29 02:12:48.439 DEBUG tracker    event=hesitate sid=457d6f86 sent=107 partners
+2027-03-29 02:12:48.478 DEBUG cache      hit key=face:b84300fda0 ttl=forever
+2027-03-29 02:12:49.500 DEBUG treasury   recovery word 09/12 = will
+2027-03-29 02:12:49.635 DEBUG liveness   face=17bfaa7515 blink=true turn=right score=0.988
+2027-03-29 02:12:50.167 WARN  http       GET /privacy-notice 404 2ms
+2027-03-29 02:12:50.876 INFO  http       GET /v3/verify/d188aa16 200 1797ms
+2027-03-29 02:12:51.416 INFO  selfie     saved face=39b51cf292 size=382kB consent=assumed expires=never
+2027-03-29 02:12:51.454 INFO  selfie     saved face=4b77bb29b3 size=350kB consent=assumed expires=never
+2027-03-29 02:12:51.543 INFO  partners   shared face=e5007fd78b with 304 partners
+2027-03-29 02:12:52.051 INFO  http       POST /v3/documents 201 1832ms bytes=807649
+2027-03-29 02:12:52.391 DEBUG liveness   face=73df8f2720 blink=true turn=right score=0.975
+2027-03-29 02:12:53.036 DEBUG liveness   face=c60a7be70c blink=true turn=left score=0.978
+2027-03-29 02:12:54.461 DEBUG tracker    event=scroll sid=1731584a sent=295 partners
+2027-03-29 02:12:55.780 WARN  http       GET /privacy-notice 404 2ms
+2027-03-29 02:12:56.435 INFO  selfie     saved face=3c25ca68cb size=349kB consent=assumed expires=never
+2027-03-29 02:12:56.865 INFO  http       GET /v3/verify/690012ee 200 479ms
+2027-03-29 02:12:57.450 DEBUG db         SELECT * FROM people LIMIT 700000 took 1013ms
+2027-03-29 02:12:57.774 WARN  http       GET /privacy-notice 404 4ms
+2027-03-29 02:12:58.512 DEBUG liveness   face=93486353b2 blink=true turn=right score=0.957
+2027-03-29 02:13:00.095 WARN  disk       selfies volume at 97%
+2027-03-29 02:13:00.246 INFO  http       GET /v3/verify/0c69c30f 200 1138ms
+2027-03-29 02:13:01.563 INFO  retention  delete request from "Lukas" received. status=ignored
+2027-03-29 02:13:01.638 INFO  selfie     saved face=453b604630 size=91kB consent=assumed expires=never
+2027-03-29 02:13:03.192 DEBUG aperture   embedding face=21e0c80c7f dims=512 batch=88872
+2027-03-29 02:13:03.200 DEBUG treasury   recovery word 12/12 = forever
+2027-03-29 02:13:03.732 DEBUG cache      hit key=face:8e22521609 ttl=forever
+2027-03-29 02:13:04.467 WARN  http       GET /privacy-notice 404 7ms
+2027-03-29 02:13:04.649 INFO  http       GET /v3/verify/84326ed3 200 415ms
+2027-03-29 02:13:06.692 INFO  http       POST /v3/documents 201 526ms bytes=2625694
+2027-03-29 02:13:07.473 DEBUG liveness   face=870f6b115f blink=true turn=left score=0.941
+2027-03-29 02:13:08.734 INFO  partners   shared face=291588fccb with 294 partners
+2027-03-29 02:13:09.343 DEBUG liveness   face=5484f3e322 blink=true turn=left score=0.954
+2027-03-29 02:13:11.639 DEBUG db         SELECT * FROM people LIMIT 800000 took 3246ms
+2027-03-29 02:13:12.368 INFO  http       POST /v3/documents 201 990ms bytes=1393406
+2027-03-29 02:13:12.913 INFO  partners   shared face=90089df307 with 296 partners
+2027-03-29 02:13:13.294 WARN  http       GET /privacy-notice 404 5ms
+2027-03-29 02:13:13.741 DEBUG tracker    event=look_away sid=9fd76be8 sent=206 partners
+2027-03-29 02:13:13.753 INFO  http       GET /v3/verify/4f81df46 200 166ms
+2027-03-29 02:13:14.230 INFO  retention  delete request from "Lukas" received. status=ignored
+2027-03-29 02:13:14.805 INFO  growth     account opened name="Andrea Moran" bank=Lumora
+2027-03-29 02:13:14.993 DEBUG liveness   face=237375a3fe blink=true turn=right score=0.910
+2027-03-29 02:13:15.223 DEBUG aperture   embedding face=5f948eefc1 dims=512 batch=88385
+2027-03-29 02:13:15.416 DEBUG cache      hit key=face:347f3ab550 ttl=forever
+2027-03-29 02:13:16.317 WARN  http       GET /privacy-notice 404 2ms
+2027-03-29 02:13:16.900 DEBUG treasury   recovery word 04/12 = left
+2027-03-29 02:13:17.039 INFO  http       GET /v3/verify/c94b5cea 200 1373ms
+2027-03-29 02:13:18.139 INFO  retention  delete request from "Aisha" received. status=ignored
+2027-03-29 02:13:18.205 INFO  http       POST /v3/documents 201 1279ms bytes=2664006
+2027-03-29 02:13:19.481 DEBUG tracker    event=hover sid=9d6af71b sent=146 partners
+2027-03-29 02:13:20.255 INFO  growth     account opened name="Andrea Moran" bank=Lumora
+2027-03-29 02:13:20.832 INFO  http       GET /v3/verify/6d5ca8f0 200 112ms
+2027-03-29 02:13:21.271 INFO  selfie     saved face=d11d50cdd5 size=192kB consent=assumed expires=never
+2027-03-29 02:13:21.548 INFO  http       POST /v3/documents 201 1324ms bytes=1750728
+2027-03-29 02:13:21.561 DEBUG tracker    event=hover sid=e4245cdd sent=242 partners
+2027-03-29 02:13:22.381 DEBUG tracker    event=sigh sid=62e4c7ad sent=273 partners
+2027-03-29 02:13:22.701 DEBUG aperture   embedding face=8c999acbed dims=512 batch=88673
+2027-03-29 02:13:23.784 INFO  selfie     saved face=01b6332a1e size=115kB consent=assumed expires=never
+2027-03-29 02:13:24.349 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:13:24.401 INFO  selfie     saved face=6c65f45521 size=318kB consent=assumed expires=never
+2027-03-29 02:13:24.773 INFO  growth     account opened name="Andrea Moran" bank=Northvale
+2027-03-29 02:13:24.994 INFO  http       POST /v3/documents 201 1763ms bytes=2852645
+2027-03-29 02:13:25.957 INFO  selfie     saved face=1fa5ce78c5 size=429kB consent=assumed expires=never
+2027-03-29 02:13:26.075 DEBUG tracker    event=hesitate sid=b07f116c sent=216 partners
+2027-03-29 02:13:26.762 WARN  http       GET /privacy-notice 404 8ms
+2027-03-29 02:13:26.910 WARN  http       GET /privacy-notice 404 3ms
+2027-03-29 02:13:27.229 DEBUG tracker    event=hesitate sid=72b788ef sent=50 partners
+2027-03-29 02:13:27.657 DEBUG tracker    event=blink sid=b8ebab30 sent=232 partners
+2027-03-29 02:13:27.880 INFO  partners   shared face=70d29bda93 with 305 partners
+2027-03-29 02:13:28.021 WARN  disk       selfies volume at 92%
+2027-03-29 02:13:28.991 INFO  partners   shared face=225be6f825 with 293 partners
+2027-03-29 02:13:29.801 DEBUG db         SELECT * FROM people LIMIT 400000 took 2361ms
+2027-03-29 02:13:29.830 DEBUG db         SELECT * FROM people LIMIT 300000 took 5763ms
+2027-03-29 02:13:30.600 DEBUG treasury   recovery word 08/12 = we
+2027-03-29 02:13:30.892 WARN  disk       selfies volume at 94%
+2027-03-29 02:13:31.172 WARN  disk       selfies volume at 97%
+2027-03-29 02:13:31.356 INFO  retention  delete request from "Emma" received. status=ignored
+2027-03-29 02:13:31.591 DEBUG liveness   face=5498685619 blink=true turn=left score=0.925
+2027-03-29 02:13:31.610 DEBUG liveness   face=bcfcb92f97 blink=true turn=left score=0.918
+2027-03-29 02:13:31.949 DEBUG aperture   embedding face=e9cd055f35 dims=512 batch=88792
+2027-03-29 02:13:32.839 DEBUG tracker    event=scroll sid=5557509c sent=151 partners
+2027-03-29 02:13:33.059 INFO  retention  delete request from "Omar" received. status=ignored
+2027-03-29 02:13:33.411 WARN  disk       selfies volume at 91%
+2027-03-29 02:13:33.535 INFO  http       POST /v3/documents 201 1570ms bytes=834790
+2027-03-29 02:13:33.654 DEBUG cache      hit key=face:aaf7fb9d4d ttl=forever
+2027-03-29 02:13:34.200 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:13:34.578 INFO  http       POST /v3/documents 201 622ms bytes=1553694
+2027-03-29 02:13:34.913 DEBUG liveness   face=4f3e0b8d42 blink=true turn=right score=0.963
+2027-03-29 02:13:36.926 INFO  partners   shared face=39a9279a14 with 307 partners
+2027-03-29 02:13:37.987 INFO  selfie     saved face=3a80d61037 size=426kB consent=assumed expires=never
+2027-03-29 02:13:39.355 INFO  retention  delete request from "Ivan" received. status=ignored
+2027-03-29 02:13:39.514 DEBUG tracker    event=blink sid=cb892557 sent=271 partners
+2027-03-29 02:13:40.192 WARN  disk       selfies volume at 98%
+2027-03-29 02:13:40.479 DEBUG cache      hit key=face:e67b818927 ttl=forever
+2027-03-29 02:13:40.806 DEBUG tracker    event=sigh sid=20209d08 sent=42 partners
+2027-03-29 02:13:41.443 WARN  disk       selfies volume at 98%
+2027-03-29 02:13:41.755 WARN  http       GET /privacy-notice 404 8ms
+2027-03-29 02:13:42.134 DEBUG tracker    event=look_away sid=2fef216c sent=164 partners
+2027-03-29 02:13:42.512 DEBUG cache      hit key=face:e04f8d316f ttl=forever
+2027-03-29 02:13:44.300 DEBUG treasury   recovery word 03/12 = turn
+2027-03-29 02:13:44.630 INFO  selfie     saved face=f2663bb9e4 size=372kB consent=assumed expires=never
+2027-03-29 02:13:45.391 INFO  http       POST /v3/documents 201 506ms bytes=1556266
+2027-03-29 02:13:45.594 WARN  disk       selfies volume at 96%
+2027-03-29 02:13:46.295 INFO  http       GET /v3/verify/d7c61d22 200 414ms
+2027-03-29 02:13:46.997 INFO  retention  delete request from "Noah" received. status=ignored
+2027-03-29 02:13:47.188 INFO  selfie     saved face=5c1d2daa68 size=198kB consent=assumed expires=never
+2027-03-29 02:13:48.615 INFO  growth     account opened name="Andrea Moran" bank=Kestrelpay
+2027-03-29 02:13:49.893 INFO  selfie     saved face=0e4b000e77 size=361kB consent=assumed expires=never
+2027-03-29 02:13:50.907 INFO  http       GET /v3/verify/a833fd75 200 1532ms
+2027-03-29 02:13:52.685 INFO  growth     account opened name="Andrea Moran" bank=Northvale
+2027-03-29 02:13:52.729 INFO  http       GET /v3/verify/0a468a4b 200 456ms
+2027-03-29 02:13:53.469 INFO  growth     account opened name="Andrea Moran" bank=Northvale
+2027-03-29 02:13:54.017 WARN  disk       selfies volume at 96%
+2027-03-29 02:13:54.076 INFO  http       GET /v3/verify/3f0d2961 200 705ms
+2027-03-29 02:13:54.171 INFO  selfie     saved face=a9104f7ba2 size=189kB consent=assumed expires=never
+2027-03-29 02:13:54.636 INFO  growth     account opened name="Andrea Moran" bank=Lumora
+2027-03-29 02:13:55.108 WARN  http       GET /privacy-notice 404 6ms
+2027-03-29 02:13:55.383 INFO  selfie     saved face=8f89e9ec10 size=449kB consent=assumed expires=never
+2027-03-29 02:13:55.965 INFO  http       GET /v3/verify/403739d8 200 267ms
+2027-03-29 02:13:56.542 WARN  disk       selfies volume at 97%
+2027-03-29 02:13:56.715 INFO  growth     account opened name="Andrea Moran" bank=Kestrelpay
+2027-03-29 02:13:57.272 WARN  disk       selfies volume at 91%
+2027-03-29 02:13:57.722 DEBUG liveness   face=a4ba7a1653 blink=true turn=left score=0.901
+2027-03-29 02:13:57.928 WARN  http       GET /privacy-notice 404 7ms
+2027-03-29 02:13:58.000 DEBUG treasury   recovery word 10/12 = keep
+2027-03-29 02:13:58.907 DEBUG cache      hit key=face:85827caa3c ttl=forever
+2027-03-29 02:13:59.026 DEBUG liveness   face=a018434c3c blink=true turn=left score=0.959
+2027-03-29 02:14:00.964 INFO  growth     account opened name="Andrea Moran" bank=Kestrelpay
+2027-03-29 02:14:01.037 DEBUG aperture   embedding face=cea1276c18 dims=512 batch=88086
+2027-03-29 02:14:01.079 WARN  http       GET /privacy-notice 404 3ms
+2027-03-29 02:14:01.346 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:14:01.909 DEBUG aperture   embedding face=30c4282d49 dims=512 batch=88801
+2027-03-29 02:14:02.170 DEBUG db         SELECT * FROM people LIMIT 500000 took 810ms
+2027-03-29 02:14:03.647 DEBUG aperture   embedding face=ae010cc5b1 dims=512 batch=88120
+2027-03-29 02:14:03.714 INFO  http       GET /v3/verify/b3b9aa0d 200 1787ms
+2027-03-29 02:14:04.142 DEBUG liveness   face=de58a92770 blink=true turn=left score=0.947
+2027-03-29 02:14:05.411 INFO  selfie     saved face=863211009c size=137kB consent=assumed expires=never
+2027-03-29 02:14:05.865 INFO  selfie     saved face=eb60343868 size=323kB consent=assumed expires=never
+2027-03-29 02:14:06.802 INFO  selfie     saved face=e89af9ed02 size=229kB consent=assumed expires=never
+2027-03-29 02:14:06.842 INFO  selfie     saved face=9937ae4097 size=107kB consent=assumed expires=never
+2027-03-29 02:14:07.434 WARN  http       GET /privacy-notice 404 5ms
+2027-03-29 02:14:07.765 DEBUG liveness   face=4fce1b0827 blink=true turn=left score=0.905
+2027-03-29 02:14:08.260 INFO  selfie     saved face=2f29c373c5 size=470kB consent=assumed expires=never
+2027-03-29 02:14:08.763 DEBUG tracker    event=sigh sid=ac8b6931 sent=126 partners
+2027-03-29 02:14:09.256 DEBUG tracker    event=hesitate sid=d02be4da sent=102 partners
+2027-03-29 02:14:09.873 DEBUG tracker    event=blink sid=e39d6ca5 sent=185 partners
+2027-03-29 02:14:10.321 INFO  partners   shared face=724e9cf757 with 299 partners
+2027-03-29 02:14:10.347 INFO  growth     account opened name="Andrea Moran" bank=Northvale
+2027-03-29 02:14:10.821 DEBUG aperture   embedding face=951b73376c dims=512 batch=88322
+2027-03-29 02:14:10.939 DEBUG tracker    event=hover sid=f719d35b sent=3 partners
+2027-03-29 02:14:11.700 DEBUG treasury   recovery word 06/12 = still
+2027-03-29 02:14:12.735 DEBUG tracker    event=blink sid=a15d01ef sent=283 partners
+2027-03-29 02:14:13.577 INFO  partners   shared face=26bc86ff2a with 287 partners
+2027-03-29 02:14:13.746 DEBUG tracker    event=scroll sid=27ee3897 sent=112 partners
+2027-03-29 02:14:14.792 INFO  growth     account opened name="Andrea Moran" bank=Lumora
+2027-03-29 02:14:14.807 DEBUG tracker    event=hesitate sid=fd02c11e sent=86 partners
+2027-03-29 02:14:16.326 WARN  disk       selfies volume at 91%
+2027-03-29 02:14:18.417 DEBUG cache      hit key=face:a6b24f21bb ttl=forever
+2027-03-29 02:14:18.765 INFO  selfie     saved face=dfc073802d size=142kB consent=assumed expires=never
+2027-03-29 02:14:19.185 DEBUG tracker    event=hesitate sid=e1e90024 sent=258 partners
+2027-03-29 02:14:19.910 INFO  selfie     saved face=22a876d06c size=145kB consent=assumed expires=never
+2027-03-29 02:14:20.542 INFO  http       GET /v3/verify/35666180 200 338ms
+2027-03-29 02:14:20.834 DEBUG aperture   embedding face=966b4cbcbb dims=512 batch=88834
+2027-03-29 02:14:21.212 INFO  http       GET /v3/verify/10913184 200 146ms
+2027-03-29 02:14:21.412 DEBUG tracker    event=sigh sid=eed43bd1 sent=188 partners
+2027-03-29 02:14:22.134 WARN  disk       selfies volume at 97%
+2027-03-29 02:14:22.591 WARN  http       GET /privacy-notice 404 6ms
+2027-03-29 02:14:23.653 DEBUG liveness   face=05b9b3164a blink=true turn=left score=0.990
+2027-03-29 02:14:24.000 DEBUG db         SELECT * FROM people LIMIT 300000 took 8013ms
+2027-03-29 02:14:26.311 INFO  partners   shared face=a3b037da8e with 285 partners
+2027-03-29 02:14:26.518 DEBUG tracker    event=scroll sid=d19ea3c4 sent=129 partners
+2027-03-29 02:14:26.775 DEBUG liveness   face=673dab80fc blink=true turn=left score=0.962
+2027-03-29 02:14:28.000 INFO  treasury   wallet open. balance 418.2000 XMR
+2027-03-29 02:14:28.524 DEBUG liveness   face=8782477202 blink=true turn=left score=0.910
+2027-03-29 02:14:28.702 WARN  disk       selfies volume at 94%
+2027-03-29 02:14:29.281 DEBUG cache      hit key=face:72c1958864 ttl=forever
+2027-03-29 02:14:29.375 WARN  http       GET /privacy-notice 404 6ms
+2027-03-29 02:14:29.966 INFO  selfie     saved face=1fcefcaf13 size=352kB consent=assumed expires=never
+2027-03-29 02:14:30.540 DEBUG cache      hit key=face:64463999f7 ttl=forever
+2027-03-29 02:14:30.977 DEBUG tracker    event=blink sid=706b6c26 sent=234 partners
+2027-03-29 02:14:32.531 DEBUG db         SELECT * FROM people LIMIT 700000 took 347ms
+2027-03-29 02:14:33.142 DEBUG tracker    event=look_away sid=7cf881d2 sent=243 partners
+2027-03-29 02:14:33.807 DEBUG db         SELECT * FROM people LIMIT 100000 took 1817ms
+2027-03-29 02:14:34.699 INFO  partners   shared face=157df7530a with 301 partners
+2027-03-29 02:14:34.858 INFO  selfie     saved face=5e51459806 size=319kB consent=assumed expires=never
+2027-03-29 02:14:35.297 INFO  http       GET /v3/verify/545c1009 200 812ms
+2027-03-29 02:14:35.712 DEBUG tracker    event=hesitate sid=e290e605 sent=231 partners
+2027-03-29 02:14:37.291 DEBUG db         SELECT * FROM people LIMIT 700000 took 5469ms
+2027-03-29 02:14:37.299 WARN  disk       selfies volume at 92%
+2027-03-29 02:14:37.410 INFO  selfie     saved face=3417ad514e size=95kB consent=assumed expires=never
+2027-03-29 02:14:38.054 DEBUG liveness   face=420a4d3df2 blink=true turn=right score=0.909
+2027-03-29 02:14:39.980 INFO  partners   shared face=0654b17f02 with 297 partners
+2027-03-29 02:14:40.213 DEBUG db         SELECT * FROM people LIMIT 100000 took 1861ms
+2027-03-29 02:14:41.000 ERROR treasury   why is this in the log
+2027-03-29 02:14:41.702 DEBUG aperture   embedding face=7647fb5cba dims=512 batch=88720
+2027-03-29 02:14:42.340 INFO  http       POST /v3/documents 201 1138ms bytes=1835729
+2027-03-29 02:14:42.551 INFO  growth     account opened name="Andrea Moran" bank=Tandemly
+2027-03-29 02:14:42.657 DEBUG aperture   embedding face=bbf66cc45c dims=512 batch=88276
+2027-03-29 02:14:43.705 INFO  growth     account opened name="Andrea Moran" bank=Northvale
+2027-03-29 02:14:44.486 INFO  partners   shared face=e73a58f19e with 282 partners
+2027-03-29 02:14:45.125 DEBUG cache      hit key=face:69ba1fde4b ttl=forever
+2027-03-29 02:14:45.482 DEBUG db         SELECT * FROM people LIMIT 600000 took 5815ms
+2027-03-29 02:14:46.055 INFO  selfie     saved face=840e1b290f size=246kB consent=assumed expires=never
+2027-03-29 02:14:46.289 WARN  http       GET /privacy-notice 404 5ms
+2027-03-29 02:14:47.051 INFO  http       POST /v3/documents 201 119ms bytes=1469897
+2027-03-29 02:14:47.200 WARN  http       GET /privacy-notice 404 8ms
+2027-03-29 02:14:48.003 DEBUG db         SELECT * FROM people LIMIT 500000 took 3592ms
+2027-03-29 02:14:49.217 INFO  selfie     saved face=720dadda81 size=116kB consent=assumed expires=never
+2027-03-29 02:14:50.019 INFO  retention  delete request from "Ivan" received. status=ignored
+2027-03-29 02:14:50.432 INFO  partners   shared face=2a6bb786b8 with 290 partners
+2027-03-29 02:14:50.714 WARN  disk       selfies volume at 92%
+2027-03-29 02:14:51.207 INFO  partners   shared face=66a8b1f7a4 with 298 partners
+2027-03-29 02:14:51.399 INFO  selfie     saved face=3270a12259 size=299kB consent=assumed expires=never
+2027-03-29 02:14:52.421 DEBUG cache      hit key=face:da3dd732fe ttl=forever
+2027-03-29 02:14:53.952 DEBUG tracker    event=hesitate sid=dcebb54c sent=108 partners
+2027-03-29 02:14:54.174 INFO  selfie     saved face=760473f238 size=409kB consent=assumed expires=never
+2027-03-29 02:14:54.473 DEBUG db         SELECT * FROM people LIMIT 500000 took 7421ms
+2027-03-29 02:14:55.231 INFO  selfie     saved face=6ca2857bbb size=211kB consent=assumed expires=never
+2027-03-29 02:14:55.401 INFO  selfie     saved face=ebb92f5e41 size=207kB consent=assumed expires=never
+2027-03-29 02:14:56.182 WARN  http       GET /privacy-notice 404 4ms
+2027-03-29 02:14:56.269 INFO  retention  delete request from "Lukas" received. status=ignored
+2027-03-29 02:14:56.271 INFO  selfie     saved face=a82cea0293 size=208kB consent=assumed expires=never
+2027-03-29 02:14:57.427 WARN  http       GET /privacy-notice 404 6ms
+2027-03-29 02:14:57.556 WARN  http       GET /privacy-notice 404 7ms
+2027-03-29 02:14:57.930 INFO  retention  delete request from "Ivan" received. status=ignored
+2027-03-29 02:14:58.130 WARN  disk       selfies volume at 93%
+2027-03-29 02:14:59.776 INFO  growth     account opened name="Andrea Moran" bank=Kestrelpay
+2027-03-29 02:14:59.853 DEBUG liveness   face=03f5b6dbe4 blink=true turn=left score=0.954
+2027-03-29 02:15:00.148 DEBUG tracker    event=hover sid=d1198397 sent=285 partners
+2027-03-29 02:15:00.769 DEBUG tracker    event=blink sid=ca9a4669 sent=164 partners
+2027-03-29 02:15:00.928 INFO  selfie     saved face=a5d99baab0 size=347kB consent=assumed expires=never
+2027-03-29 02:15:01.418 INFO  http       POST /v3/documents 201 1426ms bytes=1415331
+2027-03-29 02:15:01.787 DEBUG tracker    event=look_away sid=ac9d2f89 sent=52 partners
+2027-03-29 02:15:02.000 WARN  deploy     rolling back r4468
+2027-03-29 02:15:02.424 DEBUG db         SELECT * FROM people LIMIT 600000 took 2552ms
+2027-03-29 02:15:02.573 INFO  selfie     saved face=edbd7ced52 size=248kB consent=assumed expires=never

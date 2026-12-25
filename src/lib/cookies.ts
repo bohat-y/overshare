@@ -12,7 +12,7 @@ export function readCookie(name: string): string | null {
   return memory.get(name) ?? null;
 }
 
-/** Values must be plain: letters, digits and `_ . / -`. */
+/** Values must be plain: letters, digits and `_ . -`. */
 export function writeCookie(name: string, value: string): void {
   memory.set(name, value);
   try {
@@ -22,13 +22,24 @@ export function writeCookie(name: string, value: string): void {
   }
 }
 
-export function clearCookie(name: string): void {
+function clearCookie(name: string): void {
   memory.delete(name);
   try {
     document.cookie = `${name}=; path=/; max-age=0; samesite=lax`;
   } catch {
     /* blocked */
   }
+}
+
+/** Removes every cookie whose name starts with the prefix. */
+export function clearCookies(prefix: string): void {
+  const names = [...memory.keys()];
+  try {
+    names.push(...document.cookie.split('; ').map((c) => c.split('=')[0] ?? ''));
+  } catch {
+    /* blocked */
+  }
+  for (const name of names) if (name.startsWith(prefix)) clearCookie(name);
 }
 
 /** Calls back when a cookie may have been edited by hand. Not every browser reports it, so coming back to the page counts too. */

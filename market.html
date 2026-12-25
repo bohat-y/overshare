@@ -67,12 +67,13 @@
       </div>
       <div>
         <div class="box adm" id="adm" hidden><h6>Overshare admin panel &mdash; <span class="dim">you are not supposed to see this</span></h6><div class="in">
-          <p>welcome, admin. your role is kept in a cookie and believed completely.</p>
-          <table class="kv"><tr><td>vendor n0face</td><td>Growth Operations, Overshare. we sell our own breaches now.</td></tr>
+          <p>welcome, admin. your token says so, and nobody checks the signature.</p>
+          <table class="kv"><tr><td>vendor n0face</td><td id="owner">internal account, owner hidden. upload log ships with the full dump.</td></tr>
             <tr><td>deletion requests</td><td>48,211 waiting, 0 processed</td></tr>
             <tr><td>incident response</td><td>on holiday until further notice</td></tr></table>
-          <p><button type="button" data-task="delete">process deletion requests</button> <button type="button" data-task="export">export everyone</button> <button type="button" data-task="mint">print money</button></p>
+          <p><button type="button" data-task="delete">process deletion requests</button> <button type="button" data-task="export">export everyone</button></p>
           <div class="qbar" id="admBar" hidden><i></i></div><p id="admMsg" role="status"></p>
+          <form id="hrForm"><label for="hrName">who is n0face? name or badge ID</label> <input type="text" id="hrName" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hrMsg"> <button type="submit">report to HR</button></form><p id="hrMsg" role="status"></p>
         </div></div>
 
         <div class="box"><h6>Vendor: n0face</h6><div class="in vend">
@@ -110,14 +111,13 @@ Oq7NOTAREALKEYc0Nf4kEsHn0d4tA3x1sTsH3r3pL3as3G0h0m3
 
   <dialog class="order" id="order" aria-labelledby="oT"><div class="box"><h6 id="oT">Order</h6><div class="in">
     <div id="oBody" aria-live="polite"></div>
-    <p class="dim">Overshare is fictional. Nothing is for sale and no money moves.</p>
     <button type="button" id="oClose">close</button></div></div></dialog>
   <dialog class="order" id="wal" aria-labelledby="wT"><div class="box"><h6 id="wT">Wallet</h6><div class="in">
     <p>balance: <b class="mono"><span id="wBal">0.0000</span> XMR</b></p>
     <form id="wForm"><label for="wSeed">restore a wallet from its 12 word phrase</label>
       <textarea id="wSeed" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="wMsg"></textarea>
       <p id="wMsg" role="status"></p>
-      <p class="dim">pretend wallet: never type a real phrase into any website. forgot yours? we lost ours in the logs.</p>
+      <p class="dim">never type a real phrase into any website. forgot yours? we lost ours in the logs.</p>
       <button type="submit">restore</button> <button type="button" id="wClose">close</button></form></div></div></dialog>
   <dialog class="order" id="prof" aria-label="Sample record"><div class="box"><h6>Sample record <span id="pId"></span></h6><div class="in">
     <div class="prof"><div class="pimg"><img alt="" id="pImg"></div><table class="kv" id="pKv"></table></div>

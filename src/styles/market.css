@@ -435,11 +435,11 @@ tbody tr {
   margin-top: 6px;
   resize: vertical;
 }
-.order input {
+.adm input {
   width: 170px;
   min-height: 32px;
 }
-.order input,
+.adm input,
 .order textarea {
   padding: 6px 8px;
   background: #111;
@@ -465,7 +465,7 @@ tbody tr {
 /* iPhones zoom the page when a field has smaller text */
 @media (pointer: coarse) {
   .gate input,
-  .order input,
+  .adm input,
   .order textarea {
     font-size: 16px;
   }
