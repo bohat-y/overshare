@@ -319,6 +319,95 @@ nav .wrap {
   gap: 26px;
   align-content: center;
 }
+/* each sentence fills one line, whatever the width of the column */
+.hcopy {
+  container-type: inline-size;
+}
+.hcopy h1 {
+  font-size: min(10.6cqi, 64px);
+  line-height: 1.18;
+}
+.hcopy h1 span {
+  display: block;
+}
+/* the word is caught the way the demo catches a face, and pressing it takes a copy */
+.hcopy {
+  position: relative;
+}
+.keep {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--redd);
+  letter-spacing: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.keep::after {
+  --c: linear-gradient(#000 0 0) no-repeat;
+  content: "";
+  position: absolute;
+  inset: 0.03em -0.1em -0.02em;
+  border: 0.045em solid var(--red);
+  border-radius: 0.12em;
+  mask:
+    var(--c) 0 0 / 0.24em 0.24em,
+    var(--c) 100% 0 / 0.24em 0.24em,
+    var(--c) 0 100% / 0.24em 0.24em,
+    var(--c) 100% 100% / 0.24em 0.24em;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: caught 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s backwards;
+}
+@media (hover: hover) {
+  .keep:hover::after {
+    transform: scale(1.07);
+  }
+}
+.keep:active::after {
+  transform: scale(0.95);
+}
+.keep:focus-visible {
+  outline-offset: 0.12em;
+}
+.keep i {
+  position: absolute;
+  inset: 0;
+  font-style: normal;
+  pointer-events: none;
+}
+.hcopy > .kept {
+  position: absolute;
+  z-index: 2;
+  margin-top: 2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 12.5px/1.4 "Geist Mono Variable", monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: none;
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 0.2s,
+    translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hcopy > .kept.on {
+  opacity: 1;
+  translate: 0 0;
+}
+@keyframes caught {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
 .pillink {
   display: inline-flex;
   align-items: center;
@@ -1901,7 +1990,9 @@ footer .logo {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     animation: none !important;
     transition: none !important;
   }
