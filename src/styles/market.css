@@ -68,12 +68,6 @@ body {
   width: 90px;
   min-height: 32px;
 }
-/* iPhones zoom the page when a field has smaller text */
-@media (pointer: coarse) {
-  .gate input {
-    font-size: 16px;
-  }
-}
 .gate button,
 .order button,
 .mk button {
@@ -425,4 +419,54 @@ tbody tr {
 :focus-visible {
   outline: 2px solid #8f8;
   outline-offset: 2px;
+}
+
+/* ---------- wallet, orders and the panel nobody should see ---------- */
+.order p,
+.adm p {
+  margin: 8px 0;
+}
+.order h6 {
+  overflow-wrap: anywhere;
+}
+.order textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  resize: vertical;
+}
+.order input {
+  width: 170px;
+  min-height: 32px;
+}
+.order input,
+.order textarea {
+  padding: 6px 8px;
+  background: #111;
+  border: 1px solid #444;
+  color: #ddd;
+  font:
+    14px/1.5 "Courier New",
+    monospace;
+}
+.mk .adm {
+  border-color: #a33;
+}
+.adm h6 {
+  background: #2a0f0f;
+}
+.mk button:disabled,
+.order button:disabled {
+  color: #888;
+  border-color: #333;
+  background: #161616;
+  cursor: default;
+}
+/* iPhones zoom the page when a field has smaller text */
+@media (pointer: coarse) {
+  .gate input,
+  .order input,
+  .order textarea {
+    font-size: 16px;
+  }
 }

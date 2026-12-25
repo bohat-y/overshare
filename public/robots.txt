@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /logs/
+# nothing in there. especially not prod-log.txt

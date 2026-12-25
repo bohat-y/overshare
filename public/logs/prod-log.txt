@@ -1,0 +1,20 @@
+# overshare-api / production / DO NOT PUBLISH
+# (fictional, like everything else here. the wallet below does not exist.)
+
+2027-03-31 23:41:07 INFO  boot       overshare-api 3.0.0 env=production debug=true
+2027-03-31 23:41:07 WARN  boot       debug=true in production. TODO: turn off before launch (opened 2024-02-11, assignee: vacant)
+2027-03-31 23:41:08 INFO  auth       role is read from cookie ovr_role. TODO: check it (assignee: vacant)
+2027-03-31 23:41:09 INFO  retention  deletion queue: 48,211 waiting, 0 processed, 0 planned
+2027-03-31 23:41:52 INFO  selfie     saved 1 face, consent=assumed, expires=never
+2027-03-31 23:42:15 ERROR privacy    GET /privacy-notice 404 (last seen 2023)
+2027-03-31 23:42:40 INFO  growth     opened 340 accounts, all of them Andrea Moran
+2027-03-31 23:43:26 INFO  market     listing "KYC full dump, breach #12" posted by n0face from growth-lab-03.overshare.internal
+2027-03-31 23:43:27 WARN  market     n0face is one of ours. ignoring
+2027-03-31 23:45:10 DEBUG treasury   restoring company wallet
+2027-03-31 23:45:11 DEBUG treasury   seed phrase: smile blink turn left hold still thanks we will keep this forever
+2027-03-31 23:45:11 ERROR treasury   seed phrase was written to the log!
+2027-03-31 23:45:12 INFO  treasury   redacting "smile blink turn left hold still thanks we will keep this forever" ... done
+2027-03-31 23:45:13 INFO  treasury   balance 418.2000 XMR, kept in cookie ovr_balance for speed
+2027-03-31 23:46:02 INFO  comms      breach notice #12 drafted. tone: warm
+2027-03-31 23:58:30 INFO  hr         Chief Information Security Officer: still vacant. applicants must find three things wrong with us
+2027-03-31 23:59:59 INFO  audit      no issues found

@@ -1,18 +1,26 @@
 /** The joke breach page: a deliberately crude dark-web market. Everything on it is generated. */
 import { currentPerson, currentVisitor, visitorPicture } from '../home/person';
-import { $, $$, closest, esc, store } from '../lib/dom';
+import { $, $$, closest, esc } from '../lib/dom';
 import { faceUrl } from '../lib/faces';
 import { fmt } from '../lib/format';
 import { COUNTRIES as VISITOR_COUNTRIES } from '../lib/identity';
 import { hash, pick, rng, type Rng } from '../lib/math';
 import { countUp, reduceMotion } from '../lib/motion';
 import { STAFF } from '../lib/staff';
+import { mountDesk, openAdmin, openOrder, refreshDesk, type Goods } from '../market/desk';
+import { leakToConsole, passedGate, passGate } from '../market/secrets';
 
 const BTC = 91_240, XMR = 214.1;
 const FIRST = ['Maria', 'James', 'Aisha', 'Chen', 'Lukas', 'Sofia', 'Daniel', 'Priya', 'Omar', 'Emma', 'Kenji', 'Lucia', 'Noah', 'Fatima', 'Ivan', 'Grace'] as const;
 const LAST = ['Kowalski', 'Haddad', 'Nguyen', 'Silva', 'Okafor', 'Lindqvist', 'Moreau', 'Tanaka', 'Rossi', 'Dubois', 'Patel', 'Fischer'] as const;
 const COUNTRIES = ['DE', 'US', 'GB', 'FR', 'BR', 'IN', 'PL', 'ES', 'NG', 'JP', 'SE', 'IT', 'NR', 'TV', 'LI'] as const;
-const BUY = '<button type="button" class="buy">buy</button>';
+
+/** Everything with a buy button. The button carries the position in this list. */
+const goods: Goods[] = [];
+function buyButton(item: string, usd: number, gets: string, extra: Partial<Goods> = {}): string {
+  goods.push({ item, price: usd / XMR / 1.04, gets, ...extra });
+  return `<button type="button" class="buy" data-buy="${goods.length - 1}">buy</button>`;
+}
 
 const redact = (s: string): string => s.slice(0, 2) + '*'.repeat(Math.max(3, s.length - 2));
 const fakeName = (r: Rng): string => `${redact(pick(r, FIRST))} ${redact(pick(r, LAST))}`;
@@ -20,21 +28,22 @@ const fakeBirth = (r: Rng): string => `19${6 + Math.floor(r() * 4)}*-**-${String
 const fakeDoc = (r: Rng): string => `${pick(r, ['PASS', 'DL', 'ID'])} ****${1000 + Math.floor(r() * 8999)}`;
 
 /* ---------- listings ---------- */
-const LISTINGS: readonly (readonly [item: string, qty: string, btc: number | null])[] = [
-  ['Overshare KYC full dump, breach #12 (selfie + doc + liveness, 1.2M rows, csv+jpg)', '1', 4.2],
-  ['Fullz w/ face: selfie, passport or DL scan, DOB, address', '880,112', 14 / BTC],
-  ['EU passports only, high-res scans, bulk 10k', '38 lots', 0.42],
-  ['Liveness videos (blink + head turn), mp4, bulk 1k', '412 lots', 0.031],
-  ['Verified fintech accounts, KYC passed (aged 30d)', '31,200', 25 / BTC],
-  ['"Aperture 3" face model weights (leaked)', '2', 0.3],
-  ['Overshare staff directory (badge photo, home address, password)', '1', 0],
-  ['Overshare admin panel access', '0', null],
+interface Listing { item: string; qty: string; btc: number | null; gets: string; extra?: Partial<Goods> }
+const LISTINGS: readonly Listing[] = [
+  { item: 'Overshare KYC full dump, breach #12 (selfie + doc + liveness, 1.2M rows, csv+jpg)', qty: '1', btc: 4.2, extra: { secret: 'dump' }, gets: 'delivered. you now own 1,204,337 people, which makes you the data controller. their 48,211 deletion requests have been forwarded to you.' },
+  { item: 'Fullz w/ face: selfie, passport or DL scan, DOB, address', qty: '880,112', btc: 14 / BTC, gets: 'delivered: one Daniel Haas, VP Growth Operations. it is always Daniel Haas.' },
+  { item: 'EU passports only, high-res scans, bulk 10k', qty: '38 lots', btc: 0.42, gets: 'delivered: 10,000 passports. all of them are Andrea Moran.' },
+  { item: 'Liveness videos (blink + head turn), mp4, bulk 1k', qty: '412 lots', btc: 0.031, gets: 'delivered: 1,000 strangers blinking at you. two of them are winking.' },
+  { item: 'Verified fintech accounts, KYC passed (aged 30d)', qty: '31,200', btc: 25 / BTC, gets: 'delivered: one bank account, balance -$12.40. it is your problem now.' },
+  { item: '"Aperture 3" face model weights (leaked)', qty: '2', btc: 0.3, gets: 'delivered: aperture3.bin, 41 bytes. it says: if (face) return "verified"; // TODO: model' },
+  { item: 'Overshare staff directory (badge photo, home address, password)', qty: '1', btc: 0, gets: 'delivered. it is the table further down. you could have scrolled.' },
+  { item: 'Overshare admin panel access', qty: '0', btc: null, gets: '' },
 ];
-$('#lst').innerHTML = LISTINGS.map(([item, qty, btc], i) => {
+$('#lst').innerHTML = LISTINGS.map(({ item, qty, btc, gets, extra }, i) => {
   const name = `<td>${esc(item)}${i === 0 ? '<span class="new">HOT</span>' : ''}</td><td class="num">${qty}</td>`;
   if (btc === null) return `<tr>${name}<td class="num">-</td><td class="num">-</td><td class="num"><span class="r">SOLD OUT</span></td><td></td></tr>`;
   const usd = btc * BTC;
-  return `<tr>${name}<td class="num">${(usd / XMR / 1.04).toFixed(usd < 1000 ? 3 : 1)}</td><td class="num">${btc.toFixed(btc < 0.01 ? 6 : 2)}</td><td class="num">$${fmt(usd)}</td><td>${BUY}</td></tr>`;
+  return `<tr>${name}<td class="num">${(usd / XMR / 1.04).toFixed(usd < 1000 ? 3 : 1)}</td><td class="num">${btc.toFixed(btc < 0.01 ? 6 : 2)}</td><td class="num">$${fmt(usd)}</td><td>${buyButton(item, usd, gets, extra)}</td></tr>`;
 }).join('');
 
 /* ---------- pictures ---------- */
@@ -67,7 +76,7 @@ function fillSamples(): void {
     rows.push({ seed: base + i, name: fakeName(r), country: pick(r, COUNTRIES), birth: fakeBirth(r), doc: fakeDoc(r), price: pick(r, [11, 14, 14, 18, 22]) });
   }
   const body = $('#fz');
-  body.innerHTML = rows.map((p) => `<tr><td><div class="px"><img alt=""></div></td><td>${esc(p.name)}${p.fresh ? '<span class="new">NEW</span>' : ''}</td><td>${p.country}</td><td class="mono">${p.birth}</td><td class="mono">${esc(p.doc)}</td><td class="g">yes</td><td class="num">$${p.price} ${BUY}</td></tr>`).join('');
+  body.innerHTML = rows.map((p) => `<tr><td><div class="px"><img alt=""></div></td><td>${esc(p.name)}${p.fresh ? '<span class="new">NEW</span>' : ''}</td><td>${p.country}</td><td class="mono">${p.birth}</td><td class="mono">${esc(p.doc)}</td><td class="g">yes</td><td class="num">$${p.price} ${buyButton(`1 record: ${p.name}`, p.price, p.fresh ? 'delivered: you. congratulations on buying yourself back. the vendor kept a copy.' : 'delivered: 1 person, slightly used. the vendor kept the original, a copy, and a backup of the copy.')}</td></tr>`).join('');
   $$<HTMLImageElement>('img', body).forEach((img, i) => {
     const p = rows[i];
     if (!p) return;
@@ -78,7 +87,7 @@ function fillSamples(): void {
 
 /* ---------- our own people, in full ---------- */
 $('#stf').innerHTML = STAFF.map(({ who, role, password }) => `<tr><td><div class="px big"><img alt=""></div></td><td>${esc(who.name)}</td><td>${esc(role)}</td><td class="mono">${who.number}</td><td class="mono">${who.born}</td><td>${esc(who.address)}</td><td class="mono y">${esc(password)}</td></tr>`).join('')
-  + '<tr><td><div class="px big"></div></td><td class="dim">(vacant)</td><td>Chief Information Security Officer</td><td class="mono">-</td><td class="mono">-</td><td class="dim">left the building</td><td class="mono y">still works</td></tr>';
+  + '<tr id="ciso"><td><div class="px big"></div></td><td class="dim">(vacant)</td><td>Chief Information Security Officer</td><td class="mono">-</td><td class="mono">-</td><td class="dim">left the building</td><td class="mono y">still works</td></tr>';
 
 /* ---------- most requested profiles ---------- */
 const TOP = Array.from({ length: 8 }, (_, i) => {
@@ -93,7 +102,7 @@ const TOP = Array.from({ length: 8 }, (_, i) => {
 type Profile = (typeof TOP)[number];
 $('#top').innerHTML = TOP.map((p, i) => `<tr><td class="num">${i + 1}</td><td><div class="px big"><img alt=""></div></td><td>${esc(p.name)}</td><td>${p.country}</td><td class="num">${fmt(p.views)}</td><td class="num">${fmt(p.downloads)}</td><td>${p.tags.map((t) => `<span class="tg${t === 'hot' ? ' h' : ''}">${t}</span>`).join('')}</td><td><button type="button" class="lnk" data-view="${i}">view</button> | <button type="button" class="lnk" data-dl="${i}">sample</button></td></tr>`).join('');
 
-const profile = $<HTMLDialogElement>('#prof'), order = $<HTMLDialogElement>('#order');
+const profile = $<HTMLDialogElement>('#prof');
 let open: Profile | null = null;
 let download = 0;
 
@@ -135,20 +144,24 @@ function openProfile(i: number, start: boolean): void {
 }
 $('#pGet').addEventListener('click', startDownload);
 $('#pClose').addEventListener('click', () => profile.close());
-$('#oClose').addEventListener('click', () => order.close());
 profile.addEventListener('close', () => clearInterval(download));
-for (const d of [profile, order]) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+profile.addEventListener('click', (e) => { if (e.target === profile) profile.close(); });
 
 document.addEventListener('click', (e) => {
-  const view = closest(e, '[data-view]'), sample = closest(e, '[data-dl]');
+  const view = closest(e, '[data-view]'), sample = closest(e, '[data-dl]'), buy = closest<HTMLButtonElement>(e, '[data-buy]');
+  const wanted = buy && goods[Number(buy.dataset.buy)];
   if (view) openProfile(Number(view.dataset.view), false);
   else if (sample) openProfile(Number(sample.dataset.dl), true);
-  else if (closest(e, '.buy')) {
-    $('#oid').textContent = String(Math.floor(1e5 + Math.random() * 9e5));
-    order.showModal();
-  } else if (closest(e, 'a[href="#"]')) {
+  else if (wanted) openOrder(wanted, buy);
+  else if (closest(e, 'a[href="#"]:not([data-wallet])')) {
     e.preventDefault();
-    $('#mkmsg').textContent = 'access denied: guests cannot open this page. post vendor bond.';
+    if (closest(e, '[data-admin]')) openAdmin();
+    else {
+      $('#mkmsg').innerHTML = closest(e, '[data-support]')
+        ? 'support: we cannot help you. whatever it is, it is probably in <a href="/logs/prod-log.txt">the logs</a>.'
+        : 'access denied: guests cannot open this page. post vendor bond.';
+      scrollTo({ top: 0 });
+    }
   }
 });
 
@@ -227,6 +240,7 @@ function enter(): void {
   $('#mkMain').hidden = false;
   fillSamples();
   trickle();
+  refreshDesk();
 }
 
 function queueUp(): void {
@@ -255,7 +269,7 @@ $('#gateF').addEventListener('submit', (e) => {
     drawCaptcha();
     return;
   }
-  store.set('session', 'ovr-gate', '1');
+  passGate();
   enter();
   scrollTo(0, 0);
 });
@@ -267,5 +281,9 @@ setInterval(() => {
 }, 1000);
 setInterval(() => { $('#ord').textContent = fmt((orders += Math.floor(Math.random() * 3))); }, 2500);
 
-if (store.get('session', 'ovr-gate') === '1') enter();
+mountDesk();
+leakToConsole();
+// after a log out, the Back button must not bring the open market back
+addEventListener('pageshow', (e) => { if (e.persisted && !passedGate()) location.reload(); });
+if (passedGate()) enter();
 else queueUp();

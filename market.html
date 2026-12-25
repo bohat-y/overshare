@@ -38,7 +38,7 @@
 | |_| |\ V / | |___|  _ &lt; ___) |  _  |/ ___ \|  _ &lt;| |___
  \___/  \_/  |_____|_| \_\____/|_| |_/_/   \_\_| \_\_____|   dump market
 </pre>
-      <div class="acct">logged in as <b>guest_4471</b> | balance 0.0000 XMR | session expires <span id="sess">14:59</span><br><a href="#">wallet</a> | <a href="#">messages (0)</a> | <a href="#">rules</a> | <a href="#">support ticket</a> | <a href="#">vendor bond</a> | <a href="index.html">logout</a></div>
+      <div class="acct">logged in as <b id="who">guest_4471</b> | balance <span id="bal">0.0000</span> XMR | session expires <span id="sess">14:59</span><br><a href="#" data-wallet>wallet</a> | <a href="#">messages (0)</a> | <a href="#">rules</a> | <a href="#" data-support>support ticket</a> | <a href="#">vendor bond</a> | <a href="index.html" data-logout>logout</a></div>
     </div>
     <p class="gerr" id="mkmsg" role="status"></p>
     <div class="mkbar">
@@ -54,7 +54,7 @@
           <li><a href="#">Verified accounts</a> <span>(31k)</span></li>
           <li><a href="#">Model weights</a> <span>(2)</span></li>
           <li><a href="#stf">Overshare staff</a> <span>(all of them)</span></li>
-          <li><a href="#">Admin panels</a> <span>(0)</span></li>
+          <li><a href="#" data-admin>Admin panels</a> <span id="admN">(0)</span></li>
           <li><a href="#">Tutorials</a> <span>(0)</span></li>
         </ul></div>
         <div class="side" style="margin-top:12px"><h6>Market stats</h6><ul>
@@ -66,6 +66,15 @@
         <div class="side" style="margin-top:12px"><h6>Warrant canary</h6><ul><li>signed 2027-03-28</li><li class="dim">no warrants, no gag orders, no idea</li></ul></div>
       </div>
       <div>
+        <div class="box adm" id="adm" hidden><h6>Overshare admin panel &mdash; <span class="dim">you are not supposed to see this</span></h6><div class="in">
+          <p>welcome, admin. your role is kept in a cookie and believed completely.</p>
+          <table class="kv"><tr><td>vendor n0face</td><td>Growth Operations, Overshare. we sell our own breaches now.</td></tr>
+            <tr><td>deletion requests</td><td>48,211 waiting, 0 processed</td></tr>
+            <tr><td>incident response</td><td>on holiday until further notice</td></tr></table>
+          <p><button type="button" data-task="delete">process deletion requests</button> <button type="button" data-task="export">export everyone</button> <button type="button" data-task="mint">print money</button></p>
+          <div class="qbar" id="admBar" hidden><i></i></div><p id="admMsg" role="status"></p>
+        </div></div>
+
         <div class="box"><h6>Vendor: n0face</h6><div class="in vend">
           <span>Level <b>7</b></span><span>Rating <b data-n>4.91</b> (<span data-n>2,113</span> sales)</span><span>Since 2026</span><span class="g">PGP verified</span><span>Ships: worldwide, instant</span>
         </div></div>
@@ -96,13 +105,20 @@ Oq7NOTAREALKEYc0Nf4kEsHn0d4tA3x1sTsH3r3pL3as3G0h0m3
 -----END PGP PUBLIC KEY BLOCK-----</pre></div>
       </div>
     </div>
-    <div class="mkf"><span class="dim">page generated in 0.41s</span><span>Overshare is fictional. Don't trust us.</span><a href="index.html">&laquo; back to clearnet</a></div>
+    <div class="mkf"><span class="dim">page generated in 0.41s</span><span class="y" id="secr" role="status" hidden></span><span>Overshare is fictional. Don't trust us.</span><a href="index.html">&laquo; back to clearnet</a></div>
   </div>
 
-  <dialog class="order" id="order" aria-label="Order failed"><div class="box"><h6>Order #<span id="oid"></span></h6><div class="in">
-    <p class="r">ERROR: escrow service unavailable.</p>
-    <p style="margin:8px 0">Overshare is fictional. Don't trust us.</p>
+  <dialog class="order" id="order" aria-labelledby="oT"><div class="box"><h6 id="oT">Order</h6><div class="in">
+    <div id="oBody" aria-live="polite"></div>
+    <p class="dim">Overshare is fictional. Nothing is for sale and no money moves.</p>
     <button type="button" id="oClose">close</button></div></div></dialog>
+  <dialog class="order" id="wal" aria-labelledby="wT"><div class="box"><h6 id="wT">Wallet</h6><div class="in">
+    <p>balance: <b class="mono"><span id="wBal">0.0000</span> XMR</b></p>
+    <form id="wForm"><label for="wSeed">restore a wallet from its 12 word phrase</label>
+      <textarea id="wSeed" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="wMsg"></textarea>
+      <p id="wMsg" role="status"></p>
+      <p class="dim">pretend wallet: never type a real phrase into any website. forgot yours? we lost ours in the logs.</p>
+      <button type="submit">restore</button> <button type="button" id="wClose">close</button></form></div></div></dialog>
   <dialog class="order" id="prof" aria-label="Sample record"><div class="box"><h6>Sample record <span id="pId"></span></h6><div class="in">
     <div class="prof"><div class="pimg"><img alt="" id="pImg"></div><table class="kv" id="pKv"></table></div>
     <div id="pDl" hidden><p class="mono" id="pDlT"></p><div class="qbar"><i id="pDlB"></i></div></div>

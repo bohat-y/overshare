@@ -33,4 +33,11 @@ export const store = {
       /* blocked */
     }
   },
+  remove(area: 'local' | 'session', key: string): void {
+    try {
+      (area === 'local' ? localStorage : sessionStorage).removeItem(key);
+    } catch {
+      /* blocked */
+    }
+  },
 };
