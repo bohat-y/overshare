@@ -7,7 +7,15 @@ export function mountNav(): void {
     nav.classList.toggle('open', open);
     button.setAttribute('aria-expanded', String(open));
   };
-  button.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  button.addEventListener('click', (e) => {
+    const open = !nav.classList.contains('open');
+    setOpen(open);
+    // the links come before the button, so a keyboard has to be taken to them
+    if (open && e.detail === 0) $('.links a').focus();
+  });
+  nav.addEventListener('focusout', (e) => {
+    if (e.relatedTarget instanceof Node && !nav.contains(e.relatedTarget)) setOpen(false);
+  });
   for (const a of $$('.links a')) a.addEventListener('click', () => setOpen(false));
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !nav.classList.contains('open')) return;

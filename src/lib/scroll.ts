@@ -182,7 +182,7 @@ export function mountScroll(): void {
     else scrollTo({ top, behavior: reduceMotion ? 'instant' : 'smooth' });
     // Move the reading position too, so the next Tab continues from there.
     // A section with one obvious field starts there, unless that would pop up a touch keyboard.
-    const field = finePointer ? target.querySelector<HTMLElement>('[data-first]') : null;
+    const field = finePointer && target.tagName !== 'MAIN' ? target.querySelector<HTMLElement>('[data-first]') : null;
     if (!field && !target.hasAttribute('tabindex')) target.tabIndex = -1;
     (field ?? target).focus({ preventScroll: true });
   });

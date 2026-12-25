@@ -12,7 +12,10 @@ export function tabs(list: HTMLElement, onSelect: (tab: HTMLElement) => void): (
     if (focus) tab.focus();
     onSelect(tab);
   };
-  for (const t of items) t.addEventListener('click', () => select(t));
+  for (const t of items) {
+    t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    t.addEventListener('click', () => select(t));
+  }
   list.addEventListener('keydown', (e) => {
     const i = items.indexOf(document.activeElement as HTMLElement);
     if (i < 0) return;

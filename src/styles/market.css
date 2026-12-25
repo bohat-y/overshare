@@ -290,6 +290,11 @@ body {
   font-family: "DejaVu Sans Mono", ui-monospace, monospace;
   white-space: nowrap;
 }
+#gateF {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .qbar {
   height: 10px;
   border: 1px solid #444;
@@ -405,7 +410,7 @@ tbody tr.ld {
 tbody tr {
   transition: opacity 0.25s;
 }
-#pDlT {
+#market #pDlT {
   white-space: normal;
   word-break: break-word;
 }

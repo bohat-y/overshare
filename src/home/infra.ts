@@ -78,6 +78,7 @@ export function mountInfra(): void {
     else if (act === 'reset') stage?.reset();
     else if (act === 'find') findVisitor();
   });
+  controls.addEventListener('keydown', (e) => { if (e.key === 'Escape') stage?.reset(); });
   document.addEventListener('click', (e) => { if (closest(e, '[data-find-me]')) findVisitor(); });
   const nameButton = (): void => { $('#dcfind').textContent = currentVisitor() ? 'Find yourself' : 'Find Alex'; };
   nameButton();

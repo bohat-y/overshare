@@ -82,7 +82,7 @@ function fillSamples(): void {
 }
 
 /* ---------- our own people, in full ---------- */
-$('#stf').innerHTML = STAFF.map(({ who, role, password }) => `<tr><td><div class="px big"><img alt=""></div></td><td>${esc(who.name)}</td><td>${esc(role)}</td><td class="mono">${who.number}</td><td class="mono">${who.born}</td><td>${esc(who.address)}</td><td class="mono y">${esc(password)}</td></tr>`).join('')
+$('#stfR').innerHTML = STAFF.map(({ who, role, password }) => `<tr><td><div class="px big"><img alt=""></div></td><td>${esc(who.name)}</td><td>${esc(role)}</td><td class="mono">${who.number}</td><td class="mono">${who.born}</td><td>${esc(who.address)}</td><td class="mono y">${esc(password)}</td></tr>`).join('')
   + '<tr id="ciso"><td><div class="px big"></div></td><td class="dim">(vacant)</td><td>Chief Information Security Officer</td><td class="mono">-</td><td class="mono">-</td><td class="dim">left the building</td><td class="mono y">still works</td></tr>';
 
 /* ---------- most requested profiles ---------- */
@@ -267,6 +267,11 @@ function queueUp(): void {
   }, reduceMotion ? 150 : 600);
 }
 $('#capR').addEventListener('click', drawCaptcha);
+// the picture is no use to someone who cannot see it
+$('#capS').addEventListener('click', () => {
+  $('#gerr').textContent = `it says ${[...code].join(' ')}. the bots use this button too.`;
+  $('#capA').focus();
+});
 $('#gateF').addEventListener('submit', (e) => {
   e.preventDefault();
   if ($<HTMLInputElement>('#capA').value.trim().toUpperCase() !== code) {

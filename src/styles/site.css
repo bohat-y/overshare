@@ -57,6 +57,10 @@ input {
   font: inherit;
   color: inherit;
 }
+::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
 img,
 svg {
   max-width: 100%;
@@ -782,11 +786,13 @@ select:focus {
   border-radius: 50%;
   border: 3px solid rgb(255 255 255/0.35);
 }
+/* exactly over the border */
 .ring svg {
   position: absolute;
-  inset: -6px;
-  width: calc(100% + 12px);
-  height: calc(100% + 12px);
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  max-width: none;
 }
 .prompt {
   position: absolute;
@@ -2522,6 +2528,17 @@ nav.open .mbtn span:last-child {
     gap: 20px;
   }
 }
+/* a wide but low window: the face is small, so its labels go beside it */
+@media (max-width: 900px) and (max-height: 640px) and (min-aspect-ratio: 1/1) {
+  .apl:is(.l1, .l3) {
+    left: auto;
+    right: calc(100% - 16px);
+  }
+  .apl:is(.l2, .l4) {
+    right: auto;
+    left: calc(100% - 16px);
+  }
+}
 /* without 3D there is nothing to scroll through */
 .ap.flat {
   height: auto;
@@ -2813,11 +2830,12 @@ nav .links a[aria-current] {
 .tl li {
   position: relative;
   padding-bottom: 44px;
-  opacity: 0.38;
-  transition: opacity 0.5s;
 }
-.tl li.on {
-  opacity: 1;
+.tl li :is(b, h3) {
+  transition: color 0.5s;
+}
+.tl li:not(.on) :is(b, h3) {
+  color: var(--mut);
 }
 .tl li::before {
   content: "";
@@ -2923,6 +2941,11 @@ nav .links a[aria-current] {
 }
 .tmf img {
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: none) {
+  .hov {
+    display: none;
+  }
 }
 .tm:hover .tmf img {
   transform: scale(1.06);
@@ -3166,7 +3189,7 @@ ov-face img {
 .toast {
   position: fixed;
   z-index: 70;
-  right: max(24px, env(safe-area-inset-right, 0px));
+  left: max(24px, env(safe-area-inset-left, 0px));
   bottom: max(24px, env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
@@ -3245,10 +3268,11 @@ ov-face img {
   width: 16px;
   height: 16px;
 }
-@media (max-width: 560px) {
+@media (max-width: 960px) {
+  /* one column: the buttons of the result are at the bottom, so stay at the top */
   .toast {
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    inset: max(8px, env(safe-area-inset-top, 0px)) 16px auto auto;
+    translate: 0 -24px;
   }
 }
 
@@ -3487,7 +3511,6 @@ ov-face img {
   transform: none;
 }
 .tbtn {
-  order: -1;
   width: 40px;
   height: 40px;
   display: grid;

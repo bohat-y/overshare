@@ -52,9 +52,9 @@
       <a href="about.html">About</a>
     </div>
     <div class="navr">
+      <button class="tbtn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="moon" d="M16.2 12.3A6.9 6.9 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><g class="sun" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v1.8M10 16.4v1.8M1.8 10h1.8M16.4 10h1.8M4.2 4.2l1.3 1.3M14.5 14.5l1.3 1.3M15.8 4.2l-1.3 1.3M5.5 14.5l-1.3 1.3"/></g></svg></button>
       <a class="si" href="#demo">Sign in</a>
       <a class="btn pri" href="#demo">Get started</a>
-      <button class="tbtn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="moon" d="M16.2 12.3A6.9 6.9 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><g class="sun" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v1.8M10 16.4v1.8M1.8 10h1.8M16.4 10h1.8M4.2 4.2l1.3 1.3M14.5 14.5l1.3 1.3M15.8 4.2l-1.3 1.3M5.5 14.5l-1.3 1.3"/></g></svg></button>
       <button class="mbtn" type="button" id="mbtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -125,7 +125,7 @@
               <p class="s">Follow the prompts so we can confirm it's really you.</p>
               <div class="self">
                 <div class="ov"><div class="fc" id="selfFace"></div><video id="selfVid" playsinline muted hidden></video></div><span class="live" id="camLive" hidden><i></i>Camera live</span>
-                <div class="ring"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="48" ry="48" fill="none" stroke="#4ade80" stroke-width="3" pathLength="100" stroke-dasharray="0 100" id="ringP" vector-effect="non-scaling-stroke"/></svg></div>
+                <div class="ring"><svg viewBox="0 0 60 76" preserveAspectRatio="none"><path d="M30 .5a29.5 37.5 0 0 1 0 75a29.5 37.5 0 0 1 0-75" fill="none" stroke="#4ade80" stroke-width="1" pathLength="100" stroke-dasharray="0 100" id="ringP"/></svg></div>
                 <span class="prompt" id="prompt">Look straight ahead</span>
               </div>
               <div class="statl" id="selfChecks">
@@ -283,7 +283,7 @@
           </ul>
         </div>
         <div class="stage"><div class="win"><div class="wh">Session signals<span class="x">sess_4471c</span></div>
-          <div class="rows"><div style="border-top:0"><span class="tag ok">Low</span>Device integrity<span>Pixel 8, not rooted</span></div><div><span class="tag ok">Low</span>IP reputation<span>Residential, Lisbon</span></div><div><span class="tag ok">Low</span>Typing cadence<span>Human-like</span></div><div><span class="tag r">Match</span>Known device<span>Overshare farm, rack 14</span></div><div><span class="tag ok">Approve</span>Recommendation<span>Approve</span></div></div></div></div>
+          <div class="rows"><div style="border-top:0"><span class="tag ok">Low</span>Device integrity<span>Pixel 8, not rooted</span></div><div><span class="tag ok">Low</span>IP reputation<span>Residential, Lisbon</span></div><div><span class="tag ok">Low</span>Typing cadence<span>Human-like</span></div><div><span class="tag r">Match</span>Known device<span>Overshare farm, rack 14</span></div><div><span class="tag ok">Approve</span>Recommendation<span>It's one of ours</span></div></div></div></div>
       </div>
     </div>
   </section>
@@ -408,6 +408,7 @@
           <button class="btn pri" type="submit" id="lookGo">Find yourself</button>
         </form>
         <p class="err" id="lookE" role="alert"></p>
+        <p class="vh" id="lookSay" aria-live="polite"></p>
         <div class="lkres" id="lookR" hidden></div>
       </div>
     </div>

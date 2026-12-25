@@ -116,6 +116,7 @@ async function flow(): Promise<void> {
     } catch {
       if (stale()) return;
       prompt.textContent = 'No camera, using a sample face';
+      say(prompt.textContent);
       await wait(1400);
       if (stale()) return; // a new run may be waiting for its own camera by now
     }

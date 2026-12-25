@@ -39,9 +39,9 @@ let run = 0;
 
 async function search({ kind, text, first: name, last: surname }: Query): Promise<void> {
   const mine = ++run;
-  const out = $('#lookR'), go = $<HTMLButtonElement>('#lookGo');
+  const out = $('#lookR'), say = $('#lookSay');
   const place = locate();
-  go.disabled = true;
+  say.textContent = 'Searching twelve breaches.';
   out.hidden = false;
   out.innerHTML = '<div class="lkscan"><p id="lkS"></p><div class="lkbar"><i></i></div></div>';
   const status = $('#lkS'), bar = $('.lkbar i', out);
@@ -53,7 +53,7 @@ async function search({ kind, text, first: name, last: surname }: Query): Promis
   }
   const where = await place;
   if (mine !== run) return;
-  go.disabled = false;
+  say.textContent = '';
 
   const who = recognise(name, surname, where?.town), r = rng(hash(text.toLowerCase()) + 12);
   const count = 23 + Math.floor(r() * 280);
