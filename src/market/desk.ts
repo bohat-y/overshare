@@ -79,10 +79,18 @@ function joinStaff(): void {
   else void faceUrl(me.seed, 128).then((url) => { picture.src = url; });
 }
 
-function celebrate(secret: Secret): void {
+/** Counts a secret. The last one ends the hunt, if need be once the order window is closed, so it does not cover the download. */
+function celebrate(secret: Secret, wait = false): void {
   if (!discover(secret)) return;
   showProgress();
   if (found().size < SECRETS.length) return;
+  if (wait) hireOnClose = true;
+  else hire();
+}
+
+let hireOnClose = false;
+function hire(): void {
+  hireOnClose = false;
   $('#oT').textContent = 'You are hired';
   $('#oBody').innerHTML = `<p class="g">you found our wallet, our admin panel, our biggest breach and the person who sold it.</p>
     <p>that is four more problems than our last four security chiefs found. the job is yours, starting yesterday.</p>
@@ -131,8 +139,6 @@ export async function download(kind: FileKind, person: Person | undefined, butto
 
 /* ---------- orders ---------- */
 let current: { goods: Goods; button: HTMLButtonElement } | null = null;
-/** The last secret waits for the order window to close, so it does not cover the download. */
-let waiting: Secret | null = null;
 
 export function openOrder(goods: Goods, button: HTMLButtonElement): void {
   if (goods.bought) { void download(goods.file, goods.person, button); return; }
@@ -150,29 +156,25 @@ export function openOrder(goods: Goods, button: HTMLButtonElement): void {
 
 function pay(): void {
   if (!current) return;
-  const { goods, button } = current;
+  const mine = current, { goods, button } = mine;
   if (balance() < goods.price) { openOrder(goods, button); return; }
   const bar = $('#oBody .qbar');
   $<HTMLButtonElement>('#oBody [data-pay]').disabled = true;
   bar.hidden = false;
   run($('i', bar), 1800, () => {
-    // closing the window cancels the order
-    if (!order.open || current?.goods !== goods) return;
+    if (current !== mine) return; // closing the window cancels the order
     spend(goods.price);
     goods.bought = true;
     if (goods.key) keep(goods.key);
     button.textContent = 'download';
     $('#oBody').innerHTML = `<p class="g">paid. 10/10 confirmations.</p><p>${esc(goods.gets)}</p><p><button type="button" data-get>download</button></p><p class="dim">wallet: ${xmr(balance())} XMR. no refunds, no deletions.</p>`;
     refresh();
-    if (goods.secret && found().size === SECRETS.length - 1) waiting = goods.secret;
-    else if (goods.secret) celebrate(goods.secret);
+    if (goods.secret) celebrate(goods.secret, true);
   });
 }
 order.addEventListener('close', () => {
   current = null;
-  const secret = waiting;
-  waiting = null;
-  if (secret) celebrate(secret);
+  if (hireOnClose) hire();
 });
 
 /* ---------- admin panel ---------- */

@@ -37,10 +37,8 @@ interface Shape {
 
 export interface Character {
   group: Group;
-  /** Surface of the bare head, for overlays such as the scan mesh. */
-  headGeometry: BufferGeometry;
+  /** The bare head, for overlays such as the scan mesh. */
   head: Sdf;
-  shape: Shape;
   backdrop: string;
   yaw: number;
   skin: string;
@@ -542,7 +540,7 @@ export function* characterSteps(seed: number, { clay = false, detail = 1 }: Char
     add(loft(flap(-1), 12), shirt);
   }
 
-  return { group, headGeometry, head, shape, backdrop: clay ? '#f6f3ef' : pick(r, BACKDROPS), yaw: one(-0.42, 0.42), skin: skinHex, cloth: clothMat };
+  return { group, head, backdrop: clay ? '#f6f3ef' : pick(r, BACKDROPS), yaw: one(-0.42, 0.42), skin: skinHex, cloth: clothMat };
 }
 
 export const buildCharacter = (seed: number, options?: CharacterOptions): Character => atOnce(characterSteps(seed, options));

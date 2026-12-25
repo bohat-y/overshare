@@ -35,6 +35,7 @@ function parse(raw: string): Claims {
 
 let seen: string | null = null;
 let known = GUEST;
+let problem = '';
 
 /** Whatever the token says. One that makes no sense counts as a guest, and the console says why. */
 export function claims(): Claims {
@@ -43,19 +44,23 @@ export function claims(): Claims {
   if (raw === seen) return known;
   const first = seen === null;
   seen = raw;
+  problem = '';
   try {
     known = parse(raw);
-    if (!first) console.log(accepted());
   } catch (e) {
     known = GUEST;
-    console.warn(`[auth] token rejected: ${e instanceof Error ? e.message : 'unreadable'}. continuing as guest`);
+    problem = e instanceof Error ? e.message : 'unreadable';
   }
+  if (problem) console.warn(verdict());
+  else if (!first) console.log(verdict());
   return known;
 }
-export const accepted = (): string => `[auth] token accepted alg=none sub=${known.sub} role=${known.role}`;
+export const verdict = (): string =>
+  problem ? `[auth] token rejected: ${problem}. continuing as guest` : `[auth] token accepted alg=none sub=${known.sub} role=${known.role}`;
 
 export function reissue(change: Partial<Claims>): void {
   const next = { ...claims(), ...change };
+  problem = '';
   known = { ...next, xmr: Math.round(Math.max(0, next.xmr) * 1e4) / 1e4 };
   seen = [encode('{"alg":"none","typ":"JWT"}'), encode(JSON.stringify(known)), encode('nobody checks this part')].join('.');
   writeCookie(COOKIE, seen);

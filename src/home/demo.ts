@@ -15,8 +15,6 @@ const PROMPTS = [
   ['Turn slightly right', 'translateX(7%) rotate(5deg)'], ['Blink', 'scaleY(.97)'], ['Hold still', 'none'],
 ] as const;
 
-export interface DemoState { name: string; doc: string; ctry: string; step: number }
-
 const state: { step: Step; name: string; doc: string; ctry: string } = { step: 0, name: '', doc: 'Passport', ctry: 'Nauru' };
 let run = 0;
 let stream: MediaStream | null = null;
@@ -33,7 +31,7 @@ function show(step: Step, focus = false): void {
     if (i === step) li.setAttribute('aria-current', 'step');
     else li.removeAttribute('aria-current');
   });
-  if (focus) $(`#d${step} h4`).focus({ preventScroll: true });
+  if (focus) $(`#d${step} h2`).focus({ preventScroll: true });
 }
 
 /** On phones the start button sits below the fold of the next steps, so bring the card back into view. */
@@ -116,11 +114,12 @@ async function flow(): Promise<void> {
       if (stale()) { opened.getTracks().forEach((t) => t.stop()); return; }
       stream = opened;
     } catch {
+      if (stale()) return;
       prompt.textContent = 'No camera, using a sample face';
       await wait(1400);
+      if (stale()) return; // a new run may be waiting for its own camera by now
     }
     pending = null;
-    if (stale()) return;
   }
   if (stream) {
     video.srcObject = stream;
@@ -231,15 +230,7 @@ export function mountDemo(): void {
     for (const j of STEPS) $(`#d${j}`).classList.toggle('on', j === state.step);
     body.style.setProperty('--apph', `${tallest}px`);
   }).observe($('.app'));
-}
 
-export const demoState = (): DemoState => ({ name: state.name, doc: state.doc, ctry: $<HTMLSelectElement>('#dctry').value, step: state.step });
-
-export function restoreDemo(saved: Partial<DemoState>): void {
-  state.name = saved.name ?? '';
-  $<HTMLInputElement>('#dname').value = state.name;
-  if (saved.ctry && saved.ctry in COUNTRIES) $<HTMLSelectElement>('#dctry').value = state.ctry = saved.ctry;
-  pressDoc(saved.doc ?? 'Passport');
-  if ((saved.step ?? 0) > 0 && state.name) void flow();
-  else show(0);
+  pressDoc(state.doc);
+  show(0);
 }

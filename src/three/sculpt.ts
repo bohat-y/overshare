@@ -3,10 +3,9 @@
  * direction, then wrapped with a grid. That gives smooth organic forms from a few numbers.
  */
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
-import { atOnce, type Steps } from '../lib/steps';
+import type { Steps } from '../lib/steps';
 
 export type Sdf = (x: number, y: number, z: number) => number;
-export type Rgb = readonly [number, number, number];
 export type Paint = (x: number, y: number, z: number, out: [number, number, number]) => void;
 
 /** Math.hypot is many times slower, and this runs millions of times per face. */
@@ -62,9 +61,8 @@ export interface RadialOptions {
   rows: number;
   /** Below 1 packs more columns towards the front (+z). */
   focus?: number;
-  /** Portion of the sphere to cover, from the top. */
+  /** Portion of the sphere to leave out, from the top. */
   from?: number;
-  to?: number;
   /** Takes normals from the field instead of from the grid. */
   field?: Sdf;
   paint?: Paint;
@@ -73,7 +71,7 @@ export interface RadialOptions {
 /** Wraps a grid around the origin, asking for the radius in every direction. */
 export function* radialSteps(
   radius: (dx: number, dy: number, dz: number) => number,
-  { cols, rows, focus = 1, from = 0, to = 1, field, paint }: RadialOptions,
+  { cols, rows, focus = 1, from = 0, field, paint }: RadialOptions,
 ): Steps<BufferGeometry> {
   const stride = cols + 1;
   const count = stride * (rows + 1);
@@ -84,7 +82,7 @@ export function* radialSteps(
 
   for (let j = 0; j <= rows; j++) {
     yield;
-    const theta = Math.PI * (from + (to - from) * (j / rows));
+    const theta = Math.PI * (from + (1 - from) * (j / rows));
     const st = Math.sin(theta), ct = Math.cos(theta);
     for (let i = 0; i <= cols; i++) {
       const s = (i / cols) * 2 - 1;
@@ -154,8 +152,6 @@ export function* radialSteps(
   g.setIndex(index);
   return g;
 }
-
-export const radialGeometry = (...args: Parameters<typeof radialSteps>): BufferGeometry => atOnce(radialSteps(...args));
 
 export interface LoftPoint {
   p: Vector3;

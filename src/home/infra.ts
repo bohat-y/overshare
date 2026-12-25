@@ -23,12 +23,11 @@ const CAPTIONS: Record<View, Caption> = {
     stats: [['Devices', '12,000'], ['Synthetic identities', '3.1M', true], ['KYC pass rate', '98.7%']],
   },
 };
-export const isView = (v: unknown): v is View => typeof v === 'string' && v in CAPTIONS;
+const isView = (v: unknown): v is View => typeof v === 'string' && v in CAPTIONS;
 
 let view: View = 'inference';
 let stage: Stage | null = null;
 let seeking = false; // someone asked to see themselves, and the 3D view may not be there yet
-export const currentView = (): View => view;
 
 function arrive(): void {
   if (!seeking || !stage || view !== 'inference') return;
@@ -37,14 +36,14 @@ function arrive(): void {
 }
 
 /** Takes the visitor to their own figure in the server room. */
-export function findVisitor(): void {
+function findVisitor(): void {
   const here = view === 'inference';
   if (!here) setView('inference');
   seeking = true;
   if (here) arrive();
 }
 
-export function setView(next: View): void {
+function setView(next: View): void {
   seeking = false;
   const changed = next !== view;
   view = next;
@@ -114,4 +113,5 @@ export function mountInfra(): void {
     void load();
   }, { rootMargin: '900px' });
   near.observe(host);
+  setView(view);
 }

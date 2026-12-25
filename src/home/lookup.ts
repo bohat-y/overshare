@@ -77,7 +77,7 @@ async function search({ kind, text, first: name, last: surname }: Query): Promis
 export function mountLookup(): void {
   const input = $<HTMLInputElement>('#lookN'), error = $('#lookE');
   const known = currentVisitor();
-  input.value = known ? [known.name, known.surname].filter(Boolean).join(' ') : '';
+  if (known && !input.value) input.value = [known.name, known.surname].filter(Boolean).join(' ');
   input.addEventListener('input', () => {
     error.textContent = '';
     input.removeAttribute('aria-invalid');

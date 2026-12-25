@@ -195,9 +195,9 @@ export function bladeGeometry(): BufferGeometry {
 export interface LedField { mesh: InstancedMesh; blink(count: number): void }
 
 /** Status lights. Values above 1 are picked up by the bloom pass. */
-export function ledField(leds: readonly { matrix: Matrix4; color: string }[], gain = 2.2): LedField {
+export function ledField(leds: readonly { matrix: Matrix4; color: string }[]): LedField {
   const mesh = instanced(new BoxGeometry(0.011, 0.008, 0.004), new MeshBasicMaterial({ toneMapped: false }), leds.map((l) => l.matrix));
-  const base = leds.map((l) => new Color(l.color).multiplyScalar(gain));
+  const base = leds.map((l) => new Color(l.color).multiplyScalar(2.2));
   base.forEach((c, i) => mesh.setColorAt(i, c));
   const c = new Color();
   return {

@@ -17,16 +17,18 @@ export const esc = (value: unknown): string => String(value).replace(/[&<>"']/g,
 export const closest = <T extends Element = HTMLElement>(event: Event, selector: string): T | null =>
   event.target instanceof Element ? event.target.closest<T>(selector) : null;
 
-/** Storage can throw when it is blocked, so reads and writes are best effort. */
+/** Storage can throw when it is blocked. Values then last until the page is left. */
+const memory = new Map<string, string>();
 export const store = {
   get(area: 'local' | 'session', key: string): string | null {
     try {
       return (area === 'local' ? localStorage : sessionStorage).getItem(key);
     } catch {
-      return null;
+      return memory.get(key) ?? null;
     }
   },
   set(area: 'local' | 'session', key: string, value: string): void {
+    memory.set(key, value);
     try {
       (area === 'local' ? localStorage : sessionStorage).setItem(key, value);
     } catch {
@@ -34,6 +36,7 @@ export const store = {
     }
   },
   remove(area: 'local' | 'session', key: string): void {
+    memory.delete(key);
     try {
       (area === 'local' ? localStorage : sessionStorage).removeItem(key);
     } catch {

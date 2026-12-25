@@ -1,8 +1,8 @@
 /** Developer section: sample code in three languages, with copy. */
-import { $, $$, esc } from '../lib/dom';
+import { $, esc } from '../lib/dom';
 import { tabs } from '../lib/tabs';
 
-export type Lang = 'node' | 'py' | 'curl';
+type Lang = 'node' | 'py' | 'curl';
 
 const SAMPLES: Record<Lang, string> = {
   node: `import Overshare from '@overshare/node'
@@ -40,7 +40,7 @@ print(check.status)  # "verified"`,
 
 # {"id":"ver_8f2a91","status":"verified","shared_with":312}`,
 };
-export const isLang = (v: unknown): v is Lang => typeof v === 'string' && v in SAMPLES;
+const isLang = (v: unknown): v is Lang => typeof v === 'string' && v in SAMPLES;
 
 /** Strings first, so comment markers inside URLs are left alone. */
 const TOKENS = /('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|((?:\/\/|#) .*$)|\b(import|from|const|new|await)\b/gm;
@@ -56,22 +56,16 @@ export function highlight(code: string): string {
 }
 
 let lang: Lang = 'node';
-let choose: (tab: HTMLElement) => void = () => undefined;
-export const currentLang = (): Lang => lang;
-
-export function setLang(next: Lang): void {
-  const tab = $$('#ctabs [role=tab]').find((t) => t.dataset.l === next);
-  if (tab) choose(tab);
-}
 
 export function mountCode(): void {
   const box = $('#codeBox'), copy = $('#copy');
-  choose = tabs($('#ctabs'), (tab) => {
+  const print = (): void => { box.innerHTML = highlight(SAMPLES[lang]); };
+  tabs($('#ctabs'), (tab) => {
     if (!isLang(tab.dataset.l)) return;
     lang = tab.dataset.l;
-    box.innerHTML = highlight(SAMPLES[lang]);
+    print();
   });
-  setLang('node');
+  print();
   copy.addEventListener('click', () => {
     const done = (text: string): void => {
       copy.textContent = text;

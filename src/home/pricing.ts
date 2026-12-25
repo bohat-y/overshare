@@ -16,9 +16,8 @@ export function quote(slider: number, aml: boolean, fraud: boolean): Quote {
 
 const slider = (): HTMLInputElement => $<HTMLInputElement>('#vol');
 const checked = (id: string): boolean => $<HTMLInputElement>(id).checked;
-export const pricingState = () => ({ vol: slider().value, aml: checked('#oAml'), fr: checked('#oFraud') });
 
-export function calculate(): void {
+function calculate(): void {
   const at = Number(slider().value);
   const q = quote(at, checked('#oAml'), checked('#oFraud'));
   const row = (label: string, value: number, attrs = ''): string => `<div${attrs}><span>${label}</span><span>${money(value)} / check</span></div>`;
@@ -45,11 +44,5 @@ export function mountPricing(): void {
     slider().value = at;
     calculate();
   });
-}
-
-export function restorePricing(saved: { vol?: string; aml?: boolean; fr?: boolean }): void {
-  if (saved.vol != null) slider().value = saved.vol;
-  if (saved.aml != null) $<HTMLInputElement>('#oAml').checked = saved.aml;
-  if (saved.fr != null) $<HTMLInputElement>('#oFraud').checked = saved.fr;
   calculate();
 }

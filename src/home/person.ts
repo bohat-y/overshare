@@ -25,7 +25,7 @@ const toIdentity = ({ name, surname, document, country, town }: Visitor): Identi
 
 function remembered(): Visitor | null {
   try {
-    const v = JSON.parse(store.get('local', KEY) ?? 'null') as Partial<Visitor> | null;
+    const v = JSON.parse(store.get('session', KEY) ?? 'null') as Partial<Visitor> | null;
     const ok = typeof v?.name === 'string' && typeof v.document === 'string' && typeof v.country === 'string' && v.country in COUNTRIES;
     if (!ok) return null;
     const extra = { ...(typeof v.town === 'string' ? { town: v.town } : {}), ...(typeof v.surname === 'string' ? { surname: v.surname } : {}) };
@@ -44,13 +44,18 @@ export const currentPerson = (): Identity => person;
 export const visitorPicture = (): string | null => store.get('session', PICTURE);
 export const onPerson = (fn: (who: Identity) => void): void => { listeners.add(fn); };
 
-/** Details are remembered on this device. The photo stays in memory, apart from its 18 px version. */
+/** Details are remembered until the tab is closed. The photo stays in memory, apart from its 18 px version. */
 export function setVisitor(next: Visitor, photo: Photo | null): void {
   visitor = next;
   person = { ...toIdentity(next), ...(photo ? { photo: photo.full } : {}) };
-  store.set('local', KEY, JSON.stringify(next));
+  store.set('session', KEY, JSON.stringify(next));
   store.set('session', PICTURE, photo?.tiny ?? '');
   for (const fn of listeners) fn(person);
+}
+
+export function forgetVisitor(): void {
+  store.remove('session', KEY);
+  store.remove('session', PICTURE);
 }
 
 /** Someone looked themselves up. If they already did the demo under that name, their document and photo stay. */

@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <style>:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}</style>
-<title>Overshare identity verification</title>
-<meta name="claude:search" content="A parody landing page for Overshare, a fictional identity verification startup that keeps every face forever. White and black design with an orange accent: a working document and selfie demo that can use your camera, stylised 3D faces, smooth scrolling, a scroll-scrubbed manifesto, a pinned 3D face scan driven by scroll, count-up stats, a 3D datacenter of detailed server racks and a bot farm, a pricing calculator, a benchmark against real reported breaches, and a link to its crude dark-web breach market.">
+<title>Overshare, an identity verification parody</title>
+<meta name="description" content="A parody of identity verification companies. Overshare is fictional: try the demo, find yourself in our databases and visit the servers that keep your face forever. Nothing you enter leaves your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overshare (parody)">
+<meta property="og:title" content="Overshare, an identity verification parody">
+<meta property="og:description" content="A parody of identity verification companies. Overshare is fictional: try the demo, find yourself in our databases and visit the servers that keep your face forever. Nothing you enter leaves your browser.">
+<meta name="twitter:card" content="summary">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="/src/styles/site.css">
-<script>try{const t=localStorage.getItem("ovr-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -24,8 +29,6 @@
     <symbol id="pass" viewBox="0 0 26 26"><rect x="5" y="2.5" width="16" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13" cy="11" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 18h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="card" viewBox="0 0 26 26"><rect x="2.5" y="6" width="21" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="13" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 11h6M14 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="idc" viewBox="0 0 26 26"><rect x="2.5" y="6" width="21" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 10h21" stroke="currentColor" stroke-width="1.5"/><path d="M6 15h7M6 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="bolt" viewBox="0 0 16 16"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
-    <symbol id="face" viewBox="0 0 16 16"><path d="M2 5V3.5A1.5 1.5 0 0 1 3.5 2H5M11 2h1.5A1.5 1.5 0 0 1 14 3.5V5M14 11v1.5a1.5 1.5 0 0 1-1.5 1.5H11M5 14H3.5A1.5 1.5 0 0 1 2 12.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="7" r=".9" fill="currentColor"/><circle cx="10" cy="7" r=".9" fill="currentColor"/><path d="M6 10.2c1.2 1 2.8 1 4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
     <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -84,7 +87,7 @@
             <p class="vh" id="dsay" aria-live="polite"></p>
 
             <form class="ds" id="d0" novalidate>
-              <h4 tabindex="-1">Verify your identity</h4>
+              <h2 tabindex="-1">Verify your identity</h2>
               <p class="s">A 30-second check. Takes a document and a quick selfie.</p>
               <label class="f" for="dname">First name<input type="text" id="dname" maxlength="24" autocomplete="off" placeholder="Alex" aria-describedby="derr"></label>
               <div class="f" style="display:grid;gap:7px;font-size:14px;font-weight:500"><span>Document type</span>
@@ -102,7 +105,7 @@
             </form>
 
             <div class="ds" id="d1">
-              <h4 tabindex="-1">Scan your document</h4>
+              <h2 tabindex="-1">Scan your document</h2>
               <p class="s">Place it inside the frame. We'll capture it automatically.</p>
               <div class="cap" id="cap">
                 <div class="idc"><div class="tp"><span id="docTitle">PASSPORT</span><span id="docCountry">NAURU</span></div><div class="ph" id="docFace"></div><div class="ln"><b></b><b></b><b></b><b></b><b></b></div><div class="mz" id="docMrz"></div></div>
@@ -118,7 +121,7 @@
             </div>
 
             <div class="ds" id="d2">
-              <h4 tabindex="-1">Take a selfie</h4>
+              <h2 tabindex="-1">Take a selfie</h2>
               <p class="s">Follow the prompts so we can confirm it's really you.</p>
               <div class="self">
                 <div class="ov"><div class="fc" id="selfFace"></div><video id="selfVid" playsinline muted hidden></video></div><span class="live" id="camLive" hidden><i></i>Camera live</span>
@@ -133,7 +136,7 @@
             </div>
 
             <div class="ds" id="d3">
-              <div class="res"><div class="av" id="resFace"></div><div><h4 tabindex="-1" id="resName" style="font-size:20px"></h4><span class="mut" style="font-size:13.5px" id="resDoc"></span></div><span class="bdg"><svg style="width:12px;height:12px"><use href="#ck"/></svg>Verified</span></div>
+              <div class="res"><div class="av" id="resFace"></div><div><h2 tabindex="-1" id="resName" style="font-size:20px;overflow-wrap:anywhere"></h2><span class="mut" style="font-size:13.5px" id="resDoc"></span></div><span class="bdg"><svg style="width:12px;height:12px"><use href="#ck"/></svg>Verified</span></div>
               <div class="kv">
                 <div><small>Document</small>Authentic</div>
                 <div><small>Face match</small><span id="resMatch">99.1%</span></div>
@@ -141,7 +144,7 @@
                 <div><small>Risk score</small>0.02 &middot; Low</div>
               </div>
               <div class="handling" id="handling">
-                <h5>Data handling</h5>
+                <h3>Data handling</h3>
                 <div><span>Encryption in transit</span><span>TLS 1.3</span></div>
                 <div><span>Retention</span><span>Indefinite</span></div>
                 <div><span>Used to train Aperture</span><span>Yes</span></div>
@@ -191,7 +194,7 @@
       <div class="sec-h" style="margin:0">
         <span class="kick">Aperture 3</span>
         <h2>A face model trained on 2.4 billion faces.</h2>
-        <p class="lede">Aperture maps 468 landmarks and a full depth surface from a single selfie, so it can tell a living person from a photo, a screen or a silicone mask. Keep scrolling to run a scan.</p>
+        <p class="lede">Aperture maps 468 landmarks and a full depth surface from a single selfie, so it can tell a living person from a photo, a screen or a silicone mask. <span class="apmore">Keep scrolling to run a scan.</span></p>
         <div class="apstats">
           <div><b data-count>468</b><span>facial landmarks</span></div>
           <div><b data-count>0.998</b><span>liveness AUC</span></div>
@@ -260,13 +263,13 @@
           <h3>Sanctions, PEP and adverse media, refreshed every 15 minutes.</h3>
           <p class="mut">Screen every applicant against 1,800 global watchlists with fuzzy matching across scripts and transliterations. Ongoing monitoring flags changes the moment they happen.</p>
           <ul class="bl">
-            <li><svg aria-hidden="true"><use href="#tick"/></svg>OFAC, UN, EU, HMT and 1,800 more lists</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>OFAC, UN, EU, HMT and 1,796 more lists</li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg>Ongoing monitoring with webhooks</li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg>Audit trail for every decision</li>
           </ul>
         </div>
-        <div class="stage"><div class="win"><div class="wh">Screening report<span class="x">Alex M.</span></div>
-          <div class="rows"><div style="border-top:0"><span class="tag ok">Clear</span>Sanctions<span>1,812 lists</span></div><div><span class="tag ok">Clear</span>Politically exposed<span>0 matches</span></div><div><span class="tag w">2 hits</span>Adverse media<span>Both are our breaches</span></div><div><span class="tag ok">Clear</span>Watchlists<span>Interpol, FBI</span></div><div><span class="tag n">Active</span>Ongoing monitoring<span>Daily</span></div></div></div></div>
+        <div class="stage"><div class="win"><div class="wh">Screening report<span class="x">Alex K.</span></div>
+          <div class="rows"><div style="border-top:0"><span class="tag ok">Clear</span>Sanctions<span>1,800 lists</span></div><div><span class="tag ok">Clear</span>Politically exposed<span>0 matches</span></div><div><span class="tag w">2 hits</span>Adverse media<span>Both are our breaches</span></div><div><span class="tag ok">Clear</span>Watchlists<span>Interpol, FBI</span></div><div><span class="tag n">Active</span>Ongoing monitoring<span>Every 15 min</span></div></div></div></div>
       </div>
 
       <div class="pp" role="tabpanel" id="pp3" aria-labelledby="pt3" data-pp="3">
@@ -459,10 +462,10 @@
       <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Overshare</a>
       <p style="font-size:14px;max-width:24em">Identity verification for companies that want to know their customers.</p>
     </div>
-    <div><h5>Product</h5><ul><li><a href="#product">Documents</a></li><li><a href="#product">Biometrics</a></li><li><a href="#product">Screening</a></li><li><a href="#product">Fraud signals</a></li></ul></div>
-    <div><h5>Developers</h5><ul><li><a href="#developers">API reference</a></li><li><a href="#developers">SDKs</a></li><li><a href="#top">Status</a></li></ul></div>
-    <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#trust">Trust center</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-    <div><h5>Resources</h5><ul><li><a href="#lookup">Find yourself</a></li><li><a href="market.html">Where your data goes</a></li><li><a href="#trust">Security</a></li><li><a href="#top">Privacy</a></li></ul></div>
+    <div><h3>Product</h3><ul><li><a href="#product">Documents</a></li><li><a href="#product">Biometrics</a></li><li><a href="#product">Screening</a></li><li><a href="#product">Fraud signals</a></li></ul></div>
+    <div><h3>Developers</h3><ul><li><a href="#developers">API reference</a></li><li><a href="#developers">SDKs</a></li><li><a href="#top">Status</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#trust">Trust center</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div><h3>Resources</h3><ul><li><a href="#lookup">Find yourself</a></li><li><a href="market.html">Where your data goes</a></li><li><a href="#trust">Security</a></li><li><a href="#top">Privacy</a></li></ul></div>
     <div class="legal">
       <span><strong>Overshare is fictional.</strong> Don't trust us.</span>
       <span>&copy; 2027 Overshare Inc.</span>

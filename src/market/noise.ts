@@ -4,7 +4,7 @@
  */
 import { readCookie, writeCookie } from '../lib/cookies';
 import { pick, rng } from '../lib/math';
-import { accepted } from './token';
+import { verdict } from './token';
 
 /** A quick start, then a slow drip that ends after about seven minutes. */
 const BURST = 30, LAST = 120;
@@ -45,7 +45,7 @@ const RARE_LINES: Record<number, () => string> = {
   4: () => '[hr] security chief search, day 412. applicants=0',
   9: () => '[logrotate] r4470.txt closed (26 KB). retention=forever',
   13: () => '[mail] privacy request answered: "no"',
-  16: () => accepted(),
+  16: verdict,
 };
 const RARE_REQUESTS: Record<number, () => string> = {
   2: () => 'flags.json',

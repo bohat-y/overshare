@@ -13,6 +13,7 @@ const maxY = (): number => root.scrollHeight - innerHeight;
 function smoothWheel(): (y: number) => void {
   let current = scrollY, target = scrollY, moving = false, last = 0;
   const step = (now: number): void => {
+    if (!moving) return;
     const dt = clamp((now - last) / 1000, 0.001, 0.05);
     last = now;
     current += (target - current) * damp(9, dt);
@@ -40,7 +41,7 @@ function smoothWheel(): (y: number) => void {
     const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
     go((moving ? target : scrollY) + d);
   }, { passive: false });
-  addEventListener('pointerdown', () => { moving = false; });
+  for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { moving = false; });
   return go;
 }
 

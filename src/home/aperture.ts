@@ -81,12 +81,7 @@ export async function mountAperture(): Promise<void> {
   const host = $('#head3d');
   const section = $('#aperture');
   const stage = host.closest<HTMLElement>('.apv') ?? host;
-  let renderer: WebGLRenderer;
-  try {
-    renderer = new WebGLRenderer({ antialias: true, alpha: true });
-  } catch {
-    return;
-  }
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = NeutralToneMapping;
   renderer.shadowMap.enabled = true;
@@ -97,6 +92,13 @@ export async function mountAperture(): Promise<void> {
 
   const scene = new Scene();
   scene.environment = await studioLight(renderer, 0.05);
+  // the browser can drop everything on the graphics card, and what was drawn only once has to be redone
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    void studioLight(renderer, 0.05).then((light) => {
+      scene.environment = light;
+      wake();
+    });
+  });
   const camera = new PerspectiveCamera(25, 1, 0.1, 50);
   camera.position.set(0, 0.05, 8.3);
   camera.lookAt(0, -0.32, 0);

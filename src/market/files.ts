@@ -13,12 +13,13 @@ export interface Download { name: string; blob: Blob }
 
 const LEAKED = new Date(2027, 2, 30, 1, 52, 11);
 const README = 'Parody data. Everyone in here was invented by your own browser a moment ago. Nobody real was leaked, for once.\n';
+const YOU = 'Except you. The name you typed, the town we guessed and your tiny selfie, if you took one, are in here. Think twice before sharing this file.\n';
 const pad = (n: number, length: number): string => String(n).padStart(length, '0');
 const cell = (value: string | number): string => (/[",\n]/.test(String(value)) ? `"${String(value).replaceAll('"', '""')}"` : String(value));
 const csv = (rows: readonly (readonly (string | number)[])[]): string => rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n';
 const json = (value: unknown): string => JSON.stringify(value, null, 2) + '\n';
 const file = (name: string, text: string | Uint8Array<ArrayBuffer>, type: string): Download => ({ name, blob: new Blob([text], { type }) });
-const bundle = (name: string, entries: readonly Entry[]): Download => ({ name, blob: zip([{ name: 'README.txt', data: README }, ...entries], LEAKED) });
+const bundle = (name: string, entries: readonly Entry[], you = false): Download => ({ name, blob: zip([{ name: 'README.txt', data: you ? README + YOU : README }, ...entries], LEAKED) });
 
 async function picture(name: string, source: string): Promise<Entry> {
   const blob = await (await fetch(source)).blob();
@@ -80,7 +81,7 @@ async function dump(): Promise<Download> {
     { name: 'internal/upload.log', data: uploadLog(r) },
     { name: 'internal/breach_notice_12_final_FINAL_warm.txt', data: NOTICE },
     ...selfies,
-  ]);
+  ], currentVisitor() !== null);
 }
 
 /* ---------- everything else ---------- */
@@ -89,9 +90,9 @@ async function record({ who, country, picture: tiny }: Person, redacted: boolean
   const source = who.photo ?? tiny;
   const details = {
     name: hide(who.name), born: hide(who.born), country, document: who.document, number: hide(who.number), address: hide(who.address),
-    liveness: 'passed', consent: 'assumed', retention: 'forever', ...(redacted ? { full_record: 'from $14' } : {}),
+    liveness: 'passed', consent: 'assumed', retention: 'forever', ...(redacted ? { full_record: 'from $11' } : {}),
   };
-  return bundle(`${redacted ? 'sample' : 'record'}_${who.seed % 100000}.zip`, [{ name: 'record.json', data: json(details) }, source ? await picture('selfie', source) : await portrait('selfie', who.seed)]);
+  return bundle(`${redacted ? 'sample' : 'record'}_${who.seed % 100000}.zip`, [{ name: 'record.json', data: json(details) }, source ? await picture('selfie', source) : await portrait('selfie', who.seed)], who === currentPerson());
 }
 
 const employee = (name: string): Identity => STAFF.find((s) => s.who.name === name)!.who;

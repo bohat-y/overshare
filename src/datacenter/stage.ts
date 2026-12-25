@@ -61,6 +61,13 @@ export async function mountStage(host: HTMLElement, tip: HTMLElement, first: Vie
   const background = new Color();
   scene.background = background;
   scene.environment = await studioLight(renderer, 0.04);
+  // the browser can drop everything on the graphics card, and what was drawn only once has to be redone
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    void studioLight(renderer, 0.04).then((light) => {
+      scene.environment = light;
+      renderer.shadowMap.needsUpdate = true;
+    });
+  });
   const camera = new PerspectiveCamera(30, 1, 0.5, 90);
 
   const sky = new HemisphereLight(0xffffff, 0xd6d4d2, 1);

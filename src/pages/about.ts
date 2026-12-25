@@ -1,3 +1,4 @@
+import '../lib/fresh';
 import { mountBackdrops } from '../backdrop/engine';
 import { SCENES } from '../backdrop/scenes';
 import { $, $$, closest, esc } from '../lib/dom';

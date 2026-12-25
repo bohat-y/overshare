@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import type { Theme } from '../lib/theme';
 import { canvas, Parts, texture } from './kit';
 
-export interface Room { group: Group; width: number; depth: number; height: number; setTheme(t: Theme): void }
+export interface Room { group: Group; width: number; depth: number; setTheme(t: Theme): void }
 
 function floorTexture(perforatedRows: readonly number[], tilesX: number, tilesZ: number): HTMLCanvasElement {
   const px = 64;
@@ -61,7 +61,7 @@ export function buildRoom({ width = 15, depth = 12, height = 4.3, perforated = [
   const slabC = { light: new Color('#cbc9c6'), dark: new Color('#4a4b52') };
   const floorC = { light: new Color('#e0dfdd'), dark: new Color('#7c7f88') };
   return {
-    group, width, depth, height,
+    group, width, depth,
     setTheme(t) {
       wallMat.color.copy(wall[t]);
       slabMat.color.copy(slabC[t]);

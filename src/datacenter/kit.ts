@@ -89,9 +89,9 @@ export class Parts {
   }
 
   /** Cylinder along an axis. */
-  rod(surface: Surface, radius: number, length: number, at: V3, color: ColorRepresentation, axis: 'x' | 'y' | 'z' = 'y', sides = 14, gain = 1): this {
+  rod(surface: Surface, radius: number, length: number, at: V3, color: ColorRepresentation, axis: 'x' | 'y' | 'z' = 'y', sides = 14): this {
     const rot: V3 = axis === 'x' ? [0, 0, Math.PI / 2] : axis === 'z' ? [Math.PI / 2, 0, 0] : [0, 0, 0];
-    return this.add(surface, new CylinderGeometry(radius, radius, length, sides), color, at, { rot, gain });
+    return this.add(surface, new CylinderGeometry(radius, radius, length, sides), color, at, { rot });
   }
 
   ring(surface: Surface, radius: number, tube: number, at: V3, color: ColorRepresentation, place: Place & { sides?: number } = {}): this {

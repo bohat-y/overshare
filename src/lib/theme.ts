@@ -2,6 +2,7 @@
 import { $$, store } from './dom';
 
 export type Theme = 'light' | 'dark';
+const KEY = 'ovr-theme'; // public/theme.js applies it before the page is drawn
 const system = matchMedia('(prefers-color-scheme: dark)');
 const listeners = new Set<(t: Theme) => void>();
 
@@ -31,8 +32,13 @@ export function initTheme(): void {
     b.addEventListener('click', () => {
       const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
-      store.set('local', 'ovr-theme', next);
+      store.set('local', KEY, next);
     });
   }
+  // the Back button can bring back a page from before the theme was changed
+  addEventListener('pageshow', (e) => {
+    const saved = store.get('local', KEY);
+    if (e.persisted && (saved === 'light' || saved === 'dark')) document.documentElement.dataset.theme = saved;
+  });
   refresh();
 }
